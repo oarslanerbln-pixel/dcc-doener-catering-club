@@ -848,7 +848,7 @@ export const de: TranslationSchema = {
     impressum: {
       id: 'impressum',
       title: 'Impressum',
-      badge: 'IN BEARBEITUNG · BERLIN',
+      badge: 'In Bearbeitung',
       updatedAt: 'Status: In redaktioneller Überarbeitung',
       closeLabel: 'Schließen',
       sections: [
