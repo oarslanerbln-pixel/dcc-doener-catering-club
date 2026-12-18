@@ -147,7 +147,7 @@ button, a { cursor: pointer; }
   .slide-index { gap: 10px; }
   .slide-index div { width: clamp(32px, 14vw, 76px); }
   .slide-controls button:nth-last-child(2) { margin-left: auto; }
-  .hero-film { height: max(56%, 101vw); max-height: 68%; object-position: right center; }
+  .hero-film { height: max(56%, 101vw); max-height: 68%; object-position: center; }
   #hero:has(.hero-film)::after { background: linear-gradient(#000c, transparent 20%, #06060655 34%, #060606 56%); }
   .slide-controls button { width: 44px; height: 44px; }
 }

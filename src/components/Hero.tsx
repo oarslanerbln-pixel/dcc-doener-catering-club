@@ -8,8 +8,8 @@ export function Hero() {
   const { t } = useLocale();
   const [slide, setSlide] = useState(0);
   const [film] = useState(() => window.matchMedia('(max-width: 700px)').matches
-    ? '/media/yaprak-mobile.mp4'
-    : '/media/yaprak.mp4');
+    ? '/media/yaprak-mobile'
+    : '/media/yaprak');
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [failed, setFailed] = useState(false);
@@ -58,11 +58,11 @@ export function Hero() {
     <section id="hero" aria-label={t.meta.title}>
       {slide === 0 && !failed ? (
         <video ref={videoRef} className="hero-photo hero-film" muted playsInline loop
-          preload="none" poster="/media/yaprak.webp"
-          aria-label={captions[slide]} src={film} onError={() => setFailed(true)} />
+          preload="none" poster={film + '.webp'}
+          aria-label={captions[slide]} src={film + '.mp4'} onError={() => setFailed(true)} />
       ) : (
         <img key={slide} className="hero-photo" fetchPriority="high"
-          src={'/media/' + images[slide] + '.webp'} alt={captions[slide]} />
+          src={slide === 0 ? film + '.webp' : '/media/' + images[slide] + '.webp'} alt={captions[slide]} />
       )}
       <div className="shell">
         <div className="hero-copy">
