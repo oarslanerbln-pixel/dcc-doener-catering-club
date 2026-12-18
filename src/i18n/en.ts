@@ -45,6 +45,8 @@ export const en: TranslationSchema = {
     primaryCta: 'Calculate price',
     secondaryCta: 'Explore Event Gallery',
     brandKitCta: 'Brand Kit & Guidelines',
+    play: 'Play video',
+    pause: 'Pause video',
     viewToggleLabel: 'Switch hero stage setup',
     views: {
       station: 'Live-Station · Hotel & Event',

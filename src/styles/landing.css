@@ -102,11 +102,12 @@ button, a { cursor: pointer; }
 .hero-actions .pill { min-height: 58px; padding: 0 28px; font-size: inherit; }
 .hero-actions a + a { gap: 10px; min-height: 44px; }
 .slide-controls { gap: 12px; }
-.slide-index { margin-right: auto; gap: 16px; font-size: 14px; font-weight: 700; }
+.slide-index { gap: 16px; font-size: 14px; font-weight: 700; }
 .slide-index div { width: 132px; height: 2px; background: #ffffff47; }
 .slide-index i { display: block; background: #efb85c; height: 100%; transition: width .4s; }
 .slide-index span { color: #aaa; }
-.caption { margin-right: 14px; font-size: 14px; }
+.slide-controls .film-toggle { border: 0; width: 42px; height: 42px; }
+.caption { margin-left: auto; margin-right: 14px; font-size: 14px; }
 .slide-controls button {
   display: grid;
   place-items: center;
@@ -143,6 +144,10 @@ button, a { cursor: pointer; }
   .intro { font-size: 17px; }
   .hero-actions { gap: 22px; font-size: 13px; margin-top: 24px; }
   .hero-actions .pill { min-height: 50px; padding: 0 18px; gap: 8px; }
-  .slide-index div { width: 76px; }
+  .slide-index { gap: 10px; }
+  .slide-index div { width: clamp(32px, 14vw, 76px); }
+  .slide-controls button:nth-last-child(2) { margin-left: auto; }
+  .hero-film { height: max(56%, 101vw); max-height: 68%; object-position: right center; }
+  #hero:has(.hero-film)::after { background: linear-gradient(#000c, transparent 20%, #06060655 34%, #060606 56%); }
   .slide-controls button { width: 44px; height: 44px; }
 }

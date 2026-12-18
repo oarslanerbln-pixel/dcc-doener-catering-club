@@ -45,6 +45,8 @@ export const tr: TranslationSchema = {
     primaryCta: 'Fiyat hesapla',
     secondaryCta: 'Etkinlik Galerisini Gör',
     brandKitCta: 'Marka Kiti & Kurallar',
+    play: 'Videoyu oynat',
+    pause: 'Videoyu duraklat',
     viewToggleLabel: 'Sahne kurulumunu değiştir',
     views: {
       station: 'Live-Station · Canlı İstasyon',

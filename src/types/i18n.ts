@@ -84,6 +84,8 @@ export interface TranslationSchema {
     primaryCta: string;
     secondaryCta: string;
     brandKitCta: string;
+    play: string;
+    pause: string;
     viewToggleLabel: string;
     views: {
       station: string;
