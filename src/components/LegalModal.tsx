@@ -75,7 +75,7 @@ export function LegalModal({
             type="button"
             aria-label={`${doc.closeLabel} (Close)`}
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors duration-[260ms] hover:bg-[var(--brand-primary)] hover:text-[var(--btn-text)] cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] hover:text-[var(--btn-text)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -118,7 +118,7 @@ export function LegalModal({
           <button
             type="button"
             onClick={onClose}
-            className="bg-[var(--brand-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--btn-text)] transition-colors duration-[260ms] hover:bg-[var(--brand-hover)] cursor-pointer"
+            className="bg-[var(--action)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--btn-text)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] cursor-pointer"
           >
             {doc.closeLabel}
           </button>

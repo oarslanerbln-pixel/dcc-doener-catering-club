@@ -87,7 +87,7 @@ export function CorporateFaq({
               <div className="flex items-center gap-2.5">
                 <a
                   href={BRAND_METADATA.phoneHref}
-                  className="hover:text-[var(--brand-primary)]"
+                  className="hover:text-[var(--action-hover)]"
                 >
                   {BRAND_METADATA.phoneDisplay}
                 </a>
@@ -95,7 +95,7 @@ export function CorporateFaq({
               <div className="flex items-center gap-2.5">
                 <a
                   href={`mailto:${BRAND_METADATA.email}`}
-                  className="hover:text-[var(--brand-primary)] truncate"
+                  className="hover:text-[var(--action-hover)] truncate"
                 >
                   {BRAND_METADATA.email}
                 </a>
@@ -127,7 +127,7 @@ export function CorporateFaq({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => handleToggle(item.id)}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left font-monument text-base sm:text-lg font-bold text-[var(--text-primary)] transition hover:text-[var(--brand-primary)] cursor-pointer"
+                    className="w-full flex items-center justify-between gap-4 p-5 text-left font-monument text-base sm:text-lg font-bold text-[var(--text-primary)] transition hover:text-[var(--action-hover)] cursor-pointer"
                   >
                     <span>{item.question}</span>
                     <ChevronDown

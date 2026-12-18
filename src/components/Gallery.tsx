@@ -112,7 +112,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
               data-testid="gallery-prev"
               aria-label={t.gallery.prevAria}
               onClick={handlePrev}
-              className="inline-flex h-11 w-11 rounded-full items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--brand-primary)] hover:text-[#050505] cursor-pointer"
+              className="inline-flex h-11 w-11 rounded-full items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--action-hover)] hover:text-[#050505] cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -122,7 +122,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
               data-testid="gallery-next"
               aria-label={t.gallery.nextAria}
               onClick={handleNext}
-              className="inline-flex h-11 w-11 rounded-full items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--brand-primary)] hover:text-[#050505] cursor-pointer"
+              className="inline-flex h-11 w-11 rounded-full items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--action-hover)] hover:text-[#050505] cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -170,7 +170,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
                     aria-label={`${t.gallery.dotAriaPrefix} ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
                     className={`h-2 transition-all duration-300 rounded-sm cursor-pointer ${active
-                      ? 'w-7 bg-[#FFA733] shadow-[0_0_8px_#FFA733]'
+                      ? 'w-7 bg-[var(--action)]'
                       : 'w-2 bg-white/25 hover:bg-white/50'
                       }`}
                   />

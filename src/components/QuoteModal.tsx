@@ -237,7 +237,7 @@ export function QuoteModal({
             type="button"
             aria-label={t.quoteModal.closeAria}
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors duration-[260ms] hover:bg-[var(--brand-primary)] hover:text-[var(--btn-text)] cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] hover:text-[var(--btn-text)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -484,7 +484,7 @@ export function QuoteModal({
             type="button"
             data-testid="modal-whatsapp"
             onClick={handleWhatsAppSubmit}
-            className="flex-1 min-w-[200px] min-h-[48px] inline-flex items-center justify-center gap-2 bg-[var(--brand-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--btn-text)] transition-colors duration-[260ms] hover:bg-[#F2D58B] cursor-pointer"
+            className="flex-1 min-w-[200px] min-h-[48px] inline-flex items-center justify-center gap-2 bg-[var(--action)] px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--btn-text)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] cursor-pointer"
           >
             <MessageCircle className="h-4 w-4" />
             <span>{t.quoteModal.actions.whatsapp}</span>
