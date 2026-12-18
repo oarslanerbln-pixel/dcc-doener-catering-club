@@ -52,7 +52,7 @@ main h2.font-monument, #rechner h2 {
   width: 100%;
   text-align: left;
   padding: 12px;
-  border-radius: 14px;
+  border-radius: var(--control-radius);
   font-weight: 700;
   transition: background .2s;
 }

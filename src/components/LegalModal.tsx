@@ -118,7 +118,7 @@ export function LegalModal({
           <button
             type="button"
             onClick={onClose}
-            className="glass-action"
+            className="outline-action"
           >
             {doc.closeLabel}
           </button>

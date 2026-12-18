@@ -484,7 +484,7 @@ export function QuoteModal({
             type="button"
             data-testid="modal-whatsapp"
             onClick={handleWhatsAppSubmit}
-            className="glass-action flex-1 min-w-[200px] py-3.5"
+            className="outline-action flex-1 min-w-[200px] py-3.5"
           >
             <MessageCircle className="h-4 w-4" />
             <span>{t.quoteModal.actions.whatsapp}</span>
@@ -494,9 +494,9 @@ export function QuoteModal({
             type="button"
             data-testid="modal-email"
             onClick={handleEmailSubmit}
-            className="rounded-md min-h-[48px] inline-flex items-center justify-center gap-2 bg-emerald-400/10 px-5 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors duration-[260ms] hover:bg-emerald-400/20 cursor-pointer"
+            className="outline-action py-3.5"
           >
-            <Mail className="h-4 w-4 text-[#2BC48A]" />
+            <Mail className="h-4 w-4" />
             <span>{EMAIL_ACTION_LABEL[locale]}</span>
           </button>
 
@@ -504,10 +504,10 @@ export function QuoteModal({
             type="button"
             data-testid="modal-copy"
             onClick={handleCopyQuote}
-            className="rounded-md min-h-[48px] inline-flex items-center justify-center gap-2 bg-white/[0.06] px-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors duration-[260ms] hover:bg-white/[0.12] cursor-pointer"
+            className="outline-action py-3.5"
           >
             {copied ? (
-              <Check className="h-4 w-4 text-[#2BC48A]" />
+              <Check className="h-4 w-4" />
             ) : (
               <Copy className="h-4 w-4" />
             )}
@@ -520,7 +520,7 @@ export function QuoteModal({
             type="button"
             data-testid="modal-print"
             onClick={handlePrint}
-            className="rounded-md min-h-[48px] inline-flex items-center justify-center gap-2 bg-white/[0.06] px-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors duration-[260ms] hover:bg-white/[0.12] cursor-pointer"
+            className="outline-action py-3.5"
           >
             <Printer className="h-4 w-4" />
             <span>{t.quoteModal.actions.print}</span>

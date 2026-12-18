@@ -17,9 +17,9 @@
   --border-strong: #262E2B;
   --badge-bg: #111A16;
   --badge-text: #E6BE6A;
-  --control-radius: 7px;
-  --control-fill: rgb(36 210 147 / 18%);
-  --control-border: rgb(106 245 197 / 52%);
+  --control-radius: 0px;
+  --control-fill: transparent;
+  --control-border: #ffffffa8;
   --action: #39D69B;
   --action-hover: #73E8BA;
   --btn-text: #050505;

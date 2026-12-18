@@ -70,7 +70,7 @@ export function Hero() {
           <h1>DÖNER<br/>CATERING<span>.</span></h1>
           <p className="intro">{t.hero.subtitle}</p>
           <div className="hero-actions">
-            <a className="glass-action" href="#rechner">{t.hero.primaryCta}<ArrowUpRight size={21}/></a>
+            <a className="outline-action" href="#rechner">{t.hero.primaryCta}<ArrowUpRight size={21}/></a>
             <a href="#galerie">{t.header.nav.gallery}<ArrowDown size={17}/></a>
           </div>
         </div>
