@@ -245,7 +245,7 @@ export function LogoStudio({
     const liveUrl =
       typeof window !== 'undefined'
         ? `${window.location.origin}/?view=brand-kit#logo-studio`
-        : 'https://catering-rechner-preview.vercel.app/?view=brand-kit#logo-studio';
+        : 'https://doenercateringclub.de/?view=brand-kit#logo-studio';
     return `${header}\n${lines.join('\n')}\n\n${liveUrl}`;
   };
 
