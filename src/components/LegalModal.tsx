@@ -118,7 +118,7 @@ export function LegalModal({
           <button
             type="button"
             onClick={onClose}
-            className="bg-[var(--action)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--btn-text)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] cursor-pointer"
+            className="glass-action"
           >
             {doc.closeLabel}
           </button>

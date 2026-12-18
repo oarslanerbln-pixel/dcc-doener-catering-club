@@ -58,7 +58,7 @@ export function Header() {
             ))}
           </div>}
         </div>
-        <a className="pill" href="#rechner" onClick={() => setOpen(null)}>{t.header.cta}</a>
+        <a className="glass-action" href="#rechner" onClick={() => setOpen(null)}>{t.header.cta}</a>
         <button className="menu-toggle" aria-expanded={open === 'menu'} aria-label={t.mobileBottomBar.ariaLabel}
           onClick={() => setOpen(open === 'menu' ? null : 'menu')}>
           {open === 'menu' ? <X/> : <Menu/>}

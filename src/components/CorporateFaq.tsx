@@ -106,7 +106,7 @@ export function CorporateFaq({
               <button
                 type="button"
                 onClick={onOpenQuoteModal}
-                className="pill w-full"
+                className="glass-action w-full"
               >
                 <span>{desk.cta}</span>
               </button>

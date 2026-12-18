@@ -63,7 +63,7 @@ export function ReceiptSummary({
         {t.receipt.totalGrossLabel}
         <strong data-testid="summary-gross">{formatCurrency(result.totalGross, locale)}</strong>
       </div>
-      <button className="pill" data-testid="quote-open-modal" onClick={onOpenModal}>{t.receipt.modalCta}</button>
+      <button className="glass-action" data-testid="quote-open-modal" onClick={onOpenModal}>{t.receipt.modalCta}</button>
       <button data-testid="quote-whatsapp" onClick={onDirectWhatsApp}>{t.receipt.whatsappCta}</button>
     </aside>
   );
