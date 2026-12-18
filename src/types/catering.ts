@@ -85,6 +85,7 @@ export interface QuoteBuildLabels {
   eventTypeName: string;
   enterpriseLabel: string;
   quoteTitle: string;
+  billingNote?: string;
   guestsLabel: string;
   spitLabel: string;
   setupLabel: string;

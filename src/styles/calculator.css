@@ -20,7 +20,7 @@ main h2.font-monument, #rechner h2 {
 #rechner legend { margin-bottom: 20px; }
 .options fieldset { min-width: 0; }
 .options fieldset + fieldset { margin-top: 52px; }
-.guest-controls, .guest-hints, .event-types, .choice, .total {
+.guest-controls, .guest-hints, .event-types, .choice {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -85,8 +85,18 @@ main h2.font-monument, #rechner h2 {
 #rechner-summary dt { color: #ccc; overflow-wrap: anywhere; }
 #rechner-summary dd { text-align: right; font-variant-numeric: tabular-nums; }
 #rechner-summary p { margin-top: 12px; }
-.total { justify-content: space-between; margin-block: 20px; flex-wrap: wrap; }
-.total strong { font-size: clamp(23px, 2.2vw, 32px); letter-spacing: -.04em; }
+.price-lead, .included { display: grid; gap: 5px; margin-block: 18px; }
+.price-lead strong { font-size: clamp(32px, 3vw, 46px); line-height: 1.1; letter-spacing: -.05em; }
+.price-lead span:last-child { color: #86dfbb; }
+.included span { color: #ddd; }
+.included a { text-decoration: underline; text-underline-offset: 4px; padding-block: 6px; width: fit-content; }
+#rechner-summary summary { cursor: pointer; color: #ccc; padding-block: 10px; }
+#custom-menu { margin: 48px 0 24px; scroll-margin-top: 85px; }
+#custom-menu p { margin-top: 8px; color: #ccc; font-size: 15px; }
+#rechner #custom-menu ~ fieldset legend { font-size: 19px; margin-bottom: 10px; }
+#rechner .menu-list { margin-top: 32px; }
+#rechner .menu-list small { max-width: 32ch; white-space: normal; }
+.menu-list .choice span:last-of-type { flex: 0 0 118px; }
 #rechner-summary button { display: block; width: 100%; min-height: 48px; font-size: 15px; }
 #rechner-summary button + button { color: #75dcb1; }
 .mini-total { display: none; }
@@ -94,10 +104,11 @@ main h2.font-monument, #rechner h2 {
   .mini-total {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     position: sticky;
     top: 80px;
     background: #141414;
-    padding: 14px;
+    padding: 9px 10px;
     margin-bottom: 24px;
     font-size: 14px;
     z-index: 1;
@@ -105,6 +116,10 @@ main h2.font-monument, #rechner h2 {
 }
 @media (max-width: 700px) {
   .mini-total { top: 68px; }
+  .mini-total .outline-action { padding-inline: 9px; font-size: 12px; }
+  .menu-list .choice span:last-of-type { flex-basis: 70px; }
+  .menu-list .choice img { width: 46px; }
+  .menu-list .choice { gap: 6px; }
   .choice { font-size: 13px; padding: 12px 6px; gap: 8px; }
   .choice img { width: 52px; height: 60px; }
   .choice span:first-of-type { overflow-wrap: anywhere; }

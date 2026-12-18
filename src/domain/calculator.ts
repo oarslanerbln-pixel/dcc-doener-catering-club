@@ -278,7 +278,7 @@ export function buildQuoteText(params: BuildQuoteTextParams): string {
   const guestsDisplay = isEnterprise
     ? `800+ (${labels.enterpriseLabel})`
     : result.duoRequiresMinGuests
-      ? `${result.clampedGuests} (${result.effectiveGuests})`
+      ? `${result.clampedGuests} (${labels.billingNote ?? result.effectiveGuests})`
       : String(result.effectiveGuests);
 
   const discountPct = `${Math.round(result.discountRate * 100)}%`;
@@ -286,10 +286,13 @@ export function buildQuoteText(params: BuildQuoteTextParams): string {
     labels.extraNames.length > 0 ? labels.extraNames.join(', ') : labels.noneLabel;
 
   const lines: string[] = [
-    `DCC Döner Catering Club — ${labels.quoteTitle}`,
+    labels.quoteTitle.startsWith("DCC Döner Catering Club")
+      ? labels.quoteTitle
+      : `DCC Döner Catering Club — ${labels.quoteTitle}`,
     `${quoteId}`,
     '',
     `${labels.guestsLabel}: ${guestsDisplay}`,
+    labels.eventTypeName,
     `${labels.spitLabel}: ${labels.meatName} (${formatCurrency(result.unitMeatDiscounted, locale)})`,
     `${labels.discountLabel}: ${discountPct}`,
     `${labels.setupLabel}: ${labels.setupName} (${formatCurrency(result.setupTotalNet, locale)})`,

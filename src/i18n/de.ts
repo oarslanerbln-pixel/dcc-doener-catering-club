@@ -77,8 +77,24 @@ export const de: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'TRANSPARENTER CATERING-RECHNER',
-    title: 'Ihr Catering planen',
-    subtitle: 'Gästezahl, Menü und Service auswählen. Der Preis aktualisiert sich sofort.',
+    title: 'Catering kalkulieren',
+    subtitle: 'Menü wählen oder selbst zusammenstellen. Der Gesamtpreis enthält Service und MwSt.',
+    menus: 'Menüvorschläge',
+    buffet: 'Hähnchen · Buffet',
+    buffetDetail: 'Döner mit Buffetservice. Beilagen separat wählbar.',
+    live: 'Yaprak-Rind · Live-Station',
+    liveDetail: 'Mit Pide, Salat, Saucen und Getränken.',
+    seitan: 'Seitan · Buffet',
+    seitanDetail: 'Seitan-Döner mit Pide, Salat und Saucen.',
+    customize: 'Menü anpassen',
+    taxNote: 'Einzelpreise netto. Der Gesamtpreis enthält 19 % MwSt.',
+    grossUnit: 'Pro Gast inkl. MwSt.',
+    grossTotal: 'Gesamt inkl. MwSt.',
+    breakdown: 'Preisdetails',
+    edit: 'Menü ändern',
+    business: 'Firmendaten (optional)',
+    minimum: 'Abrechnung für mindestens 100 Gäste',
+    estimate: 'Schätzung für 800 Gäste',
     steps: {
       guests: {
         index: '01',
@@ -133,7 +149,7 @@ export const de: TranslationSchema = {
         discountedBadgePrefix: 'inkl.',
         duoMinBadge: 'ab 100 Gästen',
         duoFloorWarning:
-          'Signature Duo erfordert mindestens 100 Gäste — Abrechnungsbasis automatisch auf 100 Gäste gesetzt.',
+          'Ihre Gästezahl bleibt gleich. Für das Signature Duo berechnen wir mindestens 100 Gäste.',
         items: {
           scheiben: {
             roman: 'I',
@@ -248,9 +264,8 @@ export const de: TranslationSchema = {
   },
   quoteModal: {
     eyebrow: 'UNVERBINDLICHE PROJEKTANFRAGE',
-    title: 'Ihr DCC Event-Briefing absenden',
-    subtitle:
-      'Prüfen Sie Ihre Eckdaten, ergänzen Sie den Event-Termin und senden Sie das strukturierte Briefing per WhatsApp, Zwischenablage oder PDF-Druck.',
+    title: 'Angebot anfragen',
+    subtitle: 'Datum und Kontaktdaten ergänzen und per WhatsApp oder E-Mail anfragen.',
     closeAria: 'Anfragefenster schließen',
     enterpriseBadge: 'Über 800 Gäste',
     kpis: {
@@ -270,7 +285,7 @@ export const de: TranslationSchema = {
         placeholder: 'z. B. Berlin Tech GmbH',
       },
       email: {
-        label: 'Geschäftliche E-Mail',
+        label: 'E-Mail',
         placeholder: 'name@unternehmen.de',
       },
       phone: {

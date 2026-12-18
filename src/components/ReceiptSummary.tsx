@@ -32,39 +32,52 @@ export function ReceiptSummary({
   return (
     <aside className="dcc-sticky-summary" id="rechner-summary" aria-label={t.receipt.title}>
       <h3>{t.receipt.title}</h3>
-      <small>{t.receipt.eyebrow} · {quoteId}</small>
+      <div className="price-lead" aria-live="polite">
+        <strong data-testid="summary-gross">{formatCurrency(result.totalGross, locale)}</strong>
+        <span>{isEnterprise ? t.calculator.estimate : t.calculator.grossTotal}</span>
+        {!result.duoRequiresMinGuests && (
+          <span>{t.calculator.grossUnit} · {formatCurrency(result.perGuestGross, locale)}</span>
+        )}
+      </div>
       {isEnterprise && <p data-testid="receipt-enterprise-banner">{t.receipt.enterpriseBanner}</p>}
       {result.duoRequiresMinGuests && <p data-testid="receipt-duo-notice">{t.receipt.duoAppliedNotice}</p>}
-      <dl>
-        <dt>{t.calculator.steps.guests.eventTypes[input.eventType].label}</dt>
-        <dd>{isEnterprise ? '800+' : result.effectiveGuests} {t.calculator.steps.guests.guestUnitPlural}</dd>
-        <dt>{t.calculator.steps.spits.items[input.meatId].title}
-          {discountPct > 0 && <small> −{discountPct}%</small>}
-        </dt>
-        <dd>{formatCurrency(result.meatTotalNet, locale)}</dd>
-        <dt>{t.calculator.steps.setups.items[input.setupId].title}</dt>
-        <dd>{formatCurrency(result.setupTotalNet, locale)}</dd>
-        <dt>{t.receipt.extrasLabel}
-          <small>{activeExtras.map(id => t.calculator.steps.extras.items[id].title).join(', ')}</small>
-        </dt>
-        <dd>{formatCurrency(result.extrasTotalNet, locale)}</dd>
-      </dl>
-      <dl>
-        <dt>{t.receipt.perGuestNetLabel}</dt>
-        <dd data-testid="summary-per-guest">{formatCurrency(result.perGuestNet, locale)}</dd>
-        <dt>{t.receipt.perGuestGrossLabel}</dt>
-        <dd>{formatCurrency(result.perGuestGross, locale)}</dd>
-        <dt>{t.receipt.subtotalNetLabel}</dt>
-        <dd data-testid="summary-net">{formatCurrency(result.subtotalNet, locale)}</dd>
-        <dt>{t.receipt.vatLabel}</dt>
-        <dd data-testid="summary-vat">{formatCurrency(result.vatAmount, locale)}</dd>
-      </dl>
-      <div className="total" aria-live="polite">
-        {t.receipt.totalGrossLabel}
-        <strong data-testid="summary-gross">{formatCurrency(result.totalGross, locale)}</strong>
+      <div className="included">
+        <strong>{isEnterprise ? '800+' : result.clampedGuests} {t.calculator.steps.guests.guestUnitPlural} · {t.calculator.steps.guests.eventTypes[input.eventType].label}</strong>
+        <span>{t.calculator.steps.spits.items[input.meatId].title}</span>
+        <span>{t.calculator.steps.setups.items[input.setupId].title}</span>
+        <span>{activeExtras.length
+          ? activeExtras.map(id => t.calculator.steps.extras.items[id].title).join(' · ')
+          : t.receipt.extrasNone}</span>
+        <a href="#custom-menu">{t.calculator.edit}</a>
       </div>
       <button className="outline-action" data-testid="quote-open-modal" onClick={onOpenModal}>{t.receipt.modalCta}</button>
       <button data-testid="quote-whatsapp" onClick={onDirectWhatsApp}>{t.receipt.whatsappCta}</button>
+      <details>
+        <summary>{t.calculator.breakdown}</summary>
+        <small>{t.receipt.refLabel} · {quoteId}</small>
+        <dl>
+          <dt>{t.calculator.steps.guests.eventTypes[input.eventType].label}</dt>
+          <dd>{isEnterprise ? '800+' : result.clampedGuests} {t.calculator.steps.guests.guestUnitPlural}</dd>
+          <dt>{t.calculator.steps.spits.items[input.meatId].title}
+            {discountPct > 0 && <small> −{discountPct}%</small>}
+          </dt>
+          <dd>{formatCurrency(result.meatTotalNet, locale)}</dd>
+          <dt>{t.calculator.steps.setups.items[input.setupId].title}</dt>
+          <dd>{formatCurrency(result.setupTotalNet, locale)}</dd>
+          <dt>{t.receipt.extrasLabel}
+            <small>{activeExtras.map(id => t.calculator.steps.extras.items[id].title).join(', ')}</small>
+          </dt>
+          <dd>{formatCurrency(result.extrasTotalNet, locale)}</dd>
+        </dl>
+        <dl>
+          <dt>{t.receipt.perGuestNetLabel}</dt>
+          <dd data-testid="summary-per-guest">{formatCurrency(result.perGuestNet, locale)}</dd>
+          <dt>{t.receipt.subtotalNetLabel}</dt>
+          <dd data-testid="summary-net">{formatCurrency(result.subtotalNet, locale)}</dd>
+          <dt>{t.receipt.vatLabel}</dt>
+          <dd data-testid="summary-vat">{formatCurrency(result.vatAmount, locale)}</dd>
+        </dl>
+      </details>
     </aside>
   );
 }

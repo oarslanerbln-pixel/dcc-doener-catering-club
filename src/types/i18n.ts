@@ -118,6 +118,22 @@ export interface TranslationSchema {
     eyebrow: string;
     title: string;
     subtitle: string;
+    menus: string;
+    buffet: string;
+    buffetDetail: string;
+    live: string;
+    liveDetail: string;
+    seitan: string;
+    seitanDetail: string;
+    customize: string;
+    taxNote: string;
+    grossUnit: string;
+    grossTotal: string;
+    breakdown: string;
+    edit: string;
+    business: string;
+    minimum: string;
+    estimate: string;
     steps: {
       guests: {
         index: string;

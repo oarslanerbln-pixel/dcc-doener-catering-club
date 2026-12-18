@@ -144,6 +144,7 @@ function AppContent(): React.ReactElement {
         t.calculator.steps.guests.eventTypes[calculatorInput.eventType].label,
       enterpriseLabel: t.quoteModal.enterpriseBadge,
       quoteTitle: t.quoteTemplates.header,
+      billingNote: t.receipt.duoAppliedNotice,
       guestsLabel: t.quoteTemplates.guestsLine,
       spitLabel: t.quoteTemplates.spitLine,
       setupLabel: t.quoteTemplates.setupLine,

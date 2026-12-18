@@ -5,7 +5,7 @@ import {
   SETUP_CATALOG,
 } from '../data/catalog';
 import {
-  DUO_MIN_GUESTS,
+  calculateCateringQuote,
   formatCurrency,
   getDiscountRate,
   MAX_GUESTS,
@@ -19,7 +19,6 @@ import type {
   CalculatorResult,
   EventType,
   ExtraId,
-  MeatId,
   SetupId,
 } from '../types/catering';
 import { ReceiptSummary } from './ReceiptSummary';
@@ -35,6 +34,15 @@ export interface CalculatorProps {
 }
 
 const EVENT_TYPES: readonly EventType[] = ['corporate', 'private', 'festival'];
+
+const menus = [
+  { id: 'buffet', meatId: 'chicken', setupId: 'buffet',
+    extras: { bread_salad: false, drinks: false, dessert: false } },
+  { id: 'live', meatId: 'scheiben', setupId: 'station',
+    extras: { bread_salad: true, drinks: true, dessert: false } },
+  { id: 'seitan', meatId: 'vegan', setupId: 'buffet',
+    extras: { bread_salad: true, drinks: false, dessert: false } },
+] as const;
 
 export function Calculator({
   quoteId,
@@ -72,16 +80,6 @@ export function Calculator({
     onChangeInput((prev) => ({ ...prev, eventType: ev }));
   };
 
-  const handleSelectMeat = (meatId: MeatId) => {
-    setNotice(null);
-    onChangeInput((prev) => {
-      if (meatId === 'duo' && prev.guests < DUO_MIN_GUESTS) {
-        return { ...prev, meatId, guests: DUO_MIN_GUESTS };
-      }
-      return { ...prev, meatId };
-    });
-  };
-
   const handleSelectSetup = (setupId: SetupId) => {
     onChangeInput((prev) => ({ ...prev, setupId }));
   };
@@ -96,6 +94,7 @@ export function Calculator({
     }));
   };
 
+  const copy = t.calculator;
   const discountPct = Math.round(result.discountRate * 100);
   return (
     <section id="rechner" className="shell">
@@ -103,9 +102,13 @@ export function Calculator({
       <p>{t.calculator.subtitle}</p>
       <div className="dcc-configurator-grid">
         <div className="options">
-          <a className="mini-total" href="#rechner-summary" data-testid="mobile-calculator-sticky-bar">
-            {t.receipt.totalGrossLabel} <strong>{formatCurrency(result.totalGross, locale)} ↓</strong>
-          </a>
+          <div className="mini-total" data-testid="mobile-calculator-sticky-bar">
+            <a href="#rechner-summary">
+              <strong>{formatCurrency(result.totalGross, locale)} ↓</strong>
+              <small>{result.enterprise800Plus ? copy.estimate : copy.grossTotal}</small>
+            </a>
+            <button className="outline-action" onClick={onOpenModal}>{t.receipt.modalCta}</button>
+          </div>
           <fieldset>
             <legend>{guests.title}</legend>
             <div className="guest-controls">
@@ -140,6 +143,26 @@ export function Calculator({
               ))}
             </div>
           </fieldset>
+          <fieldset className="menu-list">
+            <legend>{copy.menus}</legend>
+            {menus.map(({ id, meatId, setupId, extras }) => {
+              const menu = { meatId, setupId, extras };
+              const price = calculateCateringQuote({ ...input, ...menu });
+              const selected = input.meatId === meatId && input.setupId === setupId &&
+                EXTRAS_CATALOG.every(extra => input.extras[extra.id] === extras[extra.id]);
+              return (
+                <Choice key={id} testId={'menu-' + id} selected={selected}
+                  image={MEAT_CATALOG.find(item => item.id === meatId)?.image}
+                  title={copy[id]} detail={copy[`${id}Detail`]}
+                  price={formatCurrency(price.perGuestGross, locale)} suffix={copy.grossUnit}
+                  onSelect={() => onChangeInput(prev => ({ ...prev, ...menu }))} />
+              );
+            })}
+          </fieldset>
+          <div id="custom-menu">
+            <h3>{copy.customize}</h3>
+            <p>{copy.taxNote}</p>
+          </div>
           <fieldset>
             <legend>{spits.title}</legend>
             {result.duoRequiresMinGuests && <p data-testid="duo-min-warning">{spits.duoFloorWarning}</p>}
@@ -148,9 +171,9 @@ export function Calculator({
               return (
                 <Choice key={meat.id} testId={'meat-' + meat.id} image={meat.image}
                   title={spits.items[meat.id].title}
-                  detail={meat.id === 'duo' ? spits.duoMinBadge : spits.items[meat.id].dietaryTag}
+                  detail={meat.id === 'duo' ? copy.minimum : spits.items[meat.id].dietaryTag}
                   price={formatCurrency(price, locale)} suffix={spits.perGuestSuffix}
-                  selected={input.meatId === meat.id} onSelect={() => handleSelectMeat(meat.id)}/>
+                  selected={input.meatId === meat.id} onSelect={() => onChangeInput(prev => ({ ...prev, meatId: meat.id }))}/>
               );
             })}
           </fieldset>

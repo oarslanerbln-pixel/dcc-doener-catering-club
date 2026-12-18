@@ -42,7 +42,7 @@ export const tr: TranslationSchema = {
     headlineAccent: 'Yaprak Döner',
     headlineSuffix: 'Catering.',
     subtitle: 'El yapımı yaprak döner, etkinliğinizde taze kesilir. 30 kişiden 800 kişiyi aşan davetlere kadar.',
-    primaryCta: 'Fiyat hesapla',
+    primaryCta: 'Fiyatı hesapla',
     secondaryCta: 'Etkinlik Galerisini Gör',
     brandKitCta: 'Marka Kiti & Kurallar',
     play: 'Videoyu oynat',
@@ -77,12 +77,28 @@ export const tr: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'ŞEFFAF CATERING HESAPLAYICI',
-    title: 'Davetinizi planlayın',
-    subtitle: 'Kişi sayısını, menüyü ve servisi seçin. Fiyat anında güncellenir.',
+    title: 'Davetinizin maliyeti',
+    subtitle: 'Bir menü seçin veya kendi menünüzü oluşturun. Toplam fiyata servis ve KDV dahil.',
+    menus: 'Hazır menüler',
+    buffet: 'Tavuk döner · Büfe',
+    buffetDetail: 'Döner ve büfe servisi. Yan ürünler ayrıca seçilir.',
+    live: 'Yaprak dana · Canlı kesim',
+    liveDetail: 'Pide, salata, soslar ve içecekler dahil.',
+    seitan: 'Vegan döner · Büfe',
+    seitanDetail: 'Seitan döner, pide, salata ve soslar.',
+    customize: 'Menünüzü özelleştirin',
+    taxNote: 'Aşağıdaki kalemler KDV hariçtir. Toplama %19 KDV dahildir.',
+    grossUnit: 'Kişi başı, KDV dahil',
+    grossTotal: 'Toplam, KDV dahil',
+    breakdown: 'Fiyat dökümü',
+    edit: 'Menüyü değiştir',
+    business: 'Şirket bilgileri (isteğe bağlı)',
+    minimum: 'En az 100 kişilik ücret uygulanır',
+    estimate: '800 kişi için tahmini tutar',
     steps: {
       guests: {
         index: '01',
-        title: 'Misafir Sayısı & Etkinlik Türü',
+        title: 'Kişi sayısı ve davet türü',
         subtitle:
           'Katılımcı sayısını belirleyin (30–800 kişi) veya 800+ Kurumsal büyük etkinlik seçeneğini etkinleştirin.',
         inputLabel: 'Misafir Sayısı',
@@ -96,7 +112,7 @@ export const tr: TranslationSchema = {
         clampedMinNotice: 'Minimum 30 kişi sınırına göre uyarlandı.',
         clampedMaxNotice:
           'Hesaplayıcı tabanı 800 kişiye sabitlendi — 800+ Kurumsal talep aktif.',
-        enterpriseToggle: '800+ Kurumsal / Büyük Etkinlik',
+        enterpriseToggle: '800 kişiden fazla',
         enterpriseActiveNote:
           '800+ Kurumsal mod aktif: özet fişi 800 kişilik taban bütçeyi gösterir, teklifiniz tam ölçeği taşır.',
         tiersLabel: 'Tüm döner çeşitlerinde otomatik hacim indirimi',
@@ -111,29 +127,29 @@ export const tr: TranslationSchema = {
         eventTypeLabel: 'Etkinlik Kategorisi',
         eventTypes: {
           corporate: {
-            label: 'Kurumsal / Zirve',
+            label: 'Kurumsal',
             hint: 'KDV faturalandırma & B2B dakiklik',
           },
           private: {
-            label: 'Düğün / VIP',
+            label: 'Özel davet',
             hint: 'Gece yarısı canlı kesim şovu',
           },
           festival: {
-            label: 'Festival / Açık Hava',
+            label: 'Festival',
             hint: 'Açık alanda yüksek servis hızı',
           },
         },
       },
       spits: {
         index: '02',
-        title: 'Üretim Mutfağından Döner Seçimi',
+        title: 'Döner seçimi',
         subtitle:
           'Her döner Berlin’de günlük olarak el emeğiyle hazırlanır — %100 yaprak etten özel vegan seitan dönere kadar.',
         perGuestSuffix: '/ kişi',
         discountedBadgePrefix: 'dahil',
         duoMinBadge: 'min. 100 kişi',
         duoFloorWarning:
-          'Signature Duo en az 100 kişi için sunulur — hesaplama tabanı otomatik olarak 100 kişiye ayarlandı.',
+          'Misafir sayınız değişmedi. Çift döner için ücret 100 kişi üzerinden hesaplandı.',
         items: {
           scheiben: {
             roman: 'I',
@@ -174,14 +190,14 @@ export const tr: TranslationSchema = {
       },
       setups: {
         index: '03',
-        title: 'Kurulum & Sunum Mimarisi',
+        title: 'Servis şekli',
         subtitle:
           'Mekânınıza uygun mimari kurulum — otel balo salonlarından açık hava festival avlularına kadar.',
         flatFeeLabel: 'Sabit kurulum bedeli (net)',
         items: {
           station: {
             badge: 'İç Mekân & Teras',
-            title: 'Live-Station (Mat Çelik)',
+            title: 'Yerinde canlı kesim',
             spec: 'Entegre havalandırmalı, ısı köprülü paslanmaz çelik ve eskitme pirinç detaylı canlı kesim istasyonu.',
           },
           truck: {
@@ -191,14 +207,14 @@ export const tr: TranslationSchema = {
           },
           buffet: {
             badge: 'Kompakt & Hızlı',
-            title: 'Executive Açık Büfe Barı',
+            title: 'Açık büfe',
             spec: 'Yoğun konferans öğle araları için taze kesilmiş porsiyonlarla kurulan şık ve pratik sunum düzeni.',
           },
         },
       },
       extras: {
         index: '04',
-        title: 'Kişi Başı Ekstra Seçenekler',
+        title: 'İsteğe bağlı ekstralar',
         subtitle:
           'Taş fırın pide, Berlin içecek barı ve Gaziantep fıstıklı baklava ile deneyimi tamamlayın.',
         perGuestSuffix: 'kişi başı',
@@ -241,18 +257,17 @@ export const tr: TranslationSchema = {
     enterpriseBanner:
       '800+ Kurumsal Talep: Özet, özel büyük etkinlik teklifiniz için 800 kişilik taban bütçeyi gösterir.',
     duoAppliedNotice:
-      'Duo alt sınırı aktif: hesaplama 100 kişi tabanı üzerinden yapılmıştır.',
+      'Çift döner için en az 100 kişilik ücret alınır.',
     whatsappCta: 'WhatsApp ile Gönder',
-    modalCta: 'Teklif Al',
+    modalCta: 'Teklif iste',
     mobileBarJump: 'Teklif',
   },
   quoteModal: {
     eyebrow: 'BAĞLAYICI OLMAYAN ETKİNLİK ÖZETİ',
-    title: 'DCC Catering Talebinizi İletin',
-    subtitle:
-      'Hesaplama özetinizi kontrol edin, etkinlik tarihini ve iletişim bilgilerinizi ekleyip WhatsApp, pano veya yazdır ile paylaşın.',
+    title: 'Teklif isteyin',
+    subtitle: 'Tarih ve iletişim bilgilerinizi girin. Talebinizi WhatsApp veya e-postayla gönderebilirsiniz.',
     closeAria: 'Teklif penceresini kapat',
-    enterpriseBadge: '800+ Kurumsal / Büyük Etkinlik',
+    enterpriseBadge: '800 kişiden fazla',
     kpis: {
       guests: 'Misafir',
       perGuestNet: 'Kişi Başı (Net)',
@@ -262,7 +277,7 @@ export const tr: TranslationSchema = {
     },
     fields: {
       name: {
-        label: 'Yetkili Ad Soyad',
+        label: 'Ad soyad',
         placeholder: 'örn. Çağlar Yıldırım',
       },
       company: {
@@ -270,7 +285,7 @@ export const tr: TranslationSchema = {
         placeholder: 'örn. Berlin Tech GmbH',
       },
       email: {
-        label: 'Kurumsal E-posta',
+        label: 'E-posta',
         placeholder: 'ad@sirket.com',
       },
       phone: {
@@ -601,7 +616,7 @@ export const tr: TranslationSchema = {
         id: 'capacity',
         question: 'DCC 800 kişiyi aşan büyük festivallerde hizmet verebilir mi?',
         answer:
-          'Evet. 1. adımda "800+ Kurumsal / Büyük Etkinlik" seçeneğini işaretleyip talep iletin; birden fazla Event-Trailer ve çift istasyonla özel vardiya planı hazırlıyoruz.',
+          'Evet. 1. adımda "800 kişiden fazla" seçeneğini işaretleyip talep iletin; birden fazla Event-Trailer ve çift istasyonla özel vardiya planı hazırlıyoruz.',
       },
     ],
   },
@@ -936,7 +951,7 @@ export const tr: TranslationSchema = {
     dateLine: 'Hazırlanma Tarihi',
     eventTypeLine: 'Etkinlik Türü',
     guestsLine: 'Misafir Sayısı',
-    enterpriseNoteLine: 'Not: 800+ Kurumsal / Büyük Etkinlik Talebi',
+    enterpriseNoteLine: '800 kişiyi aşan etkinlik talebi',
     spitLine: 'Döner Seçimi',
     discountLine: 'Hacim İndirimi',
     setupLine: 'Kurulum Türü',

@@ -42,7 +42,7 @@ export const en: TranslationSchema = {
     headlineAccent: 'Yaprak Döner',
     headlineSuffix: 'Catering.',
     subtitle: 'Hand-layered yaprak döner, sliced fresh on site. For events with 30 to 800+ guests.',
-    primaryCta: 'Calculate price',
+    primaryCta: 'Get pricing',
     secondaryCta: 'Explore Event Gallery',
     brandKitCta: 'Brand Kit & Guidelines',
     play: 'Play video',
@@ -77,8 +77,24 @@ export const en: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'TRANSPARENT CATERING CALCULATOR',
-    title: 'Plan your catering',
-    subtitle: 'Choose your guests, menu and service. Prices update instantly.',
+    title: 'Estimate your catering cost',
+    subtitle: 'Choose a menu or build your own. The total includes service and VAT.',
+    menus: 'Suggested menus',
+    buffet: 'Chicken · Buffet',
+    buffetDetail: 'Chicken döner with buffet service. Sides optional.',
+    live: 'Yaprak beef · Live station',
+    liveDetail: 'Includes pide, salad, sauces and drinks.',
+    seitan: 'Seitan · Buffet',
+    seitanDetail: 'Seitan döner with pide, salad and sauces.',
+    customize: 'Customize your menu',
+    taxNote: 'Individual prices exclude VAT. The total includes 19% VAT.',
+    grossUnit: 'Per guest incl. VAT',
+    grossTotal: 'Total incl. VAT',
+    breakdown: 'Price breakdown',
+    edit: 'Edit menu',
+    business: 'Business details (optional)',
+    minimum: 'Minimum charge for 100 guests',
+    estimate: 'Estimate for 800 guests',
     steps: {
       guests: {
         index: '01',
@@ -133,7 +149,7 @@ export const en: TranslationSchema = {
         discountedBadgePrefix: 'incl.',
         duoMinBadge: 'min. 100 guests',
         duoFloorWarning:
-          'Signature Duo requires at least 100 guests — billing baseline automatically adjusted to 100 guests.',
+          'Your guest count stays the same. The Signature Duo price covers a minimum of 100 guests.',
         items: {
           scheiben: {
             roman: 'I',
@@ -243,14 +259,13 @@ export const en: TranslationSchema = {
     duoAppliedNotice:
       'Duo minimum active: pricing calculated on a 100-guest baseline.',
     whatsappCta: 'Send via WhatsApp',
-    modalCta: 'Request Quote',
+    modalCta: 'Request quote',
     mobileBarJump: 'Quote',
   },
   quoteModal: {
     eyebrow: 'NON-BINDING EVENT BRIEFING',
-    title: 'Submit Your DCC Catering Inquiry',
-    subtitle:
-      'Review your live calculation, add your event date and contact details, and export your briefing via WhatsApp, clipboard, or print.',
+    title: 'Request a quote',
+    subtitle: 'Enter your contact details and event date, then send your request via WhatsApp or email.',
     closeAria: 'Close quote dialog',
     enterpriseBadge: '800+ Enterprise / Custom Event',
     kpis: {
@@ -270,7 +285,7 @@ export const en: TranslationSchema = {
         placeholder: 'e.g. Berlin Tech GmbH',
       },
       email: {
-        label: 'Business Email',
+        label: 'Email',
         placeholder: 'name@company.com',
       },
       phone: {
