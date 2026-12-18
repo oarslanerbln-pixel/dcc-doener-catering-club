@@ -1,11 +1,6 @@
 import React, { useState } from 'react';
 import {
   ChevronDown,
-  Clock,
-  FileText,
-  Mail,
-  Phone,
-  ShieldCheck,
 } from 'lucide-react';
 import { BRAND_METADATA } from '../data/catalog';
 import { useLocale } from '../i18n';
@@ -57,11 +52,8 @@ export function CorporateFaq({
       id="faq"
       className="border-b border-[var(--border-main)] py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
+      <div className="shell space-y-10">
         <div className="max-w-2xl space-y-2.5">
-          <p className="font-eyebrow text-xs sm:text-[13.5px] font-bold uppercase tracking-[0.20em] text-[#E6C986]">
-            {t.faq.eyebrow}
-          </p>
           <h2 className="font-monument text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
             {t.faq.title}
           </h2>
@@ -85,17 +77,14 @@ export function CorporateFaq({
               {desk.body}
             </p>
 
-            <div className="space-y-2.5 border-y border-[var(--border-main)] py-4 font-mono text-xs text-[var(--text-secondary)]">
+            <div className="space-y-2.5 py-4 font-mono text-xs text-[var(--text-secondary)]">
               <div className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 text-[var(--brand-primary)] shrink-0" />
                 <span>{desk.sla}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-[var(--accent-emerald)] shrink-0" />
                 <span>{desk.halalNote}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[var(--brand-primary)] shrink-0" />
                 <a
                   href={BRAND_METADATA.phoneHref}
                   className="hover:text-[var(--brand-primary)]"
@@ -104,7 +93,6 @@ export function CorporateFaq({
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[var(--brand-primary)] shrink-0" />
                 <a
                   href={`mailto:${BRAND_METADATA.email}`}
                   className="hover:text-[var(--brand-primary)] truncate"
@@ -118,9 +106,8 @@ export function CorporateFaq({
               <button
                 type="button"
                 onClick={onOpenQuoteModal}
-                className="dcc-btn-primary w-full"
+                className="pill w-full"
               >
-                <FileText className="h-4 w-4" />
                 <span>{desk.cta}</span>
               </button>
             )}
@@ -134,7 +121,7 @@ export function CorporateFaq({
                 <div
                   key={item.id}
                   data-testid={`faq-item-${item.id}`}
-                  className="dcc-lux-card"
+                  className="py-1"
                 >
                   <button
                     type="button"

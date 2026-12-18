@@ -208,9 +208,8 @@ export function QuoteModal({
           backgroundColor: 'var(--bg-card)',
           color: 'var(--text-primary)',
         }}
-        className="relative my-auto w-full max-w-2xl bg-[#0B0D0C] shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="relative my-auto w-full max-w-2xl rounded-2xl bg-[#101010] shadow-2xl max-h-[92vh] overflow-y-auto"
       >
-        <div className="h-[2px] w-full bg-gradient-to-r from-white via-[#E6C986] to-[#FFA733]" />
         <div className="p-4 sm:p-7">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border-main)] pb-4">
@@ -317,7 +316,7 @@ export function QuoteModal({
               placeholder={t.quoteModal.fields.name.placeholder}
               value={contact.name}
               onChange={(e) => handleFieldChange('name', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
             {errors.name && (
               <p
@@ -345,7 +344,7 @@ export function QuoteModal({
               placeholder={t.quoteModal.fields.company.placeholder}
               value={contact.company ?? ''}
               onChange={(e) => handleFieldChange('company', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
           </div>
 
@@ -365,7 +364,7 @@ export function QuoteModal({
               placeholder={t.quoteModal.fields.email.placeholder}
               value={contact.email}
               onChange={(e) => handleFieldChange('email', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
             {errors.email && (
               <p
@@ -393,7 +392,7 @@ export function QuoteModal({
               placeholder={t.quoteModal.fields.phone.placeholder}
               value={contact.phone}
               onChange={(e) => handleFieldChange('phone', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
             {errors.phone && (
               <p
@@ -420,7 +419,7 @@ export function QuoteModal({
               min={getTodayIso()}
               value={contact.eventDate}
               onChange={(e) => handleFieldChange('eventDate', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
             {errors.eventDate && (
               <p
@@ -447,7 +446,7 @@ export function QuoteModal({
               placeholder={t.quoteModal.fields.vatId.placeholder}
               value={contact.vatId ?? ''}
               onChange={(e) => handleFieldChange('vatId', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
             {errors.vatId && (
               <p
@@ -474,7 +473,7 @@ export function QuoteModal({
               placeholder={t.quoteModal.fields.notes.placeholder}
               value={contact.notes ?? ''}
               onChange={(e) => handleFieldChange('notes', e.target.value)}
-              className="w-full bg-[var(--bg-main)] px-3.5 py-2 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+              className="w-full rounded-lg bg-[#202020] px-3.5 py-2 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
             />
           </div>
         </div>

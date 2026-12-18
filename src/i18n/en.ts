@@ -37,13 +37,12 @@ export const en: TranslationSchema = {
     ariaLabel: 'DCC Döner Catering Club intro sequence',
   },
   hero: {
-    eyebrow: 'BERLIN · 100% YAPRAK · 30–800+ GUESTS',
+    eyebrow: 'Live catering in Berlin',
     headlinePrefix: 'Live',
     headlineAccent: 'Yaprak Döner',
     headlineSuffix: 'Catering.',
-    subtitle:
-      'Hand-stacked Yaprak layers, open-ember sear, and Berlin precision — carved live off the spit for corporate summits, weddings, and private receptions from 30 guests.',
-    primaryCta: 'Calculate Your Quote',
+    subtitle: 'Hand-layered yaprak döner, sliced fresh on site. For events with 30 to 800+ guests.',
+    primaryCta: 'Calculate price',
     secondaryCta: 'Explore Event Gallery',
     brandKitCta: 'Brand Kit & Guidelines',
     viewToggleLabel: 'Switch hero stage setup',
@@ -76,9 +75,8 @@ export const en: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'TRANSPARENT CATERING CALCULATOR',
-    title: 'Price Your Event in Real Time',
-    subtitle:
-      'Four structured steps with instant net, 19% VAT, gross, and per-guest breakdown including automatic volume tiers.',
+    title: 'Plan your catering',
+    subtitle: 'Choose your guests, menu and service. Prices update instantly.',
     steps: {
       guests: {
         index: '01',
@@ -223,7 +221,7 @@ export const en: TranslationSchema = {
   },
   receipt: {
     eyebrow: 'LIVE QUOTE · ESTIMATE',
-    title: 'Catering Summary',
+    title: 'Your estimate',
     refLabel: 'Reference',
     dateLabel: 'Prepared',
     guestsLabel: 'Guest Count',
@@ -316,7 +314,7 @@ export const en: TranslationSchema = {
   },
   gallery: {
     eyebrow: 'EVENT SCENARIOS',
-    title: 'Engineered for Berlin Nights & Corporate Summits',
+    title: 'Events in Berlin',
     subtitle:
       'Four proven deployment formats — from focused office lunches to full-scale festival courtyards.',
     prevAria: 'Previous',

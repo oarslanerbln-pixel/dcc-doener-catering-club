@@ -113,6 +113,7 @@ export async function pickVisible(primary: Locator, fallback?: Locator): Promise
 }
 
 export async function switchLocale(page: Page, locale: SupportedLocale): Promise<void> {
+  await page.locator('header .language').click();
   const primary = page.locator(`[data-testid="lang-${locale}"]`);
   const fallback = page.getByRole('button', { name: new RegExp(`^${locale}$`, 'i') });
   const target = await pickVisible(primary, fallback);

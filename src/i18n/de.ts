@@ -37,13 +37,12 @@ export const de: TranslationSchema = {
     ariaLabel: 'Intro-Sequenz von DCC Döner Catering Club',
   },
   hero: {
-    eyebrow: 'BERLIN · 100 % YAPRAK · 30–800+ GÄSTE',
+    eyebrow: 'Live-Catering in Berlin',
     headlinePrefix: 'Live',
     headlineAccent: 'Yaprak Döner',
     headlineSuffix: 'Catering.',
-    subtitle:
-      'Handgesteckte Yaprak-Schichten, offene Glut und Berliner Präzision — frisch am Spieß geschnitten für Corporate Events, Hochzeiten und große Empfänge ab 30 Gästen.',
-    primaryCta: 'Budget jetzt kalkulieren',
+    subtitle: 'Handgeschichteter Yaprak Döner, frisch vor Ort geschnitten. Für Events mit 30 bis 800+ Gästen.',
+    primaryCta: 'Preis berechnen',
     secondaryCta: 'Event-Galerie ansehen',
     brandKitCta: 'Brand Kit & Richtlinien',
     viewToggleLabel: 'Bühnen-Setup umschalten',
@@ -76,13 +75,12 @@ export const de: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'TRANSPARENTER CATERING-RECHNER',
-    title: 'Kalkulieren Sie Ihr Event in Echtzeit',
-    subtitle:
-      'Vier präzise Schritte mit sofortigem Netto-, 19 % MwSt.- und Pro-Gast-Ausweis inklusive automatischer Volumenstaffel.',
+    title: 'Ihr Catering planen',
+    subtitle: 'Gästezahl, Menü und Service auswählen. Der Preis aktualisiert sich sofort.',
     steps: {
       guests: {
         index: '01',
-        title: 'Gästeanzahl & Event-Format',
+        title: 'Gäste und Anlass',
         subtitle:
           'Wählen Sie die Personenzahl (30–800 Gäste) oder aktivieren Sie die 800+ Enterprise-Anfrage.',
         inputLabel: 'Gästeanzahl',
@@ -96,13 +94,13 @@ export const de: TranslationSchema = {
         clampedMinNotice: 'Auf das Mindestvolumen von 30 Gästen angepasst.',
         clampedMaxNotice:
           'Kalkulator-Basis auf 800 Gäste begrenzt — 800+ Großevent aktiviert.',
-        enterpriseToggle: '800+ Großevent (Enterprise)',
+        enterpriseToggle: 'Über 800 Gäste',
         enterpriseActiveNote:
           '800+ Enterprise-Modus aktiv: Basisrechnung für 800 Gäste als Richtwert, individuelles Großevent-Konzept im Angebot.',
         tiersLabel: 'Automatischer Mengenrabatt auf alle Spieße',
         tiers: {
           tier0: '30–99 · Basispreis',
-          tier5: '100–249 · 5 % Rabatt',
+          tier5: '5 % Rabatt ab 100 Gästen',
           tier10: '250–499 · 10 % Rabatt',
           tier15: '500–800+ · 15 % Rabatt',
         },
@@ -111,22 +109,22 @@ export const de: TranslationSchema = {
         eventTypeLabel: 'Event-Kategorie',
         eventTypes: {
           corporate: {
-            label: 'Corporate / Summit',
+            label: 'Firmenfeier',
             hint: 'Rechnungslegung & B2B-Timing',
           },
           private: {
-            label: 'Hochzeit / VIP',
+            label: 'Privatfeier',
             hint: 'Mitternachts-Show & Gala-Service',
           },
           festival: {
-            label: 'Festival / Open-Air',
+            label: 'Festival',
             hint: 'High-Speed-Durchsatz am Hof',
           },
         },
       },
       spits: {
         index: '02',
-        title: 'Spieß-Auswahl aus der Manufaktur',
+        title: 'Döner auswählen',
         subtitle:
           'Jeder Spieß wird täglich frisch in Berlin gesteckt — vom klassischen Kalb bis zum 100 % pflanzlichen Seitan-Spieß.',
         perGuestSuffix: '/ Gast',
@@ -152,7 +150,7 @@ export const de: TranslationSchema = {
           chicken: {
             roman: 'III',
             badge: 'Leicht & Würzig',
-            title: 'Chicken-Döner (Hähnchen)',
+            title: 'Hähnchendöner',
             spec: 'Saftige Hähnchenoberkeule in Joghurt-, Zitronen- und Aleppo-Pfeffer-Marinade für leichte Business-Lunches.',
             dietaryTag: 'Halal · Hoher Durchsatz',
           },
@@ -181,17 +179,17 @@ export const de: TranslationSchema = {
         items: {
           station: {
             badge: 'Indoor & Rooftop',
-            title: 'Live-Station (Gebürsteter Stahl)',
+            title: 'Live-Station',
             spec: 'Modulare Edelstahl- und Messing-Station mit integrierter Abluft, Wärmebrücke und Live-Trancheur.',
           },
           truck: {
             badge: 'Outdoor & Autark',
-            title: 'Event-Trailer (Mattschwarz)',
+            title: 'Event-Trailer',
             spec: 'Unser eigenständiger DCC Event-Trailer mit eigener Strom-, Kühl- und Grilltechnik für bis zu 800+ Portionen.',
           },
           buffet: {
             badge: 'Kompakt & Schnell',
-            title: 'Executive Buffet-Bar',
+            title: 'Buffet',
             spec: 'Schlankes Setup in Chafing-Architektur mit vorgetrimmten Tranchen, ideal für straffe Konferenz-Pausen.',
           },
         },
@@ -223,7 +221,7 @@ export const de: TranslationSchema = {
   },
   receipt: {
     eyebrow: 'LIVE-BELEG · RICHTPREIS',
-    title: 'Kalkulations-Beleg',
+    title: 'Ihr Angebot',
     refLabel: 'Referenz',
     dateLabel: 'Stand',
     guestsLabel: 'Gästeanzahl',
@@ -252,7 +250,7 @@ export const de: TranslationSchema = {
     subtitle:
       'Prüfen Sie Ihre Eckdaten, ergänzen Sie den Event-Termin und senden Sie das strukturierte Briefing per WhatsApp, Zwischenablage oder PDF-Druck.',
     closeAria: 'Anfragefenster schließen',
-    enterpriseBadge: '800+ Großevent (Enterprise)',
+    enterpriseBadge: 'Über 800 Gäste',
     kpis: {
       guests: 'Gäste',
       perGuestNet: 'pro Gast (netto)',
@@ -320,7 +318,7 @@ export const de: TranslationSchema = {
   },
   gallery: {
     eyebrow: 'REFERENZ-SZENARIEN',
-    title: 'Gebaut für Berliner Nächte & Corporate Summits',
+    title: 'Events in Berlin',
     subtitle:
       'Vier erprobte Einsatzformate — vom konzentrierten Team-Lunch bis zur Festival-Bühne.',
     prevAria: 'Zurück',
@@ -501,7 +499,7 @@ export const de: TranslationSchema = {
   },
   timeline: {
     eyebrow: 'OPERATIONS & TIMING',
-    title: 'Vier präzise Takte von der Anfrage bis zum Abbau',
+    title: 'So läuft Ihr Event ab',
     subtitle:
       'Verlässliche B2B-Logistik für Agenturen, Hotels und Großveranstaltungen.',
     steps: [
@@ -533,7 +531,7 @@ export const de: TranslationSchema = {
   },
   references: {
     eyebrow: 'VERTRAUEN & REFERENZEN',
-    title: 'Für anspruchsvolle Gastgeber in Berlin & Brandenburg',
+    title: 'Stimmen unserer Gäste',
     subtitle:
       'Ausgewählte Einsätze bei Tech-Konferenzen, Boutique-Hotels und privaten Galas.',
     metrics: [
@@ -567,7 +565,7 @@ export const de: TranslationSchema = {
   },
   faq: {
     eyebrow: 'HÄUFIGE FRAGEN',
-    title: 'Alles für Ihre Event-Planung',
+    title: 'Häufige Fragen',
     subtitle:
       'Antworten zu Halal-Standards, veganen Optionen, Strombedarf und B2B-Abrechnung.',
     items: [
@@ -605,7 +603,7 @@ export const de: TranslationSchema = {
         id: 'capacity',
         question: 'Realisiert DCC auch Großevents über 800 Gäste hinaus?',
         answer:
-          'Ja. Aktivieren Sie im Rechner die Option „800+ Großevent (Enterprise)“. Wir kombinieren dann mehrere Event-Trailer und parallele Doppel-Stationen inklusive projektspezifischer Schichtplanung.',
+          'Ja. Aktivieren Sie im Rechner die Option „Über 800 Gäste“. Wir kombinieren dann mehrere Event-Trailer und parallele Doppel-Stationen inklusive projektspezifischer Schichtplanung.',
       },
     ],
   },

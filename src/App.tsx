@@ -9,7 +9,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { IntroSplash } from './components/IntroSplash';
 import type { LegalDocId } from './components/LegalModal';
-import { MobileBottomBar } from './components/MobileBottomBar';
 import { ProductionBento } from './components/ProductionBento';
 import { RevealSection } from './components/RevealSection';
 import { TrustReferences } from './components/TrustReferences';
@@ -35,24 +34,13 @@ import type {
 } from './types/catering';
 
 const LOCKED_THEME: ThemeId = 'obsidian';
-const INTRO_SESSION_KEY = 'dcc_intro_seen_v3';
 
 const EXTRA_KEYS: readonly ExtraId[] = ['bread_salad', 'drinks', 'dessert'];
-
-function resolveInitialSplash(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    if (window.location.hash.length > 1) return false;
-    return window.sessionStorage.getItem(INTRO_SESSION_KEY) !== '1';
-  } catch {
-    return false;
-  }
-}
 
 function AppContent(): React.ReactElement {
   const { locale, t } = useLocale();
   const theme: ThemeId = LOCKED_THEME;
-  const [splashOpen, setSplashOpen] = useState<boolean>(resolveInitialSplash);
+  const [splashOpen, setSplashOpen] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState<boolean>(false);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocId | null>(null);
 
@@ -86,7 +74,7 @@ function AppContent(): React.ReactElement {
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
       const target = (e.target as HTMLElement | null)?.closest?.(
-        '.dcc-lux-card, .dcc-calc-tile'
+        '.dcc-lux-card'
       ) as HTMLElement | null;
       if (!target) return;
       const rect = target.getBoundingClientRect();
@@ -95,22 +83,6 @@ function AppContent(): React.ReactElement {
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => window.removeEventListener('pointermove', onPointerMove);
-  }, []);
-
-  // Preload all self-hosted typography into document.fonts
-  useEffect(() => {
-    if (typeof document !== 'undefined' && 'fonts' in document) {
-      void Promise.allSettled([
-        document.fonts.load('500 16px "Montserrat"'),
-        document.fonts.load('700 16px "Montserrat"'),
-        document.fonts.load('800 16px "Montserrat"'),
-        document.fonts.load('400 16px "Space Grotesk"'),
-        document.fonts.load('700 16px "Syne"'),
-        document.fonts.load('400 16px "Instrument Serif"'),
-        document.fonts.load('italic 400 16px "Instrument Serif"'),
-        document.fonts.load('400 16px "JetBrains Mono"'),
-      ]);
-    }
   }, []);
 
   // Listen to URL hash changes for #impressum, #datenschutz, #ifs
@@ -204,14 +176,7 @@ function AppContent(): React.ReactElement {
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   }, [calculatorInput, calculatorResult, locale, quoteId, t]);
 
-  const handleDismissSplash = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
-    } catch {
-      // ignore storage restrictions
-    }
-    setSplashOpen(false);
-  }, []);
+  const handleDismissSplash = useCallback(() => setSplashOpen(false), []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">
@@ -220,18 +185,10 @@ function AppContent(): React.ReactElement {
         onDismiss={handleDismissSplash}
       />
 
-      <Header
-        theme={theme}
-        onOpenLegal={handleOpenLegalModal}
-        onReplayIntro={() => setSplashOpen(true)}
-      />
+      <Header />
 
       <main className="flex-1">
-        <Hero
-          input={calculatorInput}
-          result={calculatorResult}
-          onChangeInput={setCalculatorInput}
-        />
+        <Hero />
         <Calculator
           quoteId={quoteId}
           input={calculatorInput}
@@ -262,10 +219,6 @@ function AppContent(): React.ReactElement {
         theme={theme}
         onOpenLegal={handleOpenLegalModal}
         onReplayIntro={() => setSplashOpen(true)}
-      />
-
-      <MobileBottomBar
-        onDirectWhatsApp={handleDirectWhatsApp}
       />
 
       {quoteModalOpen && (

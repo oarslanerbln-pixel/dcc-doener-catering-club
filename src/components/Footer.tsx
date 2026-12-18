@@ -1,5 +1,4 @@
 import React from 'react';
-import { MapPin, Mail } from 'lucide-react';
 import { BRAND_METADATA } from '../data/catalog';
 import { useLocale } from '../i18n';
 import type { ThemeId } from '../types/brand';
@@ -31,7 +30,7 @@ export function Footer({
 
   return (
     <footer className="border-t border-[var(--border-main)] bg-[var(--bg-card)] pt-12 pb-28 md:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
+      <div className="shell space-y-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
@@ -44,12 +43,8 @@ export function Footer({
               {t.footer.tagline}
             </p>
             <div className="space-y-2 font-mono text-xs text-[var(--text-secondary)]">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#FFA733]/10 border border-[#FFA733]/25 text-[#FFA733] text-[11px] font-bold tracking-wide">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FFA733] animate-pulse" />
-                <span>🚧 IN BEARBEITUNG · VORANFRAGEN AKTIV</span>
-              </div>
+              <a href={t.header.phoneHref}>{t.header.phoneLabel}</a>
               <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
                 <a
                   href={`mailto:${BRAND_METADATA.email}`}
                   className="hover:text-[var(--brand-primary)]"
@@ -68,7 +63,6 @@ export function Footer({
             <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
               {t.footer.cities.map((city, idx) => (
                 <li key={idx} className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
                   <span>{city}</span>
                 </li>
               ))}

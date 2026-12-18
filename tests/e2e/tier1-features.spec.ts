@@ -512,8 +512,25 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
   });
 
   test.describe('Area E: Calculator Controls & Live Receipt', () => {
+    async function configureReferenceEvent(page: import('@playwright/test').Page) {
+      const event = REFERENCE_VECTORS[0];
+      await setGuestsViaInput(page, event.guests);
+      await selectMeat(page, event.meatId);
+      await selectSetup(page, event.setupId);
+      await setExtras(page, event.extras);
+    }
+
     test('T1-CALC-01: Default calculator state & exact receipt totals', async ({ page }) => {
       await openApp(page, '/');
+      const initial = await readReceiptSummary(page);
+      const minimum = REFERENCE_VECTORS[1];
+      await expect(page.getByTestId('guest-input')).toHaveValue(String(minimum.guests));
+      expectEuroClose(initial.net, minimum.expectedSubtotalNet, 0.01, 'initial net');
+      expectEuroClose(initial.vat, minimum.expectedVatAmount, 0.01, 'initial VAT');
+      expectEuroClose(initial.gross, minimum.expectedTotalGross, 0.01, 'initial gross');
+      expectEuroClose(initial.perGuest, minimum.expectedPerGuestNet, 0.01, 'initial per guest');
+
+      await configureReferenceEvent(page);
       const vec = REFERENCE_VECTORS[0];
       await expect(page.locator('[data-testid="guest-input"]')).toHaveValue('120');
 
@@ -527,6 +544,7 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
 
     test('T1-CALC-02: Stepper -10 and +10 guest controls', async ({ page }) => {
       await openApp(page, '/');
+      await configureReferenceEvent(page);
       await page.locator('[data-testid="guest-plus"]').click();
       await expect(page.locator('[data-testid="guest-input"]')).toHaveValue('130');
       await expect(page.locator('[data-testid="guest-slider"]')).toHaveValue('130');
@@ -555,6 +573,7 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
 
     test('T1-CALC-03: Guest slider & direct numeric input sync', async ({ page }) => {
       await openApp(page, '/');
+      await configureReferenceEvent(page);
       await setGuestsViaSlider(page, 250);
       await expect(page.locator('[data-testid="guest-input"]')).toHaveValue('250');
 
@@ -593,6 +612,7 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
       page,
     }) => {
       await openApp(page, '/');
+      await configureReferenceEvent(page);
 
       for (const meatId of ['scheiben', 'kalb', 'chicken', 'duo'] as const) {
         await selectMeat(page, meatId);
@@ -626,6 +646,7 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
 
     test('T1-CALC-06: All 3 setup selections (station, truck, buffet)', async ({ page }) => {
       await openApp(page, '/');
+      await configureReferenceEvent(page);
       for (const setupId of ['station', 'truck', 'buffet'] as const) {
         await selectSetup(page, setupId);
         const receipt = await readReceiptSummary(page);
@@ -642,6 +663,7 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
 
     test('T1-CALC-07: All 3 per-guest extras toggles', async ({ page }) => {
       await openApp(page, '/');
+      await configureReferenceEvent(page);
       await setExtra(page, 'dessert', true);
       let receipt = await readReceiptSummary(page);
       expectEuroClose(receipt.net, 4024.0, 0.01, 'all 3 extras net');
@@ -660,6 +682,7 @@ test.describe('Tier 1 — Core Feature Coverage', () => {
     }) => {
       await installPrintAndWindowOpenSpy(page);
       await openApp(page, '/');
+      await configureReferenceEvent(page);
       const summaryText = await page.locator('#rechner-summary').innerText();
       expect(summaryText).toMatch(/DCC-/i);
       expect(summaryText).not.toMatch(/MV-|MEVA|DEMO/i);

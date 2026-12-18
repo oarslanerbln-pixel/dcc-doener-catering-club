@@ -37,13 +37,12 @@ export const tr: TranslationSchema = {
     ariaLabel: 'DCC Döner Catering Club açılış sekansı',
   },
   hero: {
-    eyebrow: 'BERLİN · %100 YAPRAK · 30–800+ MİSAFİR',
+    eyebrow: 'Berlin’de canlı catering',
     headlinePrefix: 'Canlı',
     headlineAccent: 'Yaprak Döner',
     headlineSuffix: 'Catering.',
-    subtitle:
-      'El işçiliğiyle dizilmiş yaprak et katmanları, köz dengesi ve kusursuz servis — 30 kişiden başlayan kurumsal davetler, düğünler ve büyük organizasyonlar için ocak başından canlı döner kesimi.',
-    primaryCta: 'Bütçeyi Şimdi Hesapla',
+    subtitle: 'El yapımı yaprak döner, etkinliğinizde taze kesilir. 30 kişiden 800 kişiyi aşan davetlere kadar.',
+    primaryCta: 'Fiyat hesapla',
     secondaryCta: 'Etkinlik Galerisini Gör',
     brandKitCta: 'Marka Kiti & Kurallar',
     viewToggleLabel: 'Sahne kurulumunu değiştir',
@@ -76,9 +75,8 @@ export const tr: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'ŞEFFAF CATERING HESAPLAYICI',
-    title: 'Etkinliğinizi Anlık Hesaplayın',
-    subtitle:
-      'Net toplam, %19 KDV, brüt tutar ve kişi başı maliyet dökümünü otomatik hacim indirimiyle dört adımda görün.',
+    title: 'Davetinizi planlayın',
+    subtitle: 'Kişi sayısını, menüyü ve servisi seçin. Fiyat anında güncellenir.',
     steps: {
       guests: {
         index: '01',
@@ -223,7 +221,7 @@ export const tr: TranslationSchema = {
   },
   receipt: {
     eyebrow: 'CANLI TEKLİF · ÖN HESAPLAMA',
-    title: 'Maliyet Özeti',
+    title: 'Tahmini tutar',
     refLabel: 'Referans',
     dateLabel: 'Tarih',
     guestsLabel: 'Misafir Sayısı',
@@ -316,7 +314,7 @@ export const tr: TranslationSchema = {
   },
   gallery: {
     eyebrow: 'ÖRNEK ETKİNLİKLER',
-    title: 'Berlin Geceleri & Kurumsal Zirveler İçin Tasarlandı',
+    title: 'Berlin’de etkinlikler',
     subtitle:
       'Dört kanıtlanmış saha kurulumu — ofis öğle yemeklerinden büyük festival avlularına.',
     prevAria: 'Önceki',

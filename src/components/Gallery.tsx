@@ -83,9 +83,9 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
   return (
     <section
       id="galerie"
-      className="relative border-b border-[var(--border-main)] py-14 sm:py-20 lg:py-24"
+      className="relative py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+      <div className="shell space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2.5">
             <p className="font-eyebrow text-xs sm:text-[13.5px] font-bold uppercase tracking-[0.20em] text-[#E6C986]">
@@ -102,7 +102,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
           <div className="flex items-center gap-2">
             <span
               data-testid="gallery-counter"
-              className="bg-[#0D0F0E] px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-[#F2D58B]"
+              className="px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-[#F2D58B]"
             >
               {activeIndex + 1} {t.gallery.counterSeparator} {total}
             </span>
@@ -112,7 +112,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
               data-testid="gallery-prev"
               aria-label={t.gallery.prevAria}
               onClick={handlePrev}
-              className="inline-flex h-11 w-11 items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--brand-primary)] hover:text-[#050505] cursor-pointer"
+              className="inline-flex h-11 w-11 rounded-full items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--brand-primary)] hover:text-[#050505] cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -122,54 +122,15 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
               data-testid="gallery-next"
               aria-label={t.gallery.nextAria}
               onClick={handleNext}
-              className="inline-flex h-11 w-11 items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--brand-primary)] hover:text-[#050505] cursor-pointer"
+              className="inline-flex h-11 w-11 rounded-full items-center justify-center bg-[#0D0F0E] text-white transition hover:bg-[var(--brand-primary)] hover:text-[#050505] cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        {/* Minimalist 4-Scenario Selector Strip */}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {GALLERY_SLIDES.map((slide, idx) => {
-            const copy = t.gallery.slides[idx] ?? t.gallery.slides[0];
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                data-testid={`gallery-scenario-${slide.id}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`group relative flex items-center gap-3 p-3 text-left rounded-xl transition-all duration-300 cursor-pointer overflow-hidden border ${active
-                  ? 'border-[#FFA733] bg-white/[0.08] shadow-[0_0_24px_rgba(255,167,51,0.20)]'
-                  : 'border-white/10 bg-[#0D0F0E]/80 hover:border-white/25 hover:bg-white/[0.04]'
-                  }`}
-              >
-                <div className="h-12 w-16 overflow-hidden rounded-lg shrink-0 border border-white/10">
-                  <SmartPicture
-                    src={slide.image}
-                    alt={copy.title}
-                    width={96}
-                    height={64}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className={`font-monument text-[11px] font-bold uppercase tracking-wider truncate ${active ? 'text-[#FFA733]' : 'text-white/60'
-                    }`}>
-                    {copy.tag}
-                  </div>
-                  <div className="font-monument text-xs font-bold text-white truncate">
-                    {copy.title}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Grand Full-Bleed Architectural Showcase with Bold White Typography */}
-        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#060606] flex flex-col justify-between p-6 sm:p-10 md:p-12">
+        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] rounded-2xl overflow-hidden bg-[#060606] flex flex-col justify-between p-6 sm:p-10 md:p-12">
           {/* Full-Cover Background Image */}
           <div className="absolute inset-0 z-0">
             <SmartPicture
@@ -195,7 +156,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
             <div
               role="tablist"
               aria-label={t.gallery.title}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-black/40 border border-white/10 backdrop-blur-md rounded-lg"
+              className="flex items-center gap-2 px-3 py-1.5 "
             >
               {GALLERY_SLIDES.map((slide, idx) => {
                 const active = idx === activeIndex;
@@ -208,7 +169,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
                     aria-selected={active}
                     aria-label={`${t.gallery.dotAriaPrefix} ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
-                    className={`h-1.5 transition-all duration-300 rounded-sm cursor-pointer ${active
+                    className={`h-2 transition-all duration-300 rounded-sm cursor-pointer ${active
                       ? 'w-7 bg-[#FFA733] shadow-[0_0_8px_#FFA733]'
                       : 'w-2 bg-white/25 hover:bg-white/50'
                       }`}
@@ -234,10 +195,10 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
                   type="button"
                   data-testid="gallery-apply-preset"
                   onClick={() => onApplyPreset(currentPreset)}
-                  className="dcc-hero-glass-primary group inline-flex items-center gap-3 px-7 py-3.5 rounded-xl font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-white cursor-pointer"
+                  className="pill w-fit"
                 >
                   <span>{LOAD_PRESET_COPY[locale]}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#FFA733] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
               </div>
             )}
