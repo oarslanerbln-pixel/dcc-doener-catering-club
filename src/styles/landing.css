@@ -99,7 +99,9 @@ button, a { cursor: pointer; }
 .hero-title-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding-top: 0.18em;
+  margin-top: -0.18em;
+  padding-bottom: 0.06em;
 }
 .hero-line-in {
   display: inline-block;
