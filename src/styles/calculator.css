@@ -194,7 +194,7 @@ main h2 + p {
   color: var(--brand-hover);
 }
 
-/* Guest Stepper & Slider */
+/* Guest Stepper, Slider & 1-Tap Quick Pills */
 .guest-controls {
   display: flex;
   align-items: center;
@@ -202,14 +202,14 @@ main h2 + p {
 }
 
 .guest-controls button {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex: none;
   display: grid;
   place-items: center;
   background: #141816;
   border: 1px solid var(--border-strong);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--text-primary);
   transition: background-color 180ms, border-color 180ms;
@@ -221,11 +221,11 @@ main h2 + p {
 }
 
 .guest-controls input[data-testid="guest-input"] {
-  width: 3.6ch;
-  height: 38px;
+  width: 3.8ch;
+  height: 44px;
   background: #060606;
   border: 1px solid var(--border-strong);
-  font: 800 21px/1 var(--font-mono);
+  font: 800 22px/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
   text-align: center;
   color: var(--text-primary);
@@ -235,8 +235,60 @@ main h2 + p {
   flex: 1;
   min-width: 72px;
   margin-left: 6px;
+  height: 32px;
   accent-color: var(--accent-emerald);
   cursor: pointer;
+}
+
+.calc-quick-guests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.calc-quick-pill {
+  min-height: 32px;
+  padding: 4px 10px;
+  background: #111514;
+  border: 1px solid var(--border-main);
+  font: 600 11.5px/1.2 var(--font-mono);
+  color: var(--text-secondary);
+  transition: background-color 160ms, border-color 160ms, color 160ms;
+}
+
+.calc-quick-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.calc-quick-pill[aria-pressed="true"] {
+  background: #10241C;
+  border-color: var(--accent-emerald);
+  color: #FFFFFF;
+}
+
+.calc-sub-label {
+  display: block;
+  font: 700 11.5px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.calc-divider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-main);
+}
+
+.calc-divider-head .calc-sub-label {
+  margin-bottom: 0;
 }
 
 .calc-status-note,
@@ -505,41 +557,42 @@ main h2 + p {
   border-bottom: 1px solid var(--border-main);
 }
 
-.receipt-gross-row {
+.receipt-per-guest-hero {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 6px 10px;
 }
 
-.receipt-gross-row strong {
-  font: 800 clamp(28px, 2.5vw, 38px)/1.05 var(--font-monument);
+.receipt-unit-main {
+  font: 800 clamp(30px, 2.7vw, 40px)/1.05 var(--font-monument);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   color: #FFFFFF;
 }
 
-.receipt-gross-label {
-  font: 600 11.5px/1.2 var(--font-mono);
-  color: var(--text-muted);
-}
-
-.receipt-per-guest-pill {
-  margin-top: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  background: rgba(43, 196, 138, 0.1);
-  border: 1px solid rgba(43, 196, 138, 0.25);
-  font: 600 11.5px/1.2 var(--font-mono);
+.receipt-unit-caption {
+  font: 600 12px/1.2 var(--font-mono);
   color: var(--action-hover);
 }
 
-.receipt-per-guest-pill strong {
-  color: #FFFFFF;
+.receipt-total-calm {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-main);
+  font: 500 12px/1.2 var(--font-sans);
+  color: var(--text-secondary);
+}
+
+.receipt-total-calm strong {
+  font: 700 15px/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;
+  color: var(--brand-hover);
 }
 
 .receipt-banner {

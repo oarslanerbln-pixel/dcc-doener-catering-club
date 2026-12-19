@@ -23,7 +23,7 @@ export interface LegalDocument {
 }
 
 export interface GallerySlideCopy {
-  id: 'corporate' | 'wedding' | 'festival' | 'vip';
+  id: 'hotel' | 'birthday' | 'corporate' | 'wedding' | 'festival' | 'vip';
   tag: string;
   title: string;
   description: string;
@@ -279,7 +279,7 @@ export interface TranslationSchema {
     nextAria: string;
     dotAriaPrefix: string;
     counterSeparator: string;
-    slides: [GallerySlideCopy, GallerySlideCopy, GallerySlideCopy, GallerySlideCopy];
+    slides: GallerySlideCopy[];
   };
   bento: {
     eyebrow: string;

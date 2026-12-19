@@ -256,34 +256,34 @@ export interface MeatCatalogItem {
 
 export const MEAT_CATALOG: readonly MeatCatalogItem[] = [
   {
-    id: 'scheiben',
-    pricePerGuest: MEAT_PRICES.scheiben,
-    minGuests: 30,
-    image: '/media/spit-yaprak-beef.png',
-  },
-  {
     id: 'kalb',
     pricePerGuest: MEAT_PRICES.kalb,
     minGuests: 30,
-    image: '/media/spit-classic-kalb.png',
+    image: '/media/spit-hackfleisch.png',
+  },
+  {
+    id: 'scheiben',
+    pricePerGuest: MEAT_PRICES.scheiben,
+    minGuests: 30,
+    image: '/media/spit-steak-yaprak.png',
   },
   {
     id: 'chicken',
     pricePerGuest: MEAT_PRICES.chicken,
     minGuests: 30,
-    image: '/media/spit-chicken.png',
-  },
-  {
-    id: 'duo',
-    pricePerGuest: MEAT_PRICES.duo,
-    minGuests: DUO_MIN_GUESTS,
-    image: '/media/spit-signature-duo.png',
+    image: '/media/spit-chicken-new.png',
   },
   {
     id: 'vegan',
     pricePerGuest: MEAT_PRICES.vegan,
     minGuests: 30,
-    image: '/media/spit-vegan-seitan.png',
+    image: '/media/spit-veggie-cheese.png',
+  },
+  {
+    id: 'duo',
+    pricePerGuest: MEAT_PRICES.duo,
+    minGuests: DUO_MIN_GUESTS,
+    image: '/media/spit-duo-new.png',
   },
 ] as const;
 
@@ -295,19 +295,19 @@ export interface SetupCatalogItem {
 
 export const SETUP_CATALOG: readonly SetupCatalogItem[] = [
   {
+    id: 'buffet',
+    flatFeeNet: SETUP_PRICES.buffet,
+    image: '/media/setup-buffet-new.png',
+  },
+  {
     id: 'station',
     flatFeeNet: SETUP_PRICES.station,
-    image: '/media/setup-station.png',
+    image: '/media/setup-station-new.png',
   },
   {
     id: 'truck',
     flatFeeNet: SETUP_PRICES.truck,
-    image: '/media/setup-trailer.png',
-  },
-  {
-    id: 'buffet',
-    flatFeeNet: SETUP_PRICES.buffet,
-    image: '/media/setup-buffet.png',
+    image: '/media/setup-trailer-new.png',
   },
 ] as const;
 
@@ -341,10 +341,12 @@ export interface GallerySlideCatalogItem {
 }
 
 export const GALLERY_SLIDES: readonly GallerySlideCatalogItem[] = [
-  { id: 'corporate', image: '/media/dcc-tower-loop.webp' },
-  { id: 'wedding', image: '/media/dcc-macro-loop.webp' },
-  { id: 'festival', image: '/media/gallery-festival.png' },
-  { id: 'vip', image: '/media/dcc-yaprak-detail.webp' },
+  { id: 'hotel', image: '/media/venue-hotel.png' },
+  { id: 'birthday', image: '/media/venue-birthday.png' },
+  { id: 'corporate', image: '/media/venue-corporate.png' },
+  { id: 'wedding', image: '/media/venue-wedding.png' },
+  { id: 'festival', image: '/media/venue-festival.png' },
+  { id: 'vip', image: '/media/venue-vip.png' },
 ] as const;
 
 export const LOGO_CANDIDATES: readonly LogoCandidateItem[] = [

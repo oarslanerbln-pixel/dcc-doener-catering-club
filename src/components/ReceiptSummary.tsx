@@ -43,21 +43,25 @@ export function ReceiptSummary({
         </span>
       </div>
 
+      {/* Approachable Per-Guest Price First (zero sticker shock) */}
       <div className="receipt-hero" aria-live="polite">
-        <div className="receipt-gross-row">
+        <div className="receipt-per-guest-hero">
+          <strong className="receipt-unit-main">
+            {formatCurrency(result.perGuestGross, locale)}
+          </strong>
+          <span className="receipt-unit-caption">
+            {t.calculator.grossUnit}
+          </span>
+        </div>
+
+        <div className="receipt-total-calm">
+          <span>
+            {isEnterprise ? t.calculator.estimate : t.receipt.totalGrossLabel}
+          </span>
           <strong data-testid="summary-gross">
             {formatCurrency(result.totalGross, locale)}
           </strong>
-          <span className="receipt-gross-label">
-            {isEnterprise ? t.calculator.estimate : t.receipt.totalGrossLabel}
-          </span>
         </div>
-        {!result.duoRequiresMinGuests && (
-          <div className="receipt-per-guest-pill">
-            <span>{t.receipt.perGuestGrossLabel}</span>
-            <strong>{formatCurrency(result.perGuestGross, locale)}</strong>
-          </div>
-        )}
       </div>
 
       {isEnterprise && (
@@ -71,7 +75,7 @@ export function ReceiptSummary({
         </p>
       )}
 
-      {/* Compact Selection Spec Grid */}
+      {/* Clean Selection Spec Grid */}
       <div className="receipt-specs">
         <div>
           <small>{t.receipt.guestsLabel}</small>
@@ -104,7 +108,7 @@ export function ReceiptSummary({
         </div>
       </div>
 
-      {/* Always-Visible Net / VAT Ledger */}
+      {/* Calm Transparent Net / VAT Ledger */}
       <dl className="receipt-ledger">
         <div>
           <dt>{t.receipt.perGuestNetLabel}</dt>
@@ -126,7 +130,7 @@ export function ReceiptSummary({
         </div>
       </dl>
 
-      {/* Optional Expandable Position Breakdown */}
+      {/* Expandable Position Breakdown */}
       <details className="receipt-details">
         <summary>{t.calculator.breakdown}</summary>
         <dl className="receipt-positions">

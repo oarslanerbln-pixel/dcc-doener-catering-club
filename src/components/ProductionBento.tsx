@@ -14,11 +14,11 @@ const CARD_META: Record<'manufaktur' | 'logistics' | 'highspeed', ProductionMedi
     video: '/media/dcc-macro-loop.mp4',
   },
   logistics: {
-    image: '/media/setup-trailer.png',
+    image: '/media/setup-trailer-new.png',
   },
   highspeed: {
-    image: '/media/dcc-tower-loop.webp',
-    video: '/media/dcc-tower-loop.mp4',
+    image: '/media/dcc-hand-yaprak-loop.webp',
+    video: '/media/dcc-hand-yaprak-loop.mp4',
   },
 };
 

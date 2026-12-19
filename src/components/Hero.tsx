@@ -1,12 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useLocale } from '../i18n';
+import type { Locale } from '../types/i18n';
 
-const images = ['yaprak', 'hero-live-station', 'hero-club-trailer'];
+const images = ['yaprak', 'venue-hotel', 'venue-festival'];
+
+interface HeroHeadlineVariant {
+  kicker: string;
+  line1: string;
+  line2: string;
+}
+
+const HERO_HEADLINES: Record<Locale, readonly HeroHeadlineVariant[]> = {
+  de: [
+    { kicker: 'LIVE-CATERING IN BERLIN', line1: 'DÖNER', line2: 'CATERING' },
+    { kicker: '100 % HANDGESCHICHTET', line1: 'STEAK', line2: 'YAPRAK' },
+    { kicker: 'HOTEL · VILLA · GALA', line1: 'LIVE AM', line2: 'EVENT' },
+  ],
+  en: [
+    { kicker: 'LIVE CATERING IN BERLIN', line1: 'DÖNER', line2: 'CATERING' },
+    { kicker: '100% HAND-STACKED', line1: 'STEAK', line2: 'YAPRAK' },
+    { kicker: 'HOTEL · VILLA · GALA', line1: 'LIVE ON', line2: 'STAGE' },
+  ],
+  tr: [
+    { kicker: "BERLİN'DE CANLI CATERING", line1: 'DÖNER', line2: 'CATERING' },
+    { kicker: '%100 GÜNLÜK EL DİZİMİ', line1: 'STEAK', line2: 'YAPRAK' },
+    { kicker: 'OTEL · VİLLA · GALA', line1: 'CANLI', line2: 'SERVİS' },
+  ],
+};
 
 export function Hero() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [slide, setSlide] = useState(0);
+  const [headlineIdx, setHeadlineIdx] = useState(0);
   const [film] = useState(() =>
     window.matchMedia('(max-width: 700px)').matches
       ? '/media/yaprak-mobile'
@@ -24,6 +50,15 @@ export function Hero() {
     preference.addEventListener('change', update);
     return () => preference.removeEventListener('change', update);
   }, []);
+
+  // Restrained editorial headline cycle (every 4.6s, pauses with reduced motion or video pause)
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setHeadlineIdx((prev) => (prev + 1) % 3);
+    }, 4600);
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -58,13 +93,15 @@ export function Hero() {
     t.hero.views.station,
     t.hero.views.trailer,
   ];
+  const variants = HERO_HEADLINES[locale];
+  const currentHeadline = variants[headlineIdx] ?? variants[0];
+
   function move(direction: number) {
     setSlide((current) => (current + direction + images.length) % images.length);
   }
 
   return (
     <section id="hero" aria-label={t.meta.title}>
-      {/* Always render crisp instant-LCP backdrop image; layer seamless stabilized video on slide 0 */}
       <img
         key={slide}
         className="hero-photo"
@@ -88,11 +125,23 @@ export function Hero() {
       )}
       <div className="shell">
         <div className="hero-copy">
-          <p className="kicker">{t.hero.eyebrow}</p>
-          <h1>
-            DÖNER
-            <br />
-            CATERING<span>.</span>
+          <div className="hero-kicker-mask">
+            <p key={`k-${locale}-${headlineIdx}`} className="kicker hero-line-in">
+              {currentHeadline.kicker}
+            </p>
+          </div>
+          <h1 aria-live="polite">
+            <span className="hero-title-mask">
+              <span key={`l1-${locale}-${headlineIdx}`} className="hero-line-in">
+                {currentHeadline.line1}
+              </span>
+            </span>
+            <span className="hero-title-mask">
+              <span key={`l2-${locale}-${headlineIdx}`} className="hero-line-in hero-line-delay">
+                {currentHeadline.line2}
+                <em className="hero-dot">.</em>
+              </span>
+            </span>
           </h1>
           <p className="intro">{t.hero.subtitle}</p>
           <div className="hero-actions">

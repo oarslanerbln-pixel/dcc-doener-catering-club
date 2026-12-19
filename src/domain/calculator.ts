@@ -21,11 +21,11 @@ export const VAT_RATE = 0.19 as const;
 export const DCC_WHATSAPP_PHONE = '493081456789';
 
 export const MEAT_PRICES: Record<MeatId, number> = {
-  scheiben: 21,
-  kalb: 19,
+  scheiben: 21.5,
+  kalb: 15.5,
   chicken: 16,
-  duo: 18,
-  vegan: 17,
+  duo: 18.5,
+  vegan: 14.5,
 };
 
 export const SETUP_PRICES: Record<SetupId, number> = {

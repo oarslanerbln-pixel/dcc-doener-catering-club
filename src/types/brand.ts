@@ -28,7 +28,13 @@ export type BrandPlateId =
   | 'social-templates';
 
 export type HeroStageId = 'station' | 'trailer';
-export type GallerySlideId = 'corporate' | 'wedding' | 'festival' | 'vip';
+export type GallerySlideId =
+  | 'hotel'
+  | 'birthday'
+  | 'corporate'
+  | 'wedding'
+  | 'festival'
+  | 'vip';
 
 export type BrandSwatchId =
   | 'obsidian'

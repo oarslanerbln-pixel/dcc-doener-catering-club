@@ -7,7 +7,7 @@ test('a menu preserves the event and can be customized', async ({ page }) => {
   await page.getByTestId('menu-live').click();
   await expect(page.getByTestId('event-type-festival')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('guest-input')).toHaveValue('120');
-  await expect(page.getByTestId('summary-gross')).toContainText('4.288,76');
+  await expect(page.getByTestId('summary-gross')).toContainText('4.357,30');
   await page.getByTestId('extra-dessert').click();
   await expect(page.getByTestId('menu-live')).toHaveAttribute('aria-pressed', 'false');
 });

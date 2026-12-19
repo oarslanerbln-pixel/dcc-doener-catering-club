@@ -34,11 +34,12 @@ export interface CalculatorProps {
 }
 
 const EVENT_TYPES: readonly EventType[] = ['corporate', 'private', 'festival'];
+const QUICK_GUESTS: readonly number[] = [30, 60, 100, 200, 400];
 
 const PRESET_MENUS = [
   {
     id: 'buffet',
-    meatId: 'chicken',
+    meatId: 'kalb',
     setupId: 'buffet',
     extras: { bread_salad: false, drinks: false, dessert: false },
   },
@@ -67,7 +68,9 @@ export function Calculator({
   const { locale, t } = useLocale();
   const { guests, spits, setups, extras } = t.calculator.steps;
   const [rawGuests, setRawGuests] = useState(String(input.guests));
-  const [notice, setNotice] = useState<'clampedMinNotice' | 'clampedMaxNotice' | null>(null);
+  const [notice, setNotice] = useState<
+    'clampedMinNotice' | 'clampedMaxNotice' | null
+  >(null);
 
   useEffect(() => {
     setRawGuests(String(input.guests));
@@ -125,7 +128,7 @@ export function Calculator({
 
   return (
     <section id="rechner" className="shell">
-      {/* Compact Header + Quick-Preset Bar */}
+      {/* Compact Header + Quick-Select Packages */}
       <div className="calc-header">
         <div className="calc-heading">
           <p className="calc-eyebrow">{copy.eyebrow}</p>
@@ -168,12 +171,15 @@ export function Calculator({
 
       <div className="dcc-configurator-grid">
         <div className="calc-board" id="custom-menu">
-          {/* Mobile Sticky Mini-Total */}
+          {/* Mobile & Tablet Sticky Per-Guest Mini-Bar */}
           <div className="mini-total" data-testid="mobile-calculator-sticky-bar">
             <a href="#rechner-summary">
-              <strong>{formatCurrency(result.totalGross, locale)} ↓</strong>
+              <strong>
+                {formatCurrency(result.perGuestGross, locale)}{' '}
+                <span>{spits.perGuestSuffix}</span>
+              </strong>
               <small>
-                {result.enterprise800Plus ? copy.estimate : copy.grossTotal}
+                {copy.grossTotal}: {formatCurrency(result.totalGross, locale)} ↓
               </small>
             </a>
             <button type="button" className="outline-action" onClick={onOpenModal}>
@@ -181,39 +187,39 @@ export function Calculator({
             </button>
           </div>
 
-          {/* Row 1: Guest Count & Event Format Side-by-Side */}
+          {/* STEP 01: Guests (with 1-tap quick pills) & Event Type */}
           <fieldset className="calc-panel calc-panel-guests">
+            <div className="calc-step-head">
+              <legend className="calc-step-title">
+                <em>01</em> {guests.title}
+              </legend>
+              <div className="calc-guest-badges">
+                <span
+                  className="calc-discount-pill"
+                  data-testid="active-discount-badge"
+                >
+                  {discountPct
+                    ? `${guests.activeDiscountPrefix} ${discountPct}%`
+                    : guests.tiers.tier5}
+                </span>
+                <button
+                  type="button"
+                  className="calc-enterprise-btn"
+                  data-testid="enterprise-800-plus"
+                  aria-pressed={input.enterprise800Plus}
+                  onClick={() =>
+                    updateGuests(
+                      input.enterprise800Plus ? MAX_GUESTS : MAX_GUESTS + 1
+                    )
+                  }
+                >
+                  {guests.enterpriseToggle}
+                </button>
+              </div>
+            </div>
+
             <div className="calc-top-split">
               <div className="calc-guests-col">
-                <div className="calc-step-head">
-                  <span className="calc-step-title">
-                    <em>01</em> {guests.inputLabel}
-                  </span>
-                  <div className="calc-guest-badges">
-                    <span
-                      className="calc-discount-pill"
-                      data-testid="active-discount-badge"
-                    >
-                      {discountPct
-                        ? `${guests.activeDiscountPrefix} ${discountPct}%`
-                        : guests.tiers.tier5}
-                    </span>
-                    <button
-                      type="button"
-                      className="calc-enterprise-btn"
-                      data-testid="enterprise-800-plus"
-                      aria-pressed={input.enterprise800Plus}
-                      onClick={() =>
-                        updateGuests(
-                          input.enterprise800Plus ? MAX_GUESTS : MAX_GUESTS + 1
-                        )
-                      }
-                    >
-                      {guests.enterpriseToggle}
-                    </button>
-                  </div>
-                </div>
-
                 <div className="guest-controls">
                   <button
                     type="button"
@@ -256,6 +262,21 @@ export function Calculator({
                     onChange={(event) => updateGuests(event.target.value)}
                   />
                 </div>
+
+                {/* 1-Tap Quick Guest Pills for effortless Tablet/Mobile/Mouse input */}
+                <div className="calc-quick-guests" aria-label={guests.inputLabel}>
+                  {QUICK_GUESTS.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className="calc-quick-pill"
+                      aria-pressed={!input.enterprise800Plus && input.guests === n}
+                      onClick={() => updateGuests(n)}
+                    >
+                      {n} {guests.guestUnitPlural}
+                    </button>
+                  ))}
+                </div>
                 {notice && (
                   <p className="calc-status-note" role="status">
                     {guests[notice]}
@@ -264,9 +285,7 @@ export function Calculator({
               </div>
 
               <div className="calc-events-col">
-                <div className="calc-step-head">
-                  <span className="calc-step-title">{guests.eventTypeLabel}</span>
-                </div>
+                <span className="calc-sub-label">{guests.eventTypeLabel}</span>
                 <div className="event-types">
                   {EVENT_TYPES.map((id) => (
                     <button
@@ -284,7 +303,7 @@ export function Calculator({
             </div>
           </fieldset>
 
-          {/* Row 2: Döner Selection (Compact 3-Col Bento Grid) */}
+          {/* STEP 02: Döner Varieties & Service Setup */}
           <fieldset className="calc-panel">
             <div className="calc-step-head">
               <legend className="calc-step-title">
@@ -324,14 +343,9 @@ export function Calculator({
                 );
               })}
             </div>
-          </fieldset>
 
-          {/* Row 3: Setup / Presentation (3-Col Horizontal Strip) */}
-          <fieldset className="calc-panel">
-            <div className="calc-step-head">
-              <legend className="calc-step-title">
-                <em>03</em> {setups.title}
-              </legend>
+            <div className="calc-divider-head">
+              <span className="calc-sub-label">{setups.title}</span>
               <span className="calc-tax-hint">{setups.flatFeeLabel}</span>
             </div>
             <div className="calc-grid-three">
@@ -350,11 +364,11 @@ export function Calculator({
             </div>
           </fieldset>
 
-          {/* Row 4: Extras (3-Col Compact Toggle Chips) */}
+          {/* STEP 03: Optional Extras */}
           <fieldset className="calc-panel">
             <div className="calc-step-head">
               <legend className="calc-step-title">
-                <em>04</em> {extras.title}
+                <em>03</em> {extras.title}
               </legend>
               <span className="calc-tax-hint">{extras.perGuestSuffix}</span>
             </div>

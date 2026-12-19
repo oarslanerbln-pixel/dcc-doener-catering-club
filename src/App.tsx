@@ -47,7 +47,7 @@ function AppContent(): React.ReactElement {
   const [quoteId] = useState<string>(() => generateQuoteId());
   const [calculatorInput, setCalculatorInput] = useState<CalculatorInput>({
     guests: 30,
-    meatId: 'chicken',
+    meatId: 'kalb',
     setupId: 'buffet',
     extras: {
       bread_salad: false,

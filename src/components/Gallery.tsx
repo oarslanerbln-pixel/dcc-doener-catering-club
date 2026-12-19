@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -28,21 +28,35 @@ export interface GalleryProps {
 
 const SLIDE_PRESETS: readonly GalleryPreset[] = [
   {
-    guests: 250,
+    guests: 120,
     meatId: 'scheiben',
+    setupId: 'station',
+    eventType: 'corporate',
+    extras: { bread_salad: true, drinks: true, dessert: true },
+  },
+  {
+    guests: 50,
+    meatId: 'kalb',
+    setupId: 'buffet',
+    eventType: 'private',
+    extras: { bread_salad: true, drinks: false, dessert: false },
+  },
+  {
+    guests: 220,
+    meatId: 'duo',
     setupId: 'station',
     eventType: 'corporate',
     extras: { bread_salad: true, drinks: true, dessert: false },
   },
   {
     guests: 140,
-    meatId: 'duo',
+    meatId: 'scheiben',
     setupId: 'station',
     eventType: 'private',
     extras: { bread_salad: true, drinks: true, dessert: true },
   },
   {
-    guests: 500,
+    guests: 450,
     meatId: 'kalb',
     setupId: 'truck',
     eventType: 'festival',
@@ -57,17 +71,6 @@ const SLIDE_PRESETS: readonly GalleryPreset[] = [
   },
 ];
 
-const SLIDE_VIDEOS: Partial<Record<string, { video: string; poster: string }>> = {
-  corporate: {
-    video: '/media/dcc-tower-loop.mp4',
-    poster: '/media/dcc-tower-loop.webp',
-  },
-  wedding: {
-    video: '/media/dcc-macro-loop.mp4',
-    poster: '/media/dcc-macro-loop.webp',
-  },
-};
-
 const LOAD_PRESET_COPY = {
   de: 'Paket im Rechner laden',
   en: 'Load Setup in Calculator',
@@ -77,8 +80,6 @@ const LOAD_PRESET_COPY = {
 export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
   const { locale, t } = useLocale();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const total = GALLERY_SLIDES.length;
 
   const handlePrev = () => {
@@ -90,44 +91,8 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
   };
 
   const currentMedia = GALLERY_SLIDES[activeIndex] ?? GALLERY_SLIDES[0];
-  const currentVideo = SLIDE_VIDEOS[currentMedia.id];
   const currentCopy = t.gallery.slides[activeIndex] ?? t.gallery.slides[0];
   const currentPreset = SLIDE_PRESETS[activeIndex] ?? SLIDE_PRESETS[0];
-
-  useEffect(() => {
-    setVideoFailed(false);
-  }, [activeIndex]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !currentVideo) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let visible = false;
-    const sync = () => {
-      if (!video) return;
-      if (!visible || document.hidden) {
-        video.pause();
-        return;
-      }
-      video.play().catch(() => {});
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(video);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-      video.pause();
-    };
-  }, [currentVideo, videoFailed]);
 
   return (
     <section id="galerie" className="relative py-14 sm:py-20 lg:py-24">
@@ -175,38 +140,21 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
           </div>
         </div>
 
-        {/* Grand Full-Bleed Architectural Showcase with Real Stabilized Video + Bold White Typography */}
+        {/* Grand Full-Bleed Architectural Venue Showcase */}
         <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] rounded-2xl overflow-hidden bg-[#060606] flex flex-col justify-between p-6 sm:p-10 md:p-12">
           <div className="absolute inset-0 z-0">
             <SmartPicture
-              key={currentVideo ? currentVideo.poster : currentMedia.image}
-              src={currentVideo ? currentVideo.poster : currentMedia.image}
+              key={currentMedia.image}
+              src={currentMedia.image}
               alt={currentCopy.title}
               width={1600}
               height={900}
               className="h-full w-full object-cover transition-all duration-700 ease-out"
             />
-            {currentVideo && !videoFailed && (
-              <video
-                key={currentVideo.video}
-                ref={videoRef}
-                src={currentVideo.video}
-                poster={currentVideo.poster}
-                muted
-                playsInline
-                loop
-                preload="metadata"
-                aria-label={currentCopy.title}
-                onError={() => setVideoFailed(true)}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            )}
-            {/* Cinematic Gradient Scrim for Effortless Contrast */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/25" />
             <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/30 to-black/70 pointer-events-none" />
           </div>
 
-          {/* Top Tag & Slide Indicators */}
           <div className="relative z-10 flex items-center justify-between gap-4">
             <span className="inline-flex items-center gap-2.5 font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-[#D4A853] [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
               <span className="h-1.5 w-1.5 bg-[#2BC48A] shadow-[0_0_8px_#2BC48A]" />
@@ -240,7 +188,6 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
             </div>
           </div>
 
-          {/* Bottom Area: Massive Bold White Headline & Restrained Copy */}
           <div className="relative z-10 max-w-4xl space-y-4 pt-12 sm:pt-16">
             <h3 className="font-monument text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.06] [text-shadow:0_4px_30px_rgba(0,0,0,0.85)]">
               {currentCopy.title}
