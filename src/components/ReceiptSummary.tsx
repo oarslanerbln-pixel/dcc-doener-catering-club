@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { formatCurrency } from '../domain/calculator';
 import { useLocale } from '../i18n';
 import type {
@@ -30,54 +31,135 @@ export function ReceiptSummary({
   const activeExtras = EXTRA_ORDER.filter((id) => input.extras[id]);
 
   return (
-    <aside className="dcc-sticky-summary" id="rechner-summary" aria-label={t.receipt.title}>
-      <h3>{t.receipt.title}</h3>
-      <div className="price-lead" aria-live="polite">
-        <strong data-testid="summary-gross">{formatCurrency(result.totalGross, locale)}</strong>
-        <span>{isEnterprise ? t.calculator.estimate : t.calculator.grossTotal}</span>
+    <aside
+      className="dcc-sticky-summary"
+      id="rechner-summary"
+      aria-label={t.receipt.title}
+    >
+      <div className="receipt-topline">
+        <span className="receipt-eyebrow">{t.receipt.eyebrow}</span>
+        <span className="receipt-ref">
+          {t.receipt.refLabel} · {quoteId}
+        </span>
+      </div>
+
+      <div className="receipt-hero" aria-live="polite">
+        <div className="receipt-gross-row">
+          <strong data-testid="summary-gross">
+            {formatCurrency(result.totalGross, locale)}
+          </strong>
+          <span className="receipt-gross-label">
+            {isEnterprise ? t.calculator.estimate : t.receipt.totalGrossLabel}
+          </span>
+        </div>
         {!result.duoRequiresMinGuests && (
-          <span>{t.calculator.grossUnit} · {formatCurrency(result.perGuestGross, locale)}</span>
+          <div className="receipt-per-guest-pill">
+            <span>{t.receipt.perGuestGrossLabel}</span>
+            <strong>{formatCurrency(result.perGuestGross, locale)}</strong>
+          </div>
         )}
       </div>
-      {isEnterprise && <p data-testid="receipt-enterprise-banner">{t.receipt.enterpriseBanner}</p>}
-      {result.duoRequiresMinGuests && <p data-testid="receipt-duo-notice">{t.receipt.duoAppliedNotice}</p>}
-      <div className="included">
-        <strong>{isEnterprise ? '800+' : result.clampedGuests} {t.calculator.steps.guests.guestUnitPlural} · {t.calculator.steps.guests.eventTypes[input.eventType].label}</strong>
-        <span>{t.calculator.steps.spits.items[input.meatId].title}</span>
-        <span>{t.calculator.steps.setups.items[input.setupId].title}</span>
-        <span>{activeExtras.length
-          ? activeExtras.map(id => t.calculator.steps.extras.items[id].title).join(' · ')
-          : t.receipt.extrasNone}</span>
-        <a href="#custom-menu">{t.calculator.edit}</a>
+
+      {isEnterprise && (
+        <p className="receipt-banner" data-testid="receipt-enterprise-banner">
+          {t.receipt.enterpriseBanner}
+        </p>
+      )}
+      {result.duoRequiresMinGuests && (
+        <p className="receipt-banner" data-testid="receipt-duo-notice">
+          {t.receipt.duoAppliedNotice}
+        </p>
+      )}
+
+      {/* Compact Selection Spec Grid */}
+      <div className="receipt-specs">
+        <div>
+          <small>{t.receipt.guestsLabel}</small>
+          <strong>
+            {isEnterprise ? '800+' : result.clampedGuests}{' '}
+            {t.calculator.steps.guests.guestUnitPlural} ·{' '}
+            {t.calculator.steps.guests.eventTypes[input.eventType].label}
+          </strong>
+        </div>
+        <div>
+          <small>{t.receipt.meatLabel}</small>
+          <strong>
+            {t.calculator.steps.spits.items[input.meatId].title}
+            {discountPct > 0 ? ` (−${discountPct}%)` : ''}
+          </strong>
+        </div>
+        <div>
+          <small>{t.receipt.setupLabel}</small>
+          <strong>{t.calculator.steps.setups.items[input.setupId].title}</strong>
+        </div>
+        <div>
+          <small>{t.receipt.extrasLabel}</small>
+          <strong>
+            {activeExtras.length
+              ? activeExtras
+                  .map((id) => t.calculator.steps.extras.items[id].title)
+                  .join(' · ')
+              : t.receipt.extrasNone}
+          </strong>
+        </div>
       </div>
-      <button className="outline-action" data-testid="quote-open-modal" onClick={onOpenModal}>{t.receipt.modalCta}</button>
-      <button data-testid="quote-whatsapp" onClick={onDirectWhatsApp}>{t.receipt.whatsappCta}</button>
-      <details>
+
+      {/* Always-Visible Net / VAT Ledger */}
+      <dl className="receipt-ledger">
+        <div>
+          <dt>{t.receipt.perGuestNetLabel}</dt>
+          <dd data-testid="summary-per-guest">
+            {formatCurrency(result.perGuestNet, locale)}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.receipt.subtotalNetLabel}</dt>
+          <dd data-testid="summary-net">
+            {formatCurrency(result.subtotalNet, locale)}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.receipt.vatLabel}</dt>
+          <dd data-testid="summary-vat">
+            {formatCurrency(result.vatAmount, locale)}
+          </dd>
+        </div>
+      </dl>
+
+      {/* Optional Expandable Position Breakdown */}
+      <details className="receipt-details">
         <summary>{t.calculator.breakdown}</summary>
-        <small>{t.receipt.refLabel} · {quoteId}</small>
-        <dl>
-          <dt>{t.calculator.steps.guests.eventTypes[input.eventType].label}</dt>
-          <dd>{isEnterprise ? '800+' : result.clampedGuests} {t.calculator.steps.guests.guestUnitPlural}</dd>
-          <dt>{t.calculator.steps.spits.items[input.meatId].title}
-            {discountPct > 0 && <small> −{discountPct}%</small>}
-          </dt>
+        <dl className="receipt-positions">
+          <dt>{t.calculator.steps.spits.items[input.meatId].title}</dt>
           <dd>{formatCurrency(result.meatTotalNet, locale)}</dd>
           <dt>{t.calculator.steps.setups.items[input.setupId].title}</dt>
           <dd>{formatCurrency(result.setupTotalNet, locale)}</dd>
-          <dt>{t.receipt.extrasLabel}
-            <small>{activeExtras.map(id => t.calculator.steps.extras.items[id].title).join(', ')}</small>
-          </dt>
+          <dt>{t.receipt.extrasLabel}</dt>
           <dd>{formatCurrency(result.extrasTotalNet, locale)}</dd>
         </dl>
-        <dl>
-          <dt>{t.receipt.perGuestNetLabel}</dt>
-          <dd data-testid="summary-per-guest">{formatCurrency(result.perGuestNet, locale)}</dd>
-          <dt>{t.receipt.subtotalNetLabel}</dt>
-          <dd data-testid="summary-net">{formatCurrency(result.subtotalNet, locale)}</dd>
-          <dt>{t.receipt.vatLabel}</dt>
-          <dd data-testid="summary-vat">{formatCurrency(result.vatAmount, locale)}</dd>
-        </dl>
       </details>
+
+      {/* Action Buttons */}
+      <div className="receipt-actions">
+        <button
+          type="button"
+          className="receipt-cta-primary"
+          data-testid="quote-open-modal"
+          onClick={onOpenModal}
+        >
+          <span>{t.receipt.modalCta}</span>
+          <ArrowUpRight size={17} />
+        </button>
+        <button
+          type="button"
+          className="receipt-cta-whatsapp"
+          data-testid="quote-whatsapp"
+          onClick={onDirectWhatsApp}
+        >
+          <MessageCircle size={15} />
+          <span>{t.receipt.whatsappCta}</span>
+        </button>
+      </div>
     </aside>
   );
 }

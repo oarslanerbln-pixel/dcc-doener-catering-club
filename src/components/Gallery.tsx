@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -57,6 +57,17 @@ const SLIDE_PRESETS: readonly GalleryPreset[] = [
   },
 ];
 
+const SLIDE_VIDEOS: Partial<Record<string, { video: string; poster: string }>> = {
+  corporate: {
+    video: '/media/dcc-tower-loop.mp4',
+    poster: '/media/dcc-tower-loop.webp',
+  },
+  wedding: {
+    video: '/media/dcc-macro-loop.mp4',
+    poster: '/media/dcc-macro-loop.webp',
+  },
+};
+
 const LOAD_PRESET_COPY = {
   de: 'Paket im Rechner laden',
   en: 'Load Setup in Calculator',
@@ -66,6 +77,8 @@ const LOAD_PRESET_COPY = {
 export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
   const { locale, t } = useLocale();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const total = GALLERY_SLIDES.length;
 
   const handlePrev = () => {
@@ -77,14 +90,47 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
   };
 
   const currentMedia = GALLERY_SLIDES[activeIndex] ?? GALLERY_SLIDES[0];
+  const currentVideo = SLIDE_VIDEOS[currentMedia.id];
   const currentCopy = t.gallery.slides[activeIndex] ?? t.gallery.slides[0];
   const currentPreset = SLIDE_PRESETS[activeIndex] ?? SLIDE_PRESETS[0];
 
+  useEffect(() => {
+    setVideoFailed(false);
+  }, [activeIndex]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !currentVideo) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let visible = false;
+    const sync = () => {
+      if (!video) return;
+      if (!visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      video.play().catch(() => {});
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      video.pause();
+    };
+  }, [currentVideo, videoFailed]);
+
   return (
-    <section
-      id="galerie"
-      className="relative py-14 sm:py-20 lg:py-24"
-    >
+    <section id="galerie" className="relative py-14 sm:py-20 lg:py-24">
       <div className="shell space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2.5">
@@ -129,34 +175,48 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
           </div>
         </div>
 
-        {/* Grand Full-Bleed Architectural Showcase with Bold White Typography */}
+        {/* Grand Full-Bleed Architectural Showcase with Real Stabilized Video + Bold White Typography */}
         <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] rounded-2xl overflow-hidden bg-[#060606] flex flex-col justify-between p-6 sm:p-10 md:p-12">
-          {/* Full-Cover Background Image */}
           <div className="absolute inset-0 z-0">
             <SmartPicture
-              key={currentMedia.image}
-              src={currentMedia.image}
+              key={currentVideo ? currentVideo.poster : currentMedia.image}
+              src={currentVideo ? currentVideo.poster : currentMedia.image}
               alt={currentCopy.title}
               width={1600}
               height={900}
               className="h-full w-full object-cover transition-all duration-700 ease-out"
             />
+            {currentVideo && !videoFailed && (
+              <video
+                key={currentVideo.video}
+                ref={videoRef}
+                src={currentVideo.video}
+                poster={currentVideo.poster}
+                muted
+                playsInline
+                loop
+                preload="metadata"
+                aria-label={currentCopy.title}
+                onError={() => setVideoFailed(true)}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
             {/* Cinematic Gradient Scrim for Effortless Contrast */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/25" />
             <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/30 to-black/70 pointer-events-none" />
           </div>
 
-          {/* Top Tag & Slide Indicators - Architectural & Frameless */}
+          {/* Top Tag & Slide Indicators */}
           <div className="relative z-10 flex items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2.5 font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-[#FFA733] [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
-              <span className="h-1.5 w-1.5 bg-[#FFA733] shadow-[0_0_8px_#FFA733]" />
+            <span className="inline-flex items-center gap-2.5 font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-[#D4A853] [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
+              <span className="h-1.5 w-1.5 bg-[#2BC48A] shadow-[0_0_8px_#2BC48A]" />
               {currentCopy.tag}
             </span>
 
             <div
               role="tablist"
               aria-label={t.gallery.title}
-              className="flex items-center gap-2 px-3 py-1.5 "
+              className="flex items-center gap-2 px-3 py-1.5"
             >
               {GALLERY_SLIDES.map((slide, idx) => {
                 const active = idx === activeIndex;
@@ -169,10 +229,11 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
                     aria-selected={active}
                     aria-label={`${t.gallery.dotAriaPrefix} ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
-                    className={`h-2 transition-all duration-300 rounded-sm cursor-pointer ${active
-                      ? 'w-7 bg-[var(--action)]'
-                      : 'w-2 bg-white/25 hover:bg-white/50'
-                      }`}
+                    className={`h-2 transition-all duration-300 rounded-sm cursor-pointer ${
+                      active
+                        ? 'w-7 bg-[var(--action)]'
+                        : 'w-2 bg-white/25 hover:bg-white/50'
+                    }`}
                   />
                 );
               })}

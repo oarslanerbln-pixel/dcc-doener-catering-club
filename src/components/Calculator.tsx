@@ -35,13 +35,25 @@ export interface CalculatorProps {
 
 const EVENT_TYPES: readonly EventType[] = ['corporate', 'private', 'festival'];
 
-const menus = [
-  { id: 'buffet', meatId: 'chicken', setupId: 'buffet',
-    extras: { bread_salad: false, drinks: false, dessert: false } },
-  { id: 'live', meatId: 'scheiben', setupId: 'station',
-    extras: { bread_salad: true, drinks: true, dessert: false } },
-  { id: 'seitan', meatId: 'vegan', setupId: 'buffet',
-    extras: { bread_salad: true, drinks: false, dessert: false } },
+const PRESET_MENUS = [
+  {
+    id: 'buffet',
+    meatId: 'chicken',
+    setupId: 'buffet',
+    extras: { bread_salad: false, drinks: false, dessert: false },
+  },
+  {
+    id: 'live',
+    meatId: 'scheiben',
+    setupId: 'station',
+    extras: { bread_salad: true, drinks: true, dessert: false },
+  },
+  {
+    id: 'seitan',
+    meatId: 'vegan',
+    setupId: 'buffet',
+    extras: { bread_salad: true, drinks: false, dessert: false },
+  },
 ] as const;
 
 export function Calculator({
@@ -64,14 +76,28 @@ export function Calculator({
   function updateGuests(value: string | number) {
     const next = sanitizeGuestCount(value, input.guests);
     const enterprise = next.reason === 'above_max';
-    setNotice(enterprise ? 'clampedMaxNotice' : next.reason === 'below_min' ? 'clampedMinNotice' : null);
+    setNotice(
+      enterprise
+        ? 'clampedMaxNotice'
+        : next.reason === 'below_min'
+          ? 'clampedMinNotice'
+          : null
+    );
     setRawGuests(String(next.value));
-    onChangeInput(prev => ({ ...prev, guests: next.value, enterprise800Plus: enterprise }));
+    onChangeInput((prev) => ({
+      ...prev,
+      guests: next.value,
+      enterprise800Plus: enterprise,
+    }));
   }
 
   function editGuests(value: string) {
     setRawGuests(value);
-    if (/^\d+$/.test(value) && Number(value) >= MIN_GUESTS && Number(value) <= MAX_GUESTS) {
+    if (
+      /^\d+$/.test(value) &&
+      Number(value) >= MIN_GUESTS &&
+      Number(value) <= MAX_GUESTS
+    ) {
       updateGuests(value);
     }
   }
@@ -96,130 +122,326 @@ export function Calculator({
 
   const copy = t.calculator;
   const discountPct = Math.round(result.discountRate * 100);
+
   return (
     <section id="rechner" className="shell">
-      <h2>{t.calculator.title}</h2>
-      <p>{t.calculator.subtitle}</p>
+      {/* Compact Header + Quick-Preset Bar */}
+      <div className="calc-header">
+        <div className="calc-heading">
+          <p className="calc-eyebrow">{copy.eyebrow}</p>
+          <h2>{copy.title}</h2>
+          <p className="calc-subtitle">{copy.subtitle}</p>
+        </div>
+
+        <fieldset className="calc-presets" aria-label={copy.menus}>
+          <legend className="calc-presets-label">{copy.menus}</legend>
+          <div className="calc-presets-row">
+            {PRESET_MENUS.map(({ id, meatId, setupId, extras: presetExtras }) => {
+              const menu = { meatId, setupId, extras: presetExtras };
+              const price = calculateCateringQuote({ ...input, ...menu });
+              const selected =
+                input.meatId === meatId &&
+                input.setupId === setupId &&
+                EXTRAS_CATALOG.every(
+                  (extra) => input.extras[extra.id] === presetExtras[extra.id]
+                );
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  data-testid={'menu-' + id}
+                  aria-pressed={selected}
+                  className="dcc-lux-card calc-preset-chip"
+                  onClick={() => onChangeInput((prev) => ({ ...prev, ...menu }))}
+                >
+                  <span className="calc-preset-title">{copy[id]}</span>
+                  <span className="calc-preset-price">
+                    {formatCurrency(price.perGuestGross, locale)}
+                    <small>{spits.perGuestSuffix}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      </div>
+
       <div className="dcc-configurator-grid">
-        <div className="options">
+        <div className="calc-board" id="custom-menu">
+          {/* Mobile Sticky Mini-Total */}
           <div className="mini-total" data-testid="mobile-calculator-sticky-bar">
             <a href="#rechner-summary">
               <strong>{formatCurrency(result.totalGross, locale)} ↓</strong>
-              <small>{result.enterprise800Plus ? copy.estimate : copy.grossTotal}</small>
+              <small>
+                {result.enterprise800Plus ? copy.estimate : copy.grossTotal}
+              </small>
             </a>
-            <button className="outline-action" onClick={onOpenModal}>{t.receipt.modalCta}</button>
+            <button type="button" className="outline-action" onClick={onOpenModal}>
+              {t.receipt.modalCta}
+            </button>
           </div>
-          <fieldset>
-            <legend>{guests.title}</legend>
-            <div className="guest-controls">
-              <button data-testid="guest-minus" aria-label={guests.decreaseAria}
-                onClick={() => updateGuests(input.guests - 10)}>−</button>
-              <input inputMode="numeric" data-testid="guest-input" aria-label={guests.inputLabel}
-                value={rawGuests} onChange={event => editGuests(event.target.value)}
-                onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
-                onBlur={() => {
-                  if (rawGuests !== String(input.guests)) updateGuests(rawGuests);
-                }}/>
-              <button data-testid="guest-plus" aria-label={guests.increaseAria}
-                onClick={() => updateGuests(input.guests + 10)}>+</button>
-              <input type="range" min={MIN_GUESTS} max={MAX_GUESTS} value={input.guests}
-                aria-label={guests.sliderAria} data-testid="guest-slider"
-                onChange={event => updateGuests(event.target.value)}/>
+
+          {/* Row 1: Guest Count & Event Format Side-by-Side */}
+          <fieldset className="calc-panel calc-panel-guests">
+            <div className="calc-top-split">
+              <div className="calc-guests-col">
+                <div className="calc-step-head">
+                  <span className="calc-step-title">
+                    <em>01</em> {guests.inputLabel}
+                  </span>
+                  <div className="calc-guest-badges">
+                    <span
+                      className="calc-discount-pill"
+                      data-testid="active-discount-badge"
+                    >
+                      {discountPct
+                        ? `${guests.activeDiscountPrefix} ${discountPct}%`
+                        : guests.tiers.tier5}
+                    </span>
+                    <button
+                      type="button"
+                      className="calc-enterprise-btn"
+                      data-testid="enterprise-800-plus"
+                      aria-pressed={input.enterprise800Plus}
+                      onClick={() =>
+                        updateGuests(
+                          input.enterprise800Plus ? MAX_GUESTS : MAX_GUESTS + 1
+                        )
+                      }
+                    >
+                      {guests.enterpriseToggle}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="guest-controls">
+                  <button
+                    type="button"
+                    data-testid="guest-minus"
+                    aria-label={guests.decreaseAria}
+                    onClick={() => updateGuests(input.guests - 10)}
+                  >
+                    −
+                  </button>
+                  <input
+                    inputMode="numeric"
+                    data-testid="guest-input"
+                    aria-label={guests.inputLabel}
+                    value={rawGuests}
+                    onChange={(event) => editGuests(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter') event.currentTarget.blur();
+                    }}
+                    onBlur={() => {
+                      if (rawGuests !== String(input.guests)) {
+                        updateGuests(rawGuests);
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    data-testid="guest-plus"
+                    aria-label={guests.increaseAria}
+                    onClick={() => updateGuests(input.guests + 10)}
+                  >
+                    +
+                  </button>
+                  <input
+                    type="range"
+                    min={MIN_GUESTS}
+                    max={MAX_GUESTS}
+                    value={input.guests}
+                    aria-label={guests.sliderAria}
+                    data-testid="guest-slider"
+                    onChange={(event) => updateGuests(event.target.value)}
+                  />
+                </div>
+                {notice && (
+                  <p className="calc-status-note" role="status">
+                    {guests[notice]}
+                  </p>
+                )}
+              </div>
+
+              <div className="calc-events-col">
+                <div className="calc-step-head">
+                  <span className="calc-step-title">{guests.eventTypeLabel}</span>
+                </div>
+                <div className="event-types">
+                  {EVENT_TYPES.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      data-testid={'event-type-' + id}
+                      aria-pressed={input.eventType === id}
+                      onClick={() => handleSelectEvent(id)}
+                    >
+                      {guests.eventTypes[id].label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="guest-hints">
-              <button data-testid="enterprise-800-plus" aria-pressed={input.enterprise800Plus}
-                onClick={() => updateGuests(input.enterprise800Plus ? MAX_GUESTS : MAX_GUESTS + 1)}>
-                {guests.enterpriseToggle}
-              </button>
-              <span data-testid="active-discount-badge">
-                {discountPct ? guests.activeDiscountPrefix + ' ' + discountPct + '%' : guests.tiers.tier5}
-              </span>
+          </fieldset>
+
+          {/* Row 2: Döner Selection (Compact 3-Col Bento Grid) */}
+          <fieldset className="calc-panel">
+            <div className="calc-step-head">
+              <legend className="calc-step-title">
+                <em>02</em> {spits.title}
+              </legend>
+              <span className="calc-tax-hint">{copy.taxNote}</span>
             </div>
-            {notice && <p role="status">{guests[notice]}</p>}
-            <div className="event-types">
-              {EVENT_TYPES.map(id => (
-                <button key={id} data-testid={'event-type-' + id} aria-pressed={input.eventType === id}
-                  onClick={() => handleSelectEvent(id)}>{guests.eventTypes[id].label}</button>
+            {result.duoRequiresMinGuests && (
+              <p className="calc-duo-warning" data-testid="duo-min-warning">
+                {spits.duoFloorWarning}
+              </p>
+            )}
+            <div className="calc-grid-spits">
+              {MEAT_CATALOG.map((meat) => {
+                const price = roundHalfUp2(
+                  meat.pricePerGuest *
+                    (1 - getDiscountRate(Math.max(input.guests, meat.minGuests)))
+                );
+                return (
+                  <ChoiceTile
+                    key={meat.id}
+                    testId={'meat-' + meat.id}
+                    image={meat.image}
+                    title={spits.items[meat.id].title}
+                    detail={
+                      meat.id === 'duo'
+                        ? spits.duoMinBadge
+                        : spits.items[meat.id].dietaryTag
+                    }
+                    price={formatCurrency(price, locale)}
+                    suffix={spits.perGuestSuffix}
+                    selected={input.meatId === meat.id}
+                    onSelect={() =>
+                      onChangeInput((prev) => ({ ...prev, meatId: meat.id }))
+                    }
+                  />
+                );
+              })}
+            </div>
+          </fieldset>
+
+          {/* Row 3: Setup / Presentation (3-Col Horizontal Strip) */}
+          <fieldset className="calc-panel">
+            <div className="calc-step-head">
+              <legend className="calc-step-title">
+                <em>03</em> {setups.title}
+              </legend>
+              <span className="calc-tax-hint">{setups.flatFeeLabel}</span>
+            </div>
+            <div className="calc-grid-three">
+              {SETUP_CATALOG.map((setup) => (
+                <ChoiceTile
+                  key={setup.id}
+                  testId={'setup-' + setup.id}
+                  image={setup.image}
+                  title={setups.items[setup.id].title}
+                  detail={setups.items[setup.id].badge}
+                  price={formatCurrency(setup.flatFeeNet, locale)}
+                  selected={input.setupId === setup.id}
+                  onSelect={() => handleSelectSetup(setup.id)}
+                />
               ))}
             </div>
           </fieldset>
-          <fieldset className="menu-list">
-            <legend>{copy.menus}</legend>
-            {menus.map(({ id, meatId, setupId, extras }) => {
-              const menu = { meatId, setupId, extras };
-              const price = calculateCateringQuote({ ...input, ...menu });
-              const selected = input.meatId === meatId && input.setupId === setupId &&
-                EXTRAS_CATALOG.every(extra => input.extras[extra.id] === extras[extra.id]);
-              return (
-                <Choice key={id} testId={'menu-' + id} selected={selected}
-                  image={MEAT_CATALOG.find(item => item.id === meatId)?.image}
-                  title={copy[id]} detail={copy[`${id}Detail`]}
-                  price={formatCurrency(price.perGuestGross, locale)} suffix={copy.grossUnit}
-                  onSelect={() => onChangeInput(prev => ({ ...prev, ...menu }))} />
-              );
-            })}
-          </fieldset>
-          <div id="custom-menu">
-            <h3>{copy.customize}</h3>
-            <p>{copy.taxNote}</p>
-          </div>
-          <fieldset>
-            <legend>{spits.title}</legend>
-            {result.duoRequiresMinGuests && <p data-testid="duo-min-warning">{spits.duoFloorWarning}</p>}
-            {MEAT_CATALOG.map(meat => {
-              const price = roundHalfUp2(meat.pricePerGuest * (1 - getDiscountRate(Math.max(input.guests, meat.minGuests))));
-              return (
-                <Choice key={meat.id} testId={'meat-' + meat.id} image={meat.image}
-                  title={spits.items[meat.id].title}
-                  detail={meat.id === 'duo' ? copy.minimum : spits.items[meat.id].dietaryTag}
-                  price={formatCurrency(price, locale)} suffix={spits.perGuestSuffix}
-                  selected={input.meatId === meat.id} onSelect={() => onChangeInput(prev => ({ ...prev, meatId: meat.id }))}/>
-              );
-            })}
-          </fieldset>
-          <fieldset>
-            <legend>{setups.title}</legend>
-            {SETUP_CATALOG.map(setup => (
-              <Choice key={setup.id} testId={'setup-' + setup.id} image={setup.image}
-                title={setups.items[setup.id].title} detail={setups.items[setup.id].badge}
-                price={formatCurrency(setup.flatFeeNet, locale)} suffix={setups.flatFeeLabel}
-                selected={input.setupId === setup.id} onSelect={() => handleSelectSetup(setup.id)}/>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>{extras.title}</legend>
-            {EXTRAS_CATALOG.map(extra => (
-              <Choice key={extra.id} testId={'extra-' + extra.id}
-                title={extras.items[extra.id].title} detail={extras.items[extra.id].spec}
-                price={formatCurrency(extra.pricePerGuest, locale)} suffix={extras.perGuestSuffix}
-                selected={input.extras[extra.id]} onSelect={() => handleToggleExtra(extra.id)}/>
-            ))}
+
+          {/* Row 4: Extras (3-Col Compact Toggle Chips) */}
+          <fieldset className="calc-panel">
+            <div className="calc-step-head">
+              <legend className="calc-step-title">
+                <em>04</em> {extras.title}
+              </legend>
+              <span className="calc-tax-hint">{extras.perGuestSuffix}</span>
+            </div>
+            <div className="calc-grid-three">
+              {EXTRAS_CATALOG.map((extra) => (
+                <ChoiceTile
+                  key={extra.id}
+                  testId={'extra-' + extra.id}
+                  title={extras.items[extra.id].title}
+                  detail={
+                    input.extras[extra.id]
+                      ? extras.activeLabel
+                      : extras.inactiveLabel
+                  }
+                  price={`+${formatCurrency(extra.pricePerGuest, locale)}`}
+                  suffix={spits.perGuestSuffix}
+                  selected={input.extras[extra.id]}
+                  onSelect={() => handleToggleExtra(extra.id)}
+                  compact
+                />
+              ))}
+            </div>
           </fieldset>
         </div>
-        <ReceiptSummary {...{quoteId, input, result, onOpenModal, onDirectWhatsApp}} />
+
+        <ReceiptSummary
+          quoteId={quoteId}
+          input={input}
+          result={result}
+          onOpenModal={onOpenModal}
+          onDirectWhatsApp={onDirectWhatsApp}
+        />
       </div>
     </section>
   );
 }
 
-interface ChoiceProps {
+interface ChoiceTileProps {
   testId: string;
   image?: string;
   title: string;
   detail: string;
   price: string;
-  suffix: string;
+  suffix?: string;
   selected: boolean;
+  compact?: boolean;
   onSelect: () => void;
 }
 
-function Choice({ testId, image, title, detail, price, suffix, selected, onSelect }: ChoiceProps) {
+function ChoiceTile({
+  testId,
+  image,
+  title,
+  detail,
+  price,
+  suffix,
+  selected,
+  compact = false,
+  onSelect,
+}: ChoiceTileProps) {
   return (
-    <button className="choice" data-testid={testId} aria-pressed={selected} onClick={onSelect}>
-      {image && <SmartPicture src={image} alt="" loading="lazy" />}
-      <span>{title}<small>{detail}</small></span>
-      <span>{price}<small>{suffix}</small></span>
-      <i aria-hidden="true">{selected ? '✓' : ''}</i>
+    <button
+      type="button"
+      className={`dcc-lux-card choice-tile${compact ? ' choice-tile-compact' : ''}`}
+      data-testid={testId}
+      aria-pressed={selected}
+      onClick={onSelect}
+    >
+      {image && (
+        <SmartPicture
+          src={image}
+          alt=""
+          loading="lazy"
+          className="choice-thumb"
+        />
+      )}
+      <span className="choice-copy">
+        <strong className="choice-title">{title}</strong>
+        <small className="choice-detail">{detail}</small>
+      </span>
+      <span className="choice-meta">
+        <strong className="choice-price">{price}</strong>
+        {suffix && <small className="choice-suffix">{suffix}</small>}
+      </span>
+      <i className="choice-check" aria-hidden="true">
+        {selected ? '✓' : ''}
+      </i>
     </button>
   );
 }

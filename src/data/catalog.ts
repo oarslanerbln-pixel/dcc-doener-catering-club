@@ -341,10 +341,10 @@ export interface GallerySlideCatalogItem {
 }
 
 export const GALLERY_SLIDES: readonly GallerySlideCatalogItem[] = [
-  { id: 'corporate', image: '/media/gallery-corporate.png' },
-  { id: 'wedding', image: '/media/gallery-wedding.png' },
+  { id: 'corporate', image: '/media/dcc-tower-loop.webp' },
+  { id: 'wedding', image: '/media/dcc-macro-loop.webp' },
   { id: 'festival', image: '/media/gallery-festival.png' },
-  { id: 'vip', image: '/media/gallery-vip.png' },
+  { id: 'vip', image: '/media/dcc-yaprak-detail.webp' },
 ] as const;
 
 export const LOGO_CANDIDATES: readonly LogoCandidateItem[] = [

@@ -7,11 +7,15 @@ const images = ['yaprak', 'hero-live-station', 'hero-club-trailer'];
 export function Hero() {
   const { t } = useLocale();
   const [slide, setSlide] = useState(0);
-  const [film] = useState(() => window.matchMedia('(max-width: 700px)').matches
-    ? '/media/yaprak-mobile'
-    : '/media/yaprak');
+  const [film] = useState(() =>
+    window.matchMedia('(max-width: 700px)').matches
+      ? '/media/yaprak-mobile'
+      : '/media/yaprak'
+  );
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused, setPaused] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -31,7 +35,7 @@ export function Hero() {
         video.pause();
         return;
       }
-      video.play().catch(error => {
+      video.play().catch((error) => {
         if (error.name === 'NotSupportedError') setFailed(true);
         else if (error.name !== 'AbortError') setPaused(true);
       });
@@ -49,45 +53,96 @@ export function Hero() {
     };
   }, [paused, slide, failed]);
 
-  const captions = [t.hero.headlineAccent, t.hero.views.station, t.hero.views.trailer];
+  const captions = [
+    t.hero.headlineAccent,
+    t.hero.views.station,
+    t.hero.views.trailer,
+  ];
   function move(direction: number) {
-    setSlide(current => (current + direction + images.length) % images.length);
+    setSlide((current) => (current + direction + images.length) % images.length);
   }
 
   return (
     <section id="hero" aria-label={t.meta.title}>
-      {slide === 0 && !failed ? (
-        <video ref={videoRef} className="hero-photo hero-film" muted playsInline loop
-          preload="none" poster={film + '.webp'}
-          aria-label={captions[slide]} src={film + '.mp4'} onError={() => setFailed(true)} />
-      ) : (
-        <img key={slide} className="hero-photo" fetchPriority="high"
-          src={slide === 0 ? film + '.webp' : '/media/' + images[slide] + '.webp'} alt={captions[slide]} />
+      {/* Always render crisp instant-LCP backdrop image; layer seamless stabilized video on slide 0 */}
+      <img
+        key={slide}
+        className="hero-photo"
+        fetchPriority="high"
+        src={slide === 0 ? film + '.webp' : '/media/' + images[slide] + '.webp'}
+        alt={captions[slide]}
+      />
+      {slide === 0 && !failed && (
+        <video
+          ref={videoRef}
+          className="hero-photo hero-film"
+          muted
+          playsInline
+          loop
+          preload="metadata"
+          poster={film + '.webp'}
+          aria-label={captions[slide]}
+          src={film + '.mp4'}
+          onError={() => setFailed(true)}
+        />
       )}
       <div className="shell">
         <div className="hero-copy">
           <p className="kicker">{t.hero.eyebrow}</p>
-          <h1>DÖNER<br/>CATERING<span>.</span></h1>
+          <h1>
+            DÖNER
+            <br />
+            CATERING<span>.</span>
+          </h1>
           <p className="intro">{t.hero.subtitle}</p>
           <div className="hero-actions">
-            <a className="outline-action" href="#rechner">{t.hero.primaryCta}<ArrowUpRight size={21}/></a>
-            <a href="#galerie">{t.header.nav.gallery}<ArrowDown size={17}/></a>
+            <a className="outline-action" href="#rechner">
+              {t.hero.primaryCta}
+              <ArrowUpRight size={21} />
+            </a>
+            <a href="#galerie">
+              {t.header.nav.gallery}
+              <ArrowDown size={17} />
+            </a>
           </div>
         </div>
         <div className="slide-controls">
           <div aria-live="polite" className="slide-index">
-            0{slide + 1}<div><i style={{width: (slide + 1) / images.length * 100 + '%'}}/></div>
+            0{slide + 1}
+            <div>
+              <i style={{ width: ((slide + 1) / images.length) * 100 + '%' }} />
+            </div>
             <span>0{images.length}</span>
           </div>
           {slide === 0 && !failed && (
-            <button className="film-toggle" aria-label={paused ? t.hero.play : t.hero.pause}
-              onClick={() => setPaused(value => !value)}>
-              {paused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
+            <button
+              type="button"
+              className="film-toggle"
+              aria-label={paused ? t.hero.play : t.hero.pause}
+              onClick={() => setPaused((value) => !value)}
+            >
+              {paused ? (
+                <Play size={16} fill="currentColor" />
+              ) : (
+                <Pause size={16} fill="currentColor" />
+              )}
             </button>
           )}
           <span className="caption">{captions[slide]}</span>
-          <button aria-label={t.gallery.prevAria} onClick={() => move(-1)}><ArrowLeft/></button>
-          <button aria-label={t.gallery.nextAria} onClick={() => move(1)}><ArrowRight/></button>
+          <button
+            type="button"
+            aria-label={t.gallery.prevAria}
+            onClick={() => move(-1)}
+          >
+            <ArrowLeft />
+          </button>
+          <button
+            type="button"
+            aria-label={t.gallery.nextAria}
+            onClick={() => move(1)}
+          >
+            <ArrowRight />
+          </button>
         </div>
       </div>
     </section>
