@@ -31,21 +31,9 @@ export function Footer({
     <footer className="border-t border-[var(--border-main)] bg-[#080909] pt-12 pb-12">
       <div className="shell space-y-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-          {/* Brand Column — Unified Typographic Wordmark matching Header */}
+          {/* Brand Column — Clean Typographic Wordmark matching Header */}
           <div className="md:col-span-5 space-y-4">
             <a href="#hero" className="wordmark inline-flex">
-              <svg
-                width="26"
-                height="26"
-                viewBox="0 0 26 26"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <rect x="1" y="1" width="24" height="24" stroke="#D4A853" strokeWidth="1.5" />
-                <line x1="13" y1="5" x2="13" y2="21" stroke="#2BC48A" strokeWidth="1.5" />
-                <rect x="8.5" y="8" width="9" height="10" stroke="#FFFFFF" strokeWidth="1.4" />
-              </svg>
               <strong>DCC</strong>
               <span>
                 Döner

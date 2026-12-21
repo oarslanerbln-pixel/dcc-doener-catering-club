@@ -157,8 +157,8 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
           </div>
 
           <div className="relative z-10 flex items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2.5 font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-[#D4A853] [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
-              <span className="h-1.5 w-1.5 bg-[#2BC48A] shadow-[0_0_8px_#2BC48A]" />
+            <span className="inline-flex items-center gap-2.5 font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-white/90 [text-shadow:0_0_16px_rgba(255,255,255,0.35)]">
+              <span className="h-1.5 w-1.5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
               {currentCopy.tag}
             </span>
 
@@ -178,10 +178,10 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
                     aria-selected={active}
                     aria-label={`${t.gallery.dotAriaPrefix} ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
-                    className={`h-2 transition-all duration-300 rounded-sm cursor-pointer ${
+                    className={`h-1.5 transition-all duration-300 cursor-pointer ${
                       active
-                        ? 'w-7 bg-[var(--action)]'
-                        : 'w-2 bg-white/25 hover:bg-white/50'
+                        ? 'w-7 bg-white shadow-[0_0_10px_rgba(255,255,255,0.75)]'
+                        : 'w-2 bg-white/25 hover:bg-white/55'
                     }`}
                   />
                 );

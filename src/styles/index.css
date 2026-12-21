@@ -40,7 +40,7 @@ body {
 }
 
 
-/* Sharp Architectural Frameless Card with Cursor-Tracking Gold-Emerald Hover Sheen */
+/* Sharp Architectural Frameless Card with Cursor-Tracking Warm-White LED Light Sheen */
 .dcc-lux-card {
   position: relative;
   background-color: #0B0D0C;
@@ -59,10 +59,10 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    460px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(245, 220, 155, 0.13) 0%,
-    rgba(43, 196, 138, 0.09) 40%,
-    transparent 72%
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 253, 248, 0.13) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    transparent 70%
   );
   opacity: 0;
   transition: opacity 260ms var(--ease-expo-out);
@@ -76,19 +76,20 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #D4A853 0%, #2BC48A 100%);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 260ms var(--ease-expo-out);
+  transform-origin: center;
+  transition: transform 280ms var(--ease-expo-out);
   z-index: 2;
 }
 
 .dcc-lux-card:hover {
-  background-color: #111413;
+  background-color: #111312;
   box-shadow:
-    0 20px 44px -22px rgba(0, 0, 0, 0.9),
-    0 0 28px -12px rgba(43, 196, 138, 0.18);
+    0 20px 44px -22px rgba(0, 0, 0, 0.92),
+    0 0 28px -12px rgba(255, 255, 255, 0.14);
   transform: translateY(-2px);
 }
 
@@ -122,7 +123,7 @@ body {
   background-color: #111413;
 }
 
-/* Prominent Sharp-Cornered Frameless Architectural Buttons */
+/* Prominent Sharp-Cornered Warm-White LED Architectural Buttons */
 .dcc-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -131,14 +132,16 @@ body {
   min-height: 3.125rem;
   padding: 0.75rem 1.85rem;
   border-radius: 0;
-  border: none;
-  background-color: var(--brand-primary);
-  color: var(--btn-text);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background-color: #F7F6F2;
+  color: #060606;
   font-weight: 700;
   font-size: 0.875rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 10px 26px -10px rgba(212, 168, 83, 0.35);
+  box-shadow:
+    0 0 28px -8px rgba(255, 253, 248, 0.45),
+    0 10px 24px -12px rgba(0, 0, 0, 0.8);
   transition:
     background-color 220ms var(--ease-expo-out),
     transform 220ms var(--ease-expo-out),
@@ -147,10 +150,10 @@ body {
 }
 
 .dcc-btn-primary:hover {
-  background-color: #F2D58B;
+  background-color: #FFFFFF;
   box-shadow:
-    0 14px 30px -10px rgba(242, 213, 139, 0.45),
-    0 4px 18px -6px rgba(212, 168, 83, 0.25);
+    0 0 36px -4px rgba(255, 255, 255, 0.6),
+    0 14px 30px -10px rgba(0, 0, 0, 0.85);
   transform: translateY(-1px);
 }
 

@@ -128,7 +128,7 @@ export function TrustReferences(): React.ReactElement {
       <div className="shell space-y-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
-            <p className="font-eyebrow text-xs sm:text-[13px] font-bold uppercase tracking-[0.20em] text-[#D4A853]">
+            <p className="font-eyebrow text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] text-white/75">
               {copy.eyebrow}
             </p>
             <h2 className="font-monument text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
@@ -160,10 +160,10 @@ export function TrustReferences(): React.ReactElement {
               className="dcc-lux-card border border-[var(--border-main)] p-5 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#D4A853]">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-white/70">
                   {pillar.code}
                 </span>
-                <CheckCircle2 className="h-4 w-4 text-[#2BC48A] shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-white/85 shrink-0 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]" />
               </div>
               <h3 className="font-monument text-base font-bold text-white leading-snug">
                 {pillar.title}

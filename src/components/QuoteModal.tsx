@@ -223,7 +223,7 @@ export function QuoteModal({
         }}
         className="relative my-auto w-full max-w-2xl border border-[var(--border-strong)] shadow-2xl max-h-[92vh] overflow-y-auto"
       >
-        <div className="h-[2px] w-full bg-gradient-to-r from-[#D4A853] to-[#2BC48A]" />
+        <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-white/80 to-transparent shadow-[0_0_16px_rgba(255,255,255,0.45)]" />
         <div className="p-5 sm:p-7">
           {/* Header */}
           <div className="flex items-start justify-between gap-4 border-b border-[var(--border-main)] pb-4">
