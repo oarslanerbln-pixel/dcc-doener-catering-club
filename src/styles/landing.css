@@ -100,11 +100,11 @@ button, a { cursor: pointer; }
 .hero-copy::before {
   content: '';
   position: absolute;
-  inset: -40px -80px;
+  inset: -50px -90px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 60% 48% at 50% 48%, rgba(255, 252, 245, 0.11) 0%, transparent 70%);
-  filter: blur(22px);
+  background: radial-gradient(ellipse 58% 48% at 50% 48%, rgba(245, 204, 106, 0.14) 0%, rgba(255, 248, 230, 0.06) 45%, transparent 72%);
+  filter: blur(26px);
 }
 .kicker {
   display: inline-flex;
@@ -114,75 +114,93 @@ button, a { cursor: pointer; }
   font: 700 12px/1.5 var(--font-monument);
   text-transform: uppercase;
   letter-spacing: .24em;
-  color: rgba(255, 252, 245, 0.88);
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+  color: #F6DC99;
+  text-shadow: 0 0 18px rgba(245, 204, 106, 0.45);
 }
 .kicker::before,
 .kicker::after {
   content: '';
   width: 28px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  background: linear-gradient(90deg, transparent, rgba(246, 220, 153, 0.85), transparent);
 }
 .hero-kicker-mask {
-  overflow: hidden;
   padding-block: 2px;
 }
 .hero-title-mask {
   display: block;
-  overflow: hidden;
-  padding-top: 0.18em;
-  margin-top: -0.18em;
-  padding-bottom: 0.06em;
+  overflow: visible;
+  padding: 0.06em 0.08em;
 }
 .hero-line-in {
   display: inline-block;
+  padding-inline: 0.04em;
   background: linear-gradient(
     112deg,
-    #D6D3CE 0%,
-    #F5F3EF 26%,
-    #FFFFFF 48%,
-    #FFF8EA 54%,
-    #E6E3DE 74%,
+    #FFFFFF 0%,
+    #F8F6F2 22%,
+    #FFF2C6 36%,
+    #F7CB63 48%,
+    #FFEBA8 56%,
+    #D99B26 64%,
+    #F8F6F2 78%,
     #FFFFFF 100%
   );
-  background-size: 240% 100%;
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
   animation:
-    heroEditorialReveal 760ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    heroLedShimmer 6.8s ease-in-out infinite;
+    heroEditorialReveal 780ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    heroGoldNeonSweep 4.8s ease-in-out infinite;
 }
 .hero-line-delay {
-  animation-delay: 90ms, 450ms;
+  animation-delay: 110ms, 520ms;
 }
 @keyframes heroEditorialReveal {
   from {
     opacity: 0;
-    transform: translateY(105%);
+    transform: translateY(22px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
-@keyframes heroLedShimmer {
+@keyframes heroGoldNeonSweep {
   0% { background-position: 115% 50%; }
-  50% { background-position: 0% 50%; }
+  50% { background-position: -15% 50%; }
   100% { background-position: 115% 50%; }
 }
+@keyframes heroGoldNeonAura {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 14px rgba(247, 203, 99, 0.24))
+      drop-shadow(0 4px 28px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 26px rgba(247, 203, 99, 0.52))
+      drop-shadow(0 0 48px rgba(217, 155, 38, 0.28))
+      drop-shadow(0 4px 28px rgba(0, 0, 0, 0.7));
+  }
+}
 .hero-copy h1 {
-  margin: 26px 0 22px 0;
-  font: 800 clamp(68px, 8.6vw, 148px)/.91 var(--font-monument);
-  letter-spacing: -.045em;
-  filter: drop-shadow(0 0 28px rgba(255, 252, 245, 0.18));
+  margin: 24px 0 22px 0;
+  font: 800 clamp(60px, 8.2vw, 138px)/0.98 var(--font-monument);
+  letter-spacing: -.035em;
+  animation: heroGoldNeonAura 4.8s ease-in-out infinite;
 }
 .hero-copy h1 .hero-dot {
-  color: #FFFFFF;
-  -webkit-text-fill-color: #FFFFFF;
+  color: #F7CB63;
+  -webkit-text-fill-color: #F7CB63;
   font-style: normal;
-  text-shadow: 0 0 22px rgba(255, 255, 255, 0.85);
+  text-shadow:
+    0 0 16px rgba(247, 203, 99, 0.95),
+    0 0 36px rgba(217, 155, 38, 0.65);
 }
 .intro {
   font: 400 clamp(17px, 1.38vw, 21px)/1.55 var(--font-sans);
@@ -237,7 +255,7 @@ button, a { cursor: pointer; }
   .hero-photo { object-position: 81% top; height: 68%; }
   #hero::after { background: linear-gradient(#000b, transparent 23%, #06060655 36%, #060606 68%); }
   .hero-copy { align-self: end; padding-block: 32vh 9vh; }
-  .hero-copy h1 { font-size: 15vw; margin-block: 20px; }
+  .hero-copy h1 { font-size: clamp(42px, 12.6vw, 60px); line-height: 1.02; margin-block: 18px; }
   .kicker { font-size: 10px; }
   .intro { font-size: 17px; }
   .hero-actions { gap: 22px; font-size: 13px; margin-top: 24px; }
