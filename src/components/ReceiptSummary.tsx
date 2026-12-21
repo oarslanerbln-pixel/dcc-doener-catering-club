@@ -32,29 +32,29 @@ export function ReceiptSummary({
 
   return (
     <aside
-      className="dcc-sticky-summary"
+      className="wiz-summary"
       id="rechner-summary"
       aria-label={t.receipt.title}
     >
-      <div className="receipt-topline">
-        <span className="receipt-eyebrow">{t.receipt.eyebrow}</span>
-        <span className="receipt-ref">
+      <div className="wiz-summary-topline">
+        <span className="wiz-summary-eyebrow">{t.receipt.eyebrow}</span>
+        <span className="wiz-summary-ref">
           {t.receipt.refLabel} · {quoteId}
         </span>
       </div>
 
-      {/* Approachable Per-Guest Price First (zero sticker shock) */}
-      <div className="receipt-hero" aria-live="polite">
-        <div className="receipt-per-guest-hero">
-          <strong className="receipt-unit-main">
+      {/* Approachable Per-Guest Price First */}
+      <div className="wiz-summary-hero" aria-live="polite">
+        <div className="wiz-summary-unit-row">
+          <strong className="wiz-summary-unit">
             {formatCurrency(result.perGuestGross, locale)}
           </strong>
-          <span className="receipt-unit-caption">
+          <span className="wiz-summary-unit-label">
             {t.calculator.grossUnit}
           </span>
         </div>
 
-        <div className="receipt-total-calm">
+        <div className="wiz-summary-total-row">
           <span>
             {isEnterprise ? t.calculator.estimate : t.receipt.totalGrossLabel}
           </span>
@@ -65,18 +65,18 @@ export function ReceiptSummary({
       </div>
 
       {isEnterprise && (
-        <p className="receipt-banner" data-testid="receipt-enterprise-banner">
+        <p className="wiz-summary-banner" data-testid="receipt-enterprise-banner">
           {t.receipt.enterpriseBanner}
         </p>
       )}
       {result.duoRequiresMinGuests && (
-        <p className="receipt-banner" data-testid="receipt-duo-notice">
+        <p className="wiz-summary-banner" data-testid="receipt-duo-notice">
           {t.receipt.duoAppliedNotice}
         </p>
       )}
 
-      {/* Clean Selection Spec Grid */}
-      <div className="receipt-specs">
+      {/* Selection Summary */}
+      <div className="wiz-summary-specs">
         <div>
           <small>{t.receipt.guestsLabel}</small>
           <strong>
@@ -108,8 +108,8 @@ export function ReceiptSummary({
         </div>
       </div>
 
-      {/* Calm Transparent Net / VAT Ledger */}
-      <dl className="receipt-ledger">
+      {/* Net / VAT Transparent Ledger */}
+      <dl className="wiz-summary-ledger">
         <div>
           <dt>{t.receipt.perGuestNetLabel}</dt>
           <dd data-testid="summary-per-guest">
@@ -130,10 +130,9 @@ export function ReceiptSummary({
         </div>
       </dl>
 
-      {/* Expandable Position Breakdown */}
-      <details className="receipt-details">
+      <details className="wiz-summary-details">
         <summary>{t.calculator.breakdown}</summary>
-        <dl className="receipt-positions">
+        <dl className="wiz-summary-positions">
           <dt>{t.calculator.steps.spits.items[input.meatId].title}</dt>
           <dd>{formatCurrency(result.meatTotalNet, locale)}</dd>
           <dt>{t.calculator.steps.setups.items[input.setupId].title}</dt>
@@ -143,11 +142,11 @@ export function ReceiptSummary({
         </dl>
       </details>
 
-      {/* Action Buttons */}
-      <div className="receipt-actions">
+      {/* Primary Charcoal+Gold & Secondary Sage WhatsApp CTAs */}
+      <div className="wiz-summary-actions">
         <button
           type="button"
-          className="receipt-cta-primary"
+          className="wiz-cta-primary"
           data-testid="quote-open-modal"
           onClick={onOpenModal}
         >
@@ -156,7 +155,7 @@ export function ReceiptSummary({
         </button>
         <button
           type="button"
-          className="receipt-cta-whatsapp"
+          className="wiz-cta-whatsapp"
           data-testid="quote-whatsapp"
           onClick={onDirectWhatsApp}
         >
