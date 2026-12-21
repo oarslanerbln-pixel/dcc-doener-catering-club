@@ -2,7 +2,6 @@ import React from 'react';
 import { BRAND_METADATA } from '../data/catalog';
 import { useLocale } from '../i18n';
 import type { ThemeId } from '../types/brand';
-import { BrandLogo } from './BrandLogo';
 import type { LegalDocId } from './LegalModal';
 
 export interface FooterProps {
@@ -10,13 +9,10 @@ export interface FooterProps {
   activeView?: 'main' | 'brand-kit';
   onSelectView?: (view: 'main' | 'brand-kit', hash?: string) => void;
   onOpenLegal: (docId: LegalDocId) => void;
-  onReplayIntro?: () => void;
 }
 
 export function Footer({
-  theme,
   onOpenLegal,
-  onReplayIntro,
 }: FooterProps): React.ReactElement {
   const { t } = useLocale();
 
@@ -29,25 +25,47 @@ export function Footer({
   };
 
   return (
-    <footer className="border-t border-[var(--border-main)] bg-[var(--bg-card)] pt-12 pb-28 md:pb-16">
+    <footer className="border-t border-[var(--border-main)] bg-[#080909] pt-12 pb-12">
       <div className="shell space-y-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-          {/* Brand Column */}
+          {/* Brand Column — Unified Typographic Wordmark matching Header */}
           <div className="md:col-span-5 space-y-4">
-            <BrandLogo
-              lockup="primary"
-              theme={theme}
-              imgClassName="h-10 sm:h-11 w-auto object-contain"
-            />
+            <a href="#hero" className="wordmark inline-flex">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 26 26"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <rect x="1" y="1" width="24" height="24" stroke="#D4A853" strokeWidth="1.5" />
+                <line x1="13" y1="5" x2="13" y2="21" stroke="#2BC48A" strokeWidth="1.5" />
+                <rect x="8.5" y="8" width="9" height="10" stroke="#FFFFFF" strokeWidth="1.4" />
+              </svg>
+              <strong>DCC</strong>
+              <span>
+                Döner
+                <br />
+                Catering Club
+              </span>
+            </a>
             <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
               {t.footer.tagline}
             </p>
-            <div className="space-y-2 font-mono text-xs text-[var(--text-secondary)]">
-              <a href={t.header.phoneHref}>{t.header.phoneLabel}</a>
-              <div className="flex items-center gap-2">
+            <div className="space-y-1.5 font-mono text-xs text-[var(--text-secondary)]">
+              <div>
+                <a
+                  href={t.header.phoneHref}
+                  className="hover:text-[var(--brand-primary)] transition-colors"
+                >
+                  {t.header.phoneLabel}
+                </a>
+              </div>
+              <div>
                 <a
                   href={`mailto:${BRAND_METADATA.email}`}
-                  className="hover:text-[var(--brand-primary)]"
+                  className="hover:text-[var(--brand-primary)] transition-colors"
                 >
                   {BRAND_METADATA.email}
                 </a>
@@ -62,9 +80,7 @@ export function Footer({
             </h3>
             <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
               {t.footer.cities.map((city, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <span>{city}</span>
-                </li>
+                <li key={idx}>{city}</li>
               ))}
             </ul>
           </div>
@@ -77,34 +93,22 @@ export function Footer({
               </h3>
               <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
                 <li>
-                  <a
-                    href="#rechner"
-                    className="hover:text-[var(--brand-primary)]"
-                  >
+                  <a href="#rechner" className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.calculator}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#galerie"
-                    className="hover:text-[var(--brand-primary)]"
-                  >
+                  <a href="#galerie" className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.gallery}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#produktion"
-                    className="hover:text-[var(--brand-primary)]"
-                  >
+                  <a href="#produktion" className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.production}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#faq"
-                    className="hover:text-[var(--brand-primary)]"
-                  >
+                  <a href="#faq" className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.faq}
                   </a>
                 </li>
@@ -150,21 +154,9 @@ export function Footer({
 
         <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <span>{t.footer.copyright}</span>
-          <div className="flex items-center gap-4">
-            {onReplayIntro && (
-              <button
-                type="button"
-                data-testid="replay-intro"
-                onClick={onReplayIntro}
-                className="font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--brand-primary)] transition cursor-pointer"
-              >
-                {t.themeSwitcher.replayIntro}
-              </button>
-            )}
-            <span className="font-mono">
-              {BRAND_METADATA.name} · {BRAND_METADATA.heritageStamp}
-            </span>
-          </div>
+          <span className="font-mono">
+            {BRAND_METADATA.name} · {BRAND_METADATA.heritageStamp}
+          </span>
         </div>
       </div>
     </footer>

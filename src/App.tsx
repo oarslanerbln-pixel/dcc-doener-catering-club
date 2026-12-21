@@ -219,7 +219,6 @@ function AppContent(): React.ReactElement {
       <Footer
         theme={theme}
         onOpenLegal={handleOpenLegalModal}
-        onReplayIntro={() => setSplashOpen(true)}
       />
 
       {quoteModalOpen && (

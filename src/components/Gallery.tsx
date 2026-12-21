@@ -141,7 +141,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
         </div>
 
         {/* Grand Full-Bleed Architectural Venue Showcase */}
-        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] rounded-2xl overflow-hidden bg-[#060606] flex flex-col justify-between p-6 sm:p-10 md:p-12">
+        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] overflow-hidden border border-[var(--border-main)] bg-[#060606] flex flex-col justify-between p-6 sm:p-10 md:p-12">
           <div className="absolute inset-0 z-0">
             <SmartPicture
               key={currentMedia.image}

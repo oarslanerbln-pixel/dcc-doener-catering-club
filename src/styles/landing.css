@@ -127,9 +127,9 @@ button, a { cursor: pointer; }
 }
 .hero-copy h1 .hero-dot { color: #D4A853; font-style: normal; }
 .intro {
-  font: 400 clamp(18px, 1.43vw, 23px)/1.5 Arial, sans-serif;
+  font: 400 clamp(17px, 1.38vw, 22px)/1.55 var(--font-sans);
   color: #e3e3e3;
-  max-width: 24em;
+  max-width: 26em;
   text-wrap: pretty;
 }
 .hero-actions { gap: 34px; margin-top: 34px; font-weight: 700; font-size: 15px; }

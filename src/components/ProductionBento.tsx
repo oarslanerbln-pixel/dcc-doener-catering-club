@@ -73,7 +73,7 @@ export function ProductionBento(): React.ReactElement {
     <section id="produktion" className="shell py-16">
       <h2 className="font-monument">{t.bento.title}</h2>
       <div className="grid gap-8 md:grid-cols-2 items-center mt-10">
-        <div className="relative w-full aspect-[5/4] overflow-hidden rounded-xl bg-[#0D0F0E]">
+        <div className="relative w-full aspect-[5/4] overflow-hidden border border-[var(--border-main)] bg-[#0D0F0E]">
           <SmartPicture
             key={media.image}
             src={media.image}

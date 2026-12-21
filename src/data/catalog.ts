@@ -27,7 +27,7 @@ export const BRAND_METADATA: BrandMetadata = {
   heritageStamp: 'BERLIN · EST. 2026',
   archetype: 'Ember-Cut Architectural Hospitality',
   quoteIdPrefix: 'DCC-',
-  email: 'concierge@dcc-catering.berlin',
+  email: 'anfrage@doenercateringclub.de',
   phoneDisplay: '+49 30 8145 6789',
   phoneHref: `tel:+${DCC_WHATSAPP_PHONE}`,
   whatsappDigits: DCC_WHATSAPP_PHONE,

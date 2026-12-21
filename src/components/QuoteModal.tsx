@@ -38,9 +38,9 @@ export interface QuoteModalProps {
 const EXTRA_KEYS: readonly ExtraId[] = ['bread_salad', 'drinks', 'dessert'];
 
 const EMAIL_ACTION_LABEL = {
-  de: 'Per E-Mail',
-  en: 'Send email',
-  tr: 'E-posta ile gönder',
+  de: 'Per E-Mail senden',
+  en: 'Send via Email',
+  tr: 'E-posta ile Gönder',
 } as const;
 
 function getTodayIso(): string {
@@ -50,6 +50,9 @@ function getTodayIso(): string {
   const dd = String(now.getDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
 }
+
+const INPUT_CLASS =
+  'w-full bg-[#141816] border border-[var(--border-strong)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-200 focus:border-[var(--brand-primary)] focus:bg-[#191F1D] focus:outline-none';
 
 export function QuoteModal({
   isOpen,
@@ -160,7 +163,9 @@ export function QuoteModal({
     if (!validation.valid) {
       setErrors(validation.errors);
       requestAnimationFrame(() => {
-        document.querySelector<HTMLInputElement>('[role="dialog"] input[aria-invalid="true"]')?.focus();
+        document
+          .querySelector<HTMLInputElement>('[role="dialog"] input[aria-invalid="true"]')
+          ?.focus();
       });
       return false;
     }
@@ -204,7 +209,7 @@ export function QuoteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-6 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
@@ -216,309 +221,320 @@ export function QuoteModal({
           backgroundColor: 'var(--bg-card)',
           color: 'var(--text-primary)',
         }}
-        className="relative my-auto w-full max-w-2xl rounded-2xl bg-[#101010] shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="relative my-auto w-full max-w-2xl border border-[var(--border-strong)] shadow-2xl max-h-[92vh] overflow-y-auto"
       >
-        <div className="p-4 sm:p-7">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-main)] pb-4">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-eyebrow text-xs sm:text-[13px] text-[#E6C986]">
-                {t.quoteModal.eyebrow} · {quoteId}
-              </span>
-              {isEnterprise && (
-                <span className="inline-flex items-center gap-1 bg-[var(--badge-bg)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--badge-text)]">
-                  <Sparkles className="h-3 w-3" />
-                  {t.quoteModal.enterpriseBadge}
+        <div className="h-[2px] w-full bg-gradient-to-r from-[#D4A853] to-[#2BC48A]" />
+        <div className="p-5 sm:p-7">
+          {/* Header */}
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--border-main)] pb-4">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#D4A853]">
+                  {t.quoteModal.eyebrow} · {quoteId}
                 </span>
-              )}
+                {isEnterprise && (
+                  <span className="inline-flex items-center gap-1 bg-[var(--badge-bg)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--badge-text)]">
+                    <Sparkles className="h-3 w-3" />
+                    {t.quoteModal.enterpriseBadge}
+                  </span>
+                )}
+              </div>
+              <h2 className="font-monument text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                {t.quoteModal.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                {t.quoteModal.subtitle}
+              </p>
             </div>
-            <h2 className="font-monument text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
-              {t.quoteModal.title}
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-              {t.quoteModal.subtitle}
+
+            <button
+              type="button"
+              aria-label={t.quoteModal.closeAria}
+              onClick={onClose}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Calm Per-Guest-First Summary Strip */}
+          <div className="my-4 border border-[var(--border-main)] bg-[#0A0C0B] p-3.5 space-y-1.5 text-sm text-neutral-300">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <strong className="font-monument text-xl font-extrabold text-white">
+                  {formatCurrency(result.perGuestGross, locale)}
+                </strong>
+                <span className="font-mono text-xs text-[#73E8BA]">
+                  {t.calculator.grossUnit}
+                </span>
+              </div>
+              <span className="font-mono text-xs text-[var(--brand-hover)]">
+                {isEnterprise ? t.calculator.estimate : t.calculator.grossTotal}:{' '}
+                <strong>{formatCurrency(result.totalGross, locale)}</strong>
+              </span>
+            </div>
+            <p className="text-xs text-[var(--text-secondary)]">
+              {isEnterprise ? '800+' : result.clampedGuests}{' '}
+              {t.calculator.steps.guests.guestUnitPlural} ·{' '}
+              {t.calculator.steps.spits.items[input.meatId].title} ·{' '}
+              {t.calculator.steps.setups.items[input.setupId].title}
+              {labels.extraNames.length > 0 ? ` · ${labels.extraNames.join(' · ')}` : ''}
             </p>
-          </div>
-
-          <button
-            type="button"
-            aria-label={t.quoteModal.closeAria}
-            onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] hover:text-[var(--btn-text)] cursor-pointer"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="my-4 space-y-1 text-sm text-neutral-300">
-          <div className="flex flex-wrap justify-between gap-2 font-bold text-white">
-            <span>{isEnterprise ? t.calculator.estimate : t.calculator.grossTotal}</span>
-            <span>{formatCurrency(result.totalGross, locale)}</span>
-          </div>
-          <p>{isEnterprise ? '800+' : result.clampedGuests} {t.calculator.steps.guests.guestUnitPlural} · {t.calculator.steps.spits.items[input.meatId].title} · {t.calculator.steps.setups.items[input.setupId].title}</p>
-          {labels.extraNames.length > 0 && <p>{labels.extraNames.join(' · ')}</p>}
-          {result.duoRequiresMinGuests && <p>{t.receipt.duoAppliedNotice}</p>}
-          <small>{t.quoteModal.kpis.subtotalNet} {formatCurrency(result.subtotalNet, locale)} + {t.quoteModal.kpis.vat} {formatCurrency(result.vatAmount, locale)}</small>
-        </div>
-
-        {/* Form Error Banner */}
-        {hasErrors && (
-          <div
-            role="alert"
-            className="mt-4 flex items-center gap-2 bg-[var(--badge-bg)] shadow-[inset_3px_0_0_0_var(--brand-accent)] p-3 text-xs font-semibold text-[var(--text-primary)]"
-          >
-            <AlertCircle className="h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
-            <span>{t.quoteModal.errors.formBanner}</span>
-          </div>
-        )}
-
-        {/* Contact Form Fields */}
-        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="dcc-quote-name"
-              className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
-            >
-              {t.quoteModal.fields.name.label} *
-            </label>
-            <input
-              id="dcc-quote-name"
-              aria-invalid={Boolean(errors.name)}
-              data-testid="quote-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              placeholder={t.quoteModal.fields.name.placeholder}
-              value={contact.name}
-              onChange={(e) => handleFieldChange('name', e.target.value)}
-              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
-            />
-            {errors.name && (
-              <p
-                data-testid="error-name"
-                className="mt-1 text-xs text-[var(--brand-accent)]"
-              >
-                {t.quoteModal.errors[errors.name]}
-              </p>
+            {result.duoRequiresMinGuests && (
+              <p className="text-xs text-[#D4A853]">{t.receipt.duoAppliedNotice}</p>
             )}
           </div>
 
-          <div>
-            <label
-              htmlFor="dcc-quote-email"
-              className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+          {/* Form Error Banner */}
+          {hasErrors && (
+            <div
+              role="alert"
+              className="mt-4 flex items-center gap-2 bg-[var(--badge-bg)] shadow-[inset_3px_0_0_0_var(--brand-accent)] p-3 text-xs font-semibold text-[var(--text-primary)]"
             >
-              {t.quoteModal.fields.email.label} *
-            </label>
-            <input
-              id="dcc-quote-email"
-              aria-invalid={Boolean(errors.email)}
-              data-testid="quote-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder={t.quoteModal.fields.email.placeholder}
-              value={contact.email}
-              onChange={(e) => handleFieldChange('email', e.target.value)}
-              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
-            />
-            {errors.email && (
-              <p
-                data-testid="error-email"
-                className="mt-1 text-xs text-[var(--brand-accent)]"
-              >
-                {t.quoteModal.errors[errors.email]}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="dcc-quote-phone"
-              className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
-            >
-              {t.quoteModal.fields.phone.label} *
-            </label>
-            <input
-              id="dcc-quote-phone"
-              aria-invalid={Boolean(errors.phone)}
-              data-testid="quote-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder={t.quoteModal.fields.phone.placeholder}
-              value={contact.phone}
-              onChange={(e) => handleFieldChange('phone', e.target.value)}
-              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
-            />
-            {errors.phone && (
-              <p
-                data-testid="error-phone"
-                className="mt-1 text-xs text-[var(--brand-accent)]"
-              >
-                {t.quoteModal.errors[errors.phone]}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="dcc-quote-date"
-              className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
-            >
-              {t.quoteModal.fields.eventDate.label} *
-            </label>
-            <input
-              id="dcc-quote-date"
-              aria-invalid={Boolean(errors.eventDate)}
-              data-testid="quote-date"
-              name="date"
-              type="date"
-              min={getTodayIso()}
-              value={contact.eventDate}
-              onChange={(e) => handleFieldChange('eventDate', e.target.value)}
-              className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
-            />
-            {errors.eventDate && (
-              <p
-                data-testid="error-date"
-                className="mt-1 text-xs text-[var(--brand-accent)]"
-              >
-                {t.quoteModal.errors[errors.eventDate]}
-              </p>
-            )}
-          </div>
-
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="dcc-quote-notes"
-              className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
-            >
-              {t.quoteModal.fields.notes.label}
-            </label>
-            <textarea
-              id="dcc-quote-notes"
-              data-testid="quote-notes"
-              name="notes"
-              rows={2}
-              placeholder={t.quoteModal.fields.notes.placeholder}
-              value={contact.notes ?? ''}
-              onChange={(e) => handleFieldChange('notes', e.target.value)}
-              className="w-full rounded-lg bg-[#202020] px-3.5 py-2 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <details className="my-3 text-sm text-neutral-300" open={input.eventType === 'corporate' || Boolean(errors.vatId)}>
-          <summary className="cursor-pointer py-2">{t.calculator.business}</summary>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="dcc-quote-company"
-                className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
-              >
-                {t.quoteModal.fields.company.label}
-              </label>
-              <input
-                id="dcc-quote-company"
-                data-testid="quote-company"
-                name="company"
-                type="text"
-                autoComplete="organization"
-                placeholder={t.quoteModal.fields.company.placeholder}
-                value={contact.company ?? ''}
-                onChange={(e) => handleFieldChange('company', e.target.value)}
-                className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
-              />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+              <span>{t.quoteModal.errors.formBanner}</span>
             </div>
+          )}
+
+          {/* Contact Form Fields */}
+          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
               <label
-                htmlFor="dcc-quote-vat"
+                htmlFor="dcc-quote-name"
                 className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
               >
-                {t.quoteModal.fields.vatId.label}
+                {t.quoteModal.fields.name.label} *
               </label>
               <input
-                id="dcc-quote-vat"
-                aria-invalid={Boolean(errors.vatId)}
-                data-testid="quote-vat-id"
-                name="vatId"
+                id="dcc-quote-name"
+                aria-invalid={Boolean(errors.name)}
+                data-testid="quote-name"
+                name="name"
                 type="text"
-                placeholder={t.quoteModal.fields.vatId.placeholder}
-                value={contact.vatId ?? ''}
-                onChange={(e) => handleFieldChange('vatId', e.target.value)}
-                className="w-full rounded-lg bg-[#202020] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors duration-[260ms] focus:bg-[var(--bg-subtle)] focus:shadow-[inset_0_-2px_0_0_var(--brand-primary)] focus:outline-none"
+                autoComplete="name"
+                placeholder={t.quoteModal.fields.name.placeholder}
+                value={contact.name}
+                onChange={(e) => handleFieldChange('name', e.target.value)}
+                className={INPUT_CLASS}
               />
-              {errors.vatId && (
-                <p
-                  data-testid="error-vat"
-                  className="mt-1 text-xs text-[var(--brand-accent)]"
-                >
-                  {t.quoteModal.errors[errors.vatId]}
+              {errors.name && (
+                <p data-testid="error-name" className="mt-1 text-xs text-[var(--brand-accent)]">
+                  {t.quoteModal.errors[errors.name]}
                 </p>
               )}
             </div>
+
+            <div>
+              <label
+                htmlFor="dcc-quote-email"
+                className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+              >
+                {t.quoteModal.fields.email.label} *
+              </label>
+              <input
+                id="dcc-quote-email"
+                aria-invalid={Boolean(errors.email)}
+                data-testid="quote-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder={t.quoteModal.fields.email.placeholder}
+                value={contact.email}
+                onChange={(e) => handleFieldChange('email', e.target.value)}
+                className={INPUT_CLASS}
+              />
+              {errors.email && (
+                <p data-testid="error-email" className="mt-1 text-xs text-[var(--brand-accent)]">
+                  {t.quoteModal.errors[errors.email]}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="dcc-quote-phone"
+                className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+              >
+                {t.quoteModal.fields.phone.label} *
+              </label>
+              <input
+                id="dcc-quote-phone"
+                aria-invalid={Boolean(errors.phone)}
+                data-testid="quote-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                placeholder={t.quoteModal.fields.phone.placeholder}
+                value={contact.phone}
+                onChange={(e) => handleFieldChange('phone', e.target.value)}
+                className={INPUT_CLASS}
+              />
+              {errors.phone && (
+                <p data-testid="error-phone" className="mt-1 text-xs text-[var(--brand-accent)]">
+                  {t.quoteModal.errors[errors.phone]}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="dcc-quote-date"
+                className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+              >
+                {t.quoteModal.fields.eventDate.label} *
+              </label>
+              <input
+                id="dcc-quote-date"
+                aria-invalid={Boolean(errors.eventDate)}
+                data-testid="quote-date"
+                name="date"
+                type="date"
+                min={getTodayIso()}
+                value={contact.eventDate}
+                onChange={(e) => handleFieldChange('eventDate', e.target.value)}
+                className={INPUT_CLASS}
+              />
+              {errors.eventDate && (
+                <p data-testid="error-date" className="mt-1 text-xs text-[var(--brand-accent)]">
+                  {t.quoteModal.errors[errors.eventDate]}
+                </p>
+              )}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="dcc-quote-notes"
+                className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+              >
+                {t.quoteModal.fields.notes.label}
+              </label>
+              <textarea
+                id="dcc-quote-notes"
+                data-testid="quote-notes"
+                name="notes"
+                rows={2}
+                placeholder={t.quoteModal.fields.notes.placeholder}
+                value={contact.notes ?? ''}
+                onChange={(e) => handleFieldChange('notes', e.target.value)}
+                className={INPUT_CLASS}
+              />
+            </div>
           </div>
-        </details>
 
-        {/* Actions */}
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
-          <button
-            type="button"
-            data-testid="modal-whatsapp"
-            onClick={handleWhatsAppSubmit}
-            className="outline-action flex-1 min-w-[200px] py-3.5"
+          <details
+            className="my-3 text-sm text-neutral-300"
+            open={input.eventType === 'corporate' || Boolean(errors.vatId)}
           >
-            <MessageCircle className="h-4 w-4" />
-            <span>{t.quoteModal.actions.whatsapp}</span>
-          </button>
+            <summary className="cursor-pointer py-2 text-xs font-mono text-[var(--text-muted)] hover:text-white">
+              {t.calculator.business}
+            </summary>
+            <div className="grid gap-3 pt-1 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="dcc-quote-company"
+                  className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+                >
+                  {t.quoteModal.fields.company.label}
+                </label>
+                <input
+                  id="dcc-quote-company"
+                  data-testid="quote-company"
+                  name="company"
+                  type="text"
+                  autoComplete="organization"
+                  placeholder={t.quoteModal.fields.company.placeholder}
+                  value={contact.company ?? ''}
+                  onChange={(e) => handleFieldChange('company', e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="dcc-quote-vat"
+                  className="block text-xs font-semibold text-[var(--text-primary)] mb-1"
+                >
+                  {t.quoteModal.fields.vatId.label}
+                </label>
+                <input
+                  id="dcc-quote-vat"
+                  aria-invalid={Boolean(errors.vatId)}
+                  data-testid="quote-vat-id"
+                  name="vatId"
+                  type="text"
+                  placeholder={t.quoteModal.fields.vatId.placeholder}
+                  value={contact.vatId ?? ''}
+                  onChange={(e) => handleFieldChange('vatId', e.target.value)}
+                  className={INPUT_CLASS}
+                />
+                {errors.vatId && (
+                  <p data-testid="error-vat" className="mt-1 text-xs text-[var(--brand-accent)]">
+                    {t.quoteModal.errors[errors.vatId]}
+                  </p>
+                )}
+              </div>
+            </div>
+          </details>
 
-          <button
-            type="button"
-            data-testid="modal-email"
-            onClick={handleEmailSubmit}
-            className="outline-action w-full py-3.5 sm:w-auto"
-          >
-            <Mail className="h-4 w-4" />
-            <span>{EMAIL_ACTION_LABEL[locale]}</span>
-          </button>
+          {/* Clear 2-Tier Action Hierarchy */}
+          <div className="mt-5 space-y-3 border-t border-[var(--border-main)] pt-4">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button
+                type="button"
+                data-testid="modal-whatsapp"
+                onClick={handleWhatsAppSubmit}
+                className="receipt-cta-primary"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>{t.quoteModal.actions.whatsapp}</span>
+              </button>
 
-          <button
-            type="button"
-            data-testid="modal-copy"
-            onClick={handleCopyQuote}
-            className="outline-action w-full py-3.5 sm:w-auto"
-          >
-            {copied ? (
-              <Check className="h-4 w-4" />
-            ) : (
-              <Copy className="h-4 w-4" />
-            )}
-            <span>
-              {copied ? t.quoteModal.actions.copied : t.quoteModal.actions.copy}
-            </span>
-          </button>
+              <button
+                type="button"
+                data-testid="modal-email"
+                onClick={handleEmailSubmit}
+                className="outline-action min-h-[44px]"
+              >
+                <Mail className="h-4 w-4" />
+                <span>{EMAIL_ACTION_LABEL[locale]}</span>
+              </button>
+            </div>
 
-          <button
-            type="button"
-            data-testid="modal-print"
-            onClick={handlePrint}
-            className="outline-action w-full py-3.5 sm:w-auto"
-          >
-            <Printer className="h-4 w-4" />
-            <span>{t.quoteModal.actions.print}</span>
-          </button>
-        </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  data-testid="modal-copy"
+                  onClick={handleCopyQuote}
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5 text-[#2BC48A]" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? t.quoteModal.actions.copied : t.quoteModal.actions.copy}</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="modal-print"
+                  onClick={handlePrint}
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>{t.quoteModal.actions.print}</span>
+                </button>
+              </div>
+              <span className="text-[11px]">{t.quoteModal.privacyHint}</span>
+            </div>
+          </div>
 
-        {manualCopy && (
-          <textarea readOnly autoFocus rows={6} className="mt-3 w-full text-sm"
-            aria-label={t.quoteModal.actions.copy} onFocus={e => e.currentTarget.select()}
-            value={assembleQuoteText()} />
-        )}
-        <p className="mt-3 text-[11px] text-[var(--text-muted)]">
-          {t.quoteModal.privacyHint}
-        </p>
+          {manualCopy && (
+            <textarea
+              readOnly
+              autoFocus
+              rows={6}
+              className="mt-3 w-full bg-[#141816] border border-[var(--border-strong)] p-2 text-xs text-white"
+              aria-label={t.quoteModal.actions.copy}
+              onFocus={(e) => e.currentTarget.select()}
+              value={assembleQuoteText()}
+            />
+          )}
         </div>
       </div>
     </div>
