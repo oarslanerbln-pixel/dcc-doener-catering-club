@@ -144,7 +144,7 @@ export const de: TranslationSchema = {
         index: '02',
         title: 'Döner auswählen',
         subtitle:
-          'Jeder Spieß wird täglich frisch in Berlin gesteckt — vom klassischen Kalb bis zum 100 % pflanzlichen Seitan-Spieß.',
+          'Jeder Spieß wird täglich frisch in Berlin gesteckt — vom klassischen Hackfleisch-Döner über 100 % Steak Yaprak bis zu unserem frisch zubereiteten vegetarischen Käse- & Saucen-Döner.',
         perGuestSuffix: '/ Gast',
         discountedBadgePrefix: 'inkl.',
         duoMinBadge: 'ab 100 Gästen',
@@ -618,9 +618,9 @@ export const de: TranslationSchema = {
       },
       {
         id: 'vegan',
-        question: 'Wie wird der vegane Seitan-Spieß zubereitet und getrennt?',
+        question: 'Wie wird der vegetarische Käse- & Saucen-Döner zubereitet und getrennt?',
         answer:
-          'Unser Craft Vegan Seitan-Spieß dreht auf einem eigenen Gerät mit separaten Messern, Zangen und Schneidebrettern, sodass keine Kreuzkontamination mit tierischen Produkten entsteht.',
+          'Unser vegetarischer Käse- & Saucen-Döner kommt komplett ohne Spieß aus: Wir bereiten ihn frisch vor Ort mit gegrilltem Halloumi, Weichkäse, gegrilltem Gemüse und hausgemachten Saucen auf streng getrennten Schneidebrettern und mit eigenem Besteck zu.',
       },
       {
         id: 'logistics',
@@ -888,7 +888,7 @@ export const de: TranslationSchema = {
           heading: 'Voranfragen & Kontakt',
           paragraphs: [
             'Für Voranfragen, Event-Termine und individuelle Kalkulationen erreichen Sie uns direkt über den interaktiven Kalkulator sowie per WhatsApp und E-Mail:',
-            'E-Mail: concierge@dcc-catering.berlin',
+            'E-Mail: anfrage@doenercateringclub.de',
           ],
         },
         {
@@ -922,7 +922,7 @@ export const de: TranslationSchema = {
         {
           heading: '3. Betroffenenrechte nach DSGVO',
           paragraphs: [
-            'Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Anfragedaten gemäß DSGVO unter concierge@dcc-catering.berlin.',
+            'Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Anfragedaten gemäß DSGVO unter anfrage@doenercateringclub.de.',
           ],
         },
       ],
@@ -949,7 +949,7 @@ export const de: TranslationSchema = {
         {
           heading: '3. 100 % Halal & getrennte Vegan-Linie',
           paragraphs: [
-            'Unsere Rind-, Kalb- und Hähnchen-Spieße sind vollständig Halal-zertifiziert. Der Craft Vegan Seitan-Spieß wird streng getrennt auf eigenem Equipment zubereitet.',
+            'Unsere Rind-, Hackfleisch- und Hähnchen-Spieße sind vollständig Halal-zertifiziert. Unser vegetarischer Käse- & Saucen-Döner wird ohne Spieß und streng getrennt auf eigenem Equipment frisch zubereitet.',
           ],
         },
       ],

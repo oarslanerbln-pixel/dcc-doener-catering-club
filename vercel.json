@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!assets|brand|fonts|media|favicon|apple-touch-icon|icon-|og-image|site\\.webmanifest|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

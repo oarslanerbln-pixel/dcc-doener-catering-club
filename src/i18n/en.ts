@@ -144,7 +144,7 @@ export const en: TranslationSchema = {
         index: '02',
         title: 'Spit Selection from Our Berlin Craft Kitchen',
         subtitle:
-          'Every spit is stacked fresh daily — from hand-layered Yaprak beef to our 100% plant-based craft seitan rotisserie.',
+          'Every spit is stacked fresh daily in Berlin — from classic minced beef and 100% Steak Yaprak to our freshly crafted Vegetarian Cheese & Sauce Döner.',
         perGuestSuffix: '/ guest',
         discountedBadgePrefix: 'incl.',
         duoMinBadge: 'min. 100 guests',
@@ -614,9 +614,9 @@ export const en: TranslationSchema = {
       },
       {
         id: 'vegan',
-        question: 'How is the Vegan Seitan spit prepared and kept separate?',
+        question: 'How is the Vegetarian Cheese & Sauce Döner prepared and kept separate?',
         answer:
-          'Our Craft Vegan Seitan spit roasts on its own dedicated vertical unit with separate knives, tongs, and carving boards to eliminate cross-contact with animal proteins.',
+          'Our Vegetarian Cheese & Sauce Döner uses no meat spit at all: we prepare it fresh on-site with grilled halloumi, crumbled white cheese, charred vegetables, and homemade sauces using strictly separate boards and utensils.',
       },
       {
         id: 'logistics',
@@ -884,7 +884,7 @@ export const en: TranslationSchema = {
           heading: 'Inquiries & Contact',
           paragraphs: [
             'For event reservations, inquiries, and custom event calculations, please reach out via the interactive calculator, WhatsApp, or email:',
-            'Email: concierge@dcc-catering.berlin',
+            'Email: anfrage@doenercateringclub.de',
           ],
         },
         {
@@ -918,7 +918,7 @@ export const en: TranslationSchema = {
         {
           heading: '3. Your Rights Under GDPR',
           paragraphs: [
-            'You hold full rights to access, rectify, delete, or restrict processing of your inquiry data under GDPR via concierge@dcc-catering.berlin.',
+            'You hold full rights to access, rectify, delete, or restrict processing of your inquiry data under GDPR via anfrage@doenercateringclub.de.',
           ],
         },
       ],
@@ -945,7 +945,7 @@ export const en: TranslationSchema = {
         {
           heading: '3. 100% Halal & Dedicated Vegan Equipment',
           paragraphs: [
-            'Our beef, veal, and chicken spits are 100% Halal-certified. Our Craft Vegan Seitan spit is roasted and carved strictly on separate dedicated equipment.',
+            'Our Steak Yaprak, classic minced beef, and chicken spits are 100% Halal-certified. Our Vegetarian Cheese & Sauce Döner is crafted fresh without a spit using strictly separate equipment.',
           ],
         },
       ],

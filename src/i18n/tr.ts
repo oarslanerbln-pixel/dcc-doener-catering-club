@@ -144,7 +144,7 @@ export const tr: TranslationSchema = {
         index: '02',
         title: 'Döner seçimi',
         subtitle:
-          'Her döner Berlin’de günlük olarak el emeğiyle hazırlanır — %100 yaprak etten özel vegan seitan dönere kadar.',
+          'Her döner Berlin’de günlük olarak el emeğiyle hazırlanır — Klasik Hackfleisch ve %100 Steak Yaprak’tan taze hazırlanan Vejetaryen Peynirli & Soslu dönere kadar.',
         perGuestSuffix: '/ kişi',
         discountedBadgePrefix: 'dahil',
         duoMinBadge: 'min. 100 kişi',
@@ -614,9 +614,9 @@ export const tr: TranslationSchema = {
       },
       {
         id: 'vegan',
-        question: 'Vegan Seitan döner nasıl pişirilir ve etten nasıl ayrılır?',
+        question: 'Vejetaryen Peynirli & Soslu döner nasıl hazırlanır ve etten nasıl ayrılır?',
         answer:
-          'Zanaat Vegan Seitan dönerimiz tamamen ayrı bir döner ocağında, ayrı bıçak, maşa ve kesme tahtalarıyla hazırlanarak çapraz bulaşma riskini sıfırlar.',
+          'Vejetaryen Peynirli & Soslu dönerimiz döner ocağı kullanılmadan, tamamen ayrı kesme tahtaları ve maşalarla taze ızgara hellim, beyaz peynir, köz sebzeler ve üç ev yapımı sos ile yerinde hazırlanır.',
       },
       {
         id: 'logistics',
@@ -672,7 +672,7 @@ export const tr: TranslationSchema = {
         {
           tag: 'SÜTUN 03 · FESTİVALLER',
           title: 'Otonom Etkinlik Gücü',
-          body: 'Mat siyah Event-Trailer ile yüksek hız, %100 Helal standardı ve ayrı Vegan Seitan seçeneği.',
+          body: 'Mat siyah Event-Trailer ile yüksek hız, %100 Helal standardı ve ayrı taze Vejetaryen Peynirli seçenek.',
         },
       ],
       boilerplates: {
@@ -884,7 +884,7 @@ export const tr: TranslationSchema = {
           heading: 'Ön Talepler & İletişim',
           paragraphs: [
             'Etkinlik ön rezervasyonları, tarih uygunluğu ve özel menü kalkülasyonları için bize doğrudan interaktif hesaplayıcı, WhatsApp ve e-posta üzerinden ulaşabilirsiniz:',
-            'E-posta: concierge@dcc-catering.berlin',
+            'E-posta: anfrage@doenercateringclub.de',
           ],
         },
         {
@@ -918,7 +918,7 @@ export const tr: TranslationSchema = {
         {
           heading: '3. GDPR & KVKK Kapsamındaki Haklarınız',
           paragraphs: [
-            'Verilerinize erişim, düzeltme, silme veya işlemeyi kısıtlama haklarınızı dilediğiniz zaman concierge@dcc-catering.berlin adresi üzerinden talep edebilirsiniz.',
+            'Verilerinize erişim, düzeltme, silme veya işlemeyi kısıtlama haklarınızı dilediğiniz zaman anfrage@doenercateringclub.de adresi üzerinden talep edebilirsiniz.',
           ],
         },
       ],
@@ -945,7 +945,7 @@ export const tr: TranslationSchema = {
         {
           heading: '3. %100 Helal (Halal) & Ayrı Vegan Hattı',
           paragraphs: [
-            'Dana, süt dana ve tavuk dönerlerimizin tamamı Helal sertifikalıdır. Vegan Seitan dönerimiz ise tamamen ayrı ocak ve kesim ekipmanlarıyla hazırlanır.',
+            'Steak Yaprak, klasik Hackfleisch ve tavuk dönerlerimizin tamamı Helal sertifikalıdır. Vejetaryen Peynirli & Soslu dönerimiz ise döner ocağı olmadan, tamamen ayrı ekipmanlarla taze hazırlanır.',
           ],
         },
       ],

@@ -482,7 +482,7 @@ export function QuoteModal({
                 type="button"
                 data-testid="modal-whatsapp"
                 onClick={handleWhatsAppSubmit}
-                className="receipt-cta-primary"
+                className="dcc-btn-primary w-full"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{t.quoteModal.actions.whatsapp}</span>

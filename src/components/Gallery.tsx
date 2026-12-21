@@ -149,6 +149,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
               alt={currentCopy.title}
               width={1600}
               height={900}
+              loading="eager"
               className="h-full w-full object-cover transition-all duration-700 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/25" />

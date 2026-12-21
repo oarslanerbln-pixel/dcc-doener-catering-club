@@ -81,7 +81,6 @@ export function LocaleProvider({
     setLocaleState(next);
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', next);
-      document.title = DICTIONARIES[next].meta.title;
     }
     if (typeof window !== 'undefined') {
       try {
@@ -95,7 +94,6 @@ export function LocaleProvider({
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', locale);
-      document.title = DICTIONARIES[locale].meta.title;
     }
   }, [locale]);
 

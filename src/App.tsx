@@ -5,6 +5,7 @@ import { CorporateFaq } from './components/CorporateFaq';
 import { EventTimeline } from './components/EventTimeline';
 import { Footer } from './components/Footer';
 import { Gallery, type GalleryPreset } from './components/Gallery';
+import { GeoLandingPage } from './components/GeoLandingPage';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { IntroSplash } from './components/IntroSplash';
@@ -12,6 +13,7 @@ import type { LegalDocId } from './components/LegalModal';
 import { ProductionBento } from './components/ProductionBento';
 import { RevealSection } from './components/RevealSection';
 import { TrustReferences } from './components/TrustReferences';
+import { findGeoPage, type GeoPageConfig } from './data/geoPages';
 
 const QuoteModal = lazy(() =>
   import('./components/QuoteModal').then((m) => ({ default: m.QuoteModal }))
@@ -43,6 +45,9 @@ function AppContent(): React.ReactElement {
   const [splashOpen, setSplashOpen] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState<boolean>(false);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocId | null>(null);
+  const [activeGeoPage, setActiveGeoPage] = useState<GeoPageConfig | null>(() =>
+    typeof window !== 'undefined' ? findGeoPage(window.location.pathname) : null
+  );
 
   const [quoteId] = useState<string>(() => generateQuoteId());
   const [calculatorInput, setCalculatorInput] = useState<CalculatorInput>({
@@ -115,6 +120,40 @@ function AppContent(): React.ReactElement {
     setActiveLegalDoc(docId);
   }, []);
 
+  // Sync browser back/forward navigation for GEO sub-pages
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveGeoPage(findGeoPage(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Update document title, meta description & canonical URL for GEO sub-pages
+  useEffect(() => {
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (activeGeoPage) {
+      const geoCopy = activeGeoPage.copy[locale];
+      document.title = geoCopy.metaTitle;
+      if (desc) desc.content = geoCopy.metaDescription;
+      if (canonical) canonical.href = `https://www.doenercateringclub.de/${activeGeoPage.slug}`;
+    } else {
+      document.title = t.meta.title;
+      if (desc) desc.content = t.meta.description;
+      if (canonical) canonical.href = 'https://www.doenercateringclub.de/';
+    }
+  }, [activeGeoPage, locale, t.meta.description, t.meta.title]);
+
+  const handleNavigateGeo = useCallback((slug: string | null) => {
+    const targetPath = slug ? `/${slug}` : '/';
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    setActiveGeoPage(slug ? findGeoPage(targetPath) : null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleApplyGalleryPreset = useCallback((preset: GalleryPreset) => {
     setCalculatorInput((prev) => ({
       ...prev,
@@ -126,10 +165,16 @@ function AppContent(): React.ReactElement {
       enterprise800Plus: preset.guests > 800,
     }));
     if (typeof window !== 'undefined') {
-      const el = document.getElementById('rechner');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+      if (window.location.pathname !== '/') {
+        window.history.pushState({}, '', '/#rechner');
+        setActiveGeoPage(null);
       }
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById('rechner');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
     }
   }, []);
 
@@ -189,36 +234,48 @@ function AppContent(): React.ReactElement {
       <Header />
 
       <main className="flex-1">
-        <Hero />
-        <Calculator
-          quoteId={quoteId}
-          input={calculatorInput}
-          result={calculatorResult}
-          onChangeInput={setCalculatorInput}
-          onOpenModal={handleOpenQuoteModal}
-          onDirectWhatsApp={handleDirectWhatsApp}
-        />
+        {activeGeoPage ? (
+          <GeoLandingPage
+            page={activeGeoPage}
+            onBackHome={() => handleNavigateGeo(null)}
+            onSelectGeo={(slug) => handleNavigateGeo(slug)}
+            onCalculatePreset={handleApplyGalleryPreset}
+          />
+        ) : (
+          <>
+            <Hero />
+            <Calculator
+              quoteId={quoteId}
+              input={calculatorInput}
+              result={calculatorResult}
+              onChangeInput={setCalculatorInput}
+              onOpenModal={handleOpenQuoteModal}
+              onDirectWhatsApp={handleDirectWhatsApp}
+            />
 
-        <RevealSection>
-          <Gallery onApplyPreset={handleApplyGalleryPreset} />
-        </RevealSection>
-        <RevealSection>
-          <EventTimeline />
-        </RevealSection>
-        <RevealSection>
-          <ProductionBento />
-        </RevealSection>
-        <RevealSection>
-          <TrustReferences />
-        </RevealSection>
-        <RevealSection>
-          <CorporateFaq onOpenQuoteModal={handleOpenQuoteModal} />
-        </RevealSection>
+            <RevealSection>
+              <Gallery onApplyPreset={handleApplyGalleryPreset} />
+            </RevealSection>
+            <RevealSection>
+              <EventTimeline />
+            </RevealSection>
+            <RevealSection>
+              <ProductionBento />
+            </RevealSection>
+            <RevealSection>
+              <TrustReferences />
+            </RevealSection>
+            <RevealSection>
+              <CorporateFaq onOpenQuoteModal={handleOpenQuoteModal} />
+            </RevealSection>
+          </>
+        )}
       </main>
 
       <Footer
         theme={theme}
         onOpenLegal={handleOpenLegalModal}
+        onNavigateGeo={handleNavigateGeo}
       />
 
       {quoteModalOpen && (

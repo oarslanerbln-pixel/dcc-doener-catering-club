@@ -1,5 +1,6 @@
 import React from 'react';
 import { BRAND_METADATA } from '../data/catalog';
+import { GEO_PAGES } from '../data/geoPages';
 import { useLocale } from '../i18n';
 import type { ThemeId } from '../types/brand';
 import type { LegalDocId } from './LegalModal';
@@ -9,12 +10,14 @@ export interface FooterProps {
   activeView?: 'main' | 'brand-kit';
   onSelectView?: (view: 'main' | 'brand-kit', hash?: string) => void;
   onOpenLegal: (docId: LegalDocId) => void;
+  onNavigateGeo?: (slug: string | null) => void;
 }
 
 export function Footer({
   onOpenLegal,
+  onNavigateGeo,
 }: FooterProps): React.ReactElement {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   const handleLegalClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -150,6 +153,24 @@ export function Footer({
               </ul>
             </div>
           </div>
+        </div>
+
+        {/* Truthful GEO & Event Concept Sub-Pages Row */}
+        <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
+          {GEO_PAGES.map((geo) => (
+            <a
+              key={geo.slug}
+              href={`/${geo.slug}`}
+              onClick={(e) => {
+                if (!onNavigateGeo) return;
+                e.preventDefault();
+                onNavigateGeo(geo.slug);
+              }}
+              className="hover:text-[#D4A853] transition-colors"
+            >
+              {geo.copy[locale].navLabel}
+            </a>
+          ))}
         </div>
 
         <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
