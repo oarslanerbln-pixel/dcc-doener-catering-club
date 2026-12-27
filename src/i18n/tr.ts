@@ -87,7 +87,7 @@ export const tr: TranslationSchema = {
     seitan: 'Vejetaryen Peynirli · Büfe',
     seitanDetail: 'Döner ocağı olmadan: ızgara peynir, sebze ve özel soslarla taze.',
     customize: 'Menünüzü özelleştirin',
-    taxNote: 'Aşağıdaki kalemler KDV hariçtir. Toplama %19 KDV dahildir.',
+    taxNote: 'Tüm fiyatlara %19 KDV dahildir.',
     grossUnit: 'Kişi başı, KDV dahil',
     grossTotal: 'Toplam, KDV dahil',
     breakdown: 'Fiyat dökümü',
@@ -193,7 +193,7 @@ export const tr: TranslationSchema = {
         title: 'Servis şekli',
         subtitle:
           'Mekânınıza uygun mimari kurulum — otel balo salonlarından açık hava festival avlularına kadar.',
-        flatFeeLabel: 'Sabit kurulum bedeli (net)',
+        flatFeeLabel: 'Etkinlik başına tek ücret',
         items: {
           station: {
             badge: 'İç Mekân & Teras',

@@ -5,8 +5,52 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets|brand|fonts|media|favicon|apple-touch-icon|icon-|og-image|site\\.webmanifest|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
-      "destination": "/index.html"
+      "source": "/",
+      "destination": "/pages/en/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/:slug([a-z-]+-berlin)",
+      "destination": "/pages/en/:slug.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/pages/tr/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ]
+    },
+    {
+      "source": "/:slug([a-z-]+-berlin)",
+      "destination": "/pages/tr/:slug.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ]
+    },
+    {
+      "source": "/:slug([a-z-]+-berlin)",
+      "destination": "/pages/de/:slug.html"
     }
   ]
 }

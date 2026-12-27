@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -62,6 +62,7 @@ export function QuoteModal({
   onClose,
 }: QuoteModalProps): React.ReactElement | null {
   const { locale, t } = useLocale();
+  const dialog = useRef<HTMLDivElement>(null);
   const [contact, setContact] = useState<QuoteContactInput>({
     name: '',
     company: '',
@@ -85,10 +86,24 @@ export function QuoteModal({
       return;
     }
 
+    const opener = document.activeElement;
+    dialog.current?.focus({ preventScroll: true });
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab' && dialog.current) {
+        const controls = Array.from(dialog.current.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), textarea, select, a[href], summary')).filter(el => el.getClientRects().length);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
@@ -97,6 +112,7 @@ export function QuoteModal({
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
       document.body.style.overflow = prevOverflow || '';
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -213,6 +229,8 @@ export function QuoteModal({
       onClick={onClose}
     >
       <div
+        ref={dialog}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={t.quoteModal.title}

@@ -1,3 +1,4 @@
+import { pagePath } from '../domain/pageUrl';
 import React from 'react';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { GEO_PAGES, type GeoPageConfig } from '../data/geoPages';
@@ -45,14 +46,18 @@ export function GeoLandingPage({
       <div className="shell space-y-12">
         {/* Breadcrumb / Back */}
         <div>
-          <button
-            type="button"
-            onClick={onBackHome}
+          <a
+            href={pagePath('', locale)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onBackHome();
+            }}
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] hover:text-[#D4A853] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{ui.back}</span>
-          </button>
+          </a>
         </div>
 
         {/* Hero Split */}
@@ -136,7 +141,7 @@ export function GeoLandingPage({
             {GEO_PAGES.filter((p) => p.slug !== page.slug).map((other) => (
               <a
                 key={other.slug}
-                href={`/${other.slug}`}
+                href={pagePath(other.slug, locale)}
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectGeo(other.slug);

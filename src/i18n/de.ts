@@ -2,15 +2,15 @@ import type { TranslationSchema } from '../types/i18n';
 
 export const de: TranslationSchema = {
   meta: {
-    title: 'DCC Döner Catering Club — Live-Catering & Kalkulator Berlin',
+    title: 'Döner-Catering Berlin – Preis berechnen | Döner Catering Club',
     description:
-      'Ember-Cut Architectural Hospitality: Handgesteckte Yaprak-Dönerspieße, Live-Stationen & Event-Trailer für 30 bis 800+ Gäste in Berlin.',
+      'Döner-Catering für Firmenfeiern, Hochzeiten und private Events in Berlin und Brandenburg. Menü wählen und den Gesamtpreis für Ihre Gäste direkt berechnen.',
     skipToContent: 'Direkt zum Inhalt springen',
   },
   header: {
     brandSubtitle: 'BERLIN · EST. 2026',
     nav: {
-      calculator: 'Kalkulator',
+      calculator: 'Preisrechner',
       culinary: 'Kulinarik',
       gallery: 'Galerie',
       timeline: 'Ablauf',
@@ -77,8 +77,8 @@ export const de: TranslationSchema = {
   },
   calculator: {
     eyebrow: 'TRANSPARENTER CATERING-RECHNER',
-    title: 'Catering kalkulieren',
-    subtitle: 'Menü wählen oder selbst zusammenstellen. Der Gesamtpreis enthält Service und MwSt.',
+    title: 'Was kostet Ihr Catering?',
+    subtitle: 'Gästezahl eingeben, Menü wählen und den Gesamtpreis inklusive Service und MwSt. sehen.',
     menus: 'Menüvorschläge',
     buffet: 'Klassik (Hackfleisch) · Buffet',
     buffetDetail: 'Klassischer Berliner Döner mit Buffetservice.',
@@ -87,10 +87,10 @@ export const de: TranslationSchema = {
     seitan: 'Veggie Käse & Saucen · Buffet',
     seitanDetail: 'Ohne Spieß: frisch mit Grillkäse, Gemüse & Signature-Saucen.',
     customize: 'Menü anpassen',
-    taxNote: 'Einzelpreise netto. Der Gesamtpreis enthält 19 % MwSt.',
+    taxNote: 'Alle Preise inkl. 19 % MwSt.',
     grossUnit: 'Pro Gast inkl. MwSt.',
     grossTotal: 'Gesamt inkl. MwSt.',
-    breakdown: 'Preisdetails',
+    breakdown: 'Einzelposten netto',
     edit: 'Menü ändern',
     business: 'Firmendaten (optional)',
     minimum: 'Abrechnung für mindestens 100 Gäste',
@@ -193,7 +193,7 @@ export const de: TranslationSchema = {
         title: 'Aufbau & Präsentation',
         subtitle:
           'Architektonische Präsenz passend zu Ihrer Location — vom Indoor-Hotelballsaal bis zum Festival-Innenhof.',
-        flatFeeLabel: 'Pauschale netto',
+        flatFeeLabel: 'Einmalig pro Veranstaltung',
         items: {
           station: {
             badge: 'Indoor & Rooftop',

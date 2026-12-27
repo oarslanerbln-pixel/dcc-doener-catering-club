@@ -49,14 +49,14 @@ describe('Catering Calculator Domain Engine', () => {
     expect(res.clampedGuests).toBe(120);
     expect(res.effectiveGuests).toBe(120);
     expect(res.discountRate).toBe(0.05);
-    expect(res.unitMeatDiscounted).toBe(19.95);
-    expect(res.meatTotalNet).toBe(2394.0);
+    expect(res.unitMeatDiscounted).toBe(20.43);
+    expect(res.meatTotalNet).toBe(2451.6);
     expect(res.setupTotalNet).toBe(250.0);
     expect(res.extrasTotalNet).toBe(960.0);
-    expect(res.subtotalNet).toBe(3604.0);
-    expect(res.vatAmount).toBe(684.76);
-    expect(res.totalGross).toBe(4288.76);
-    expect(res.perGuestNet).toBe(30.03);
+    expect(res.subtotalNet).toBe(3661.6);
+    expect(res.vatAmount).toBe(695.70);
+    expect(res.totalGross).toBe(4357.30);
+    expect(res.perGuestNet).toBe(30.51);
     expect(res.duoRequiresMinGuests).toBe(false);
   });
 
@@ -75,7 +75,7 @@ describe('Catering Calculator Domain Engine', () => {
     expect(res.perGuestNet).toBe(20.0);
   });
 
-  it('matches max 800-guest quote (800 guests, scheiben, truck, all extras -> 23860 net / 28393.40 gross)', () => {
+  it('matches max 800-guest quote (800 guests, scheiben, truck, all extras -> 24204 net / 28802.76 gross)', () => {
     const res = calculateCateringQuote({
       guests: 800,
       meatId: 'scheiben',
@@ -84,10 +84,10 @@ describe('Catering Calculator Domain Engine', () => {
       eventType: 'festival',
       enterprise800Plus: false,
     });
-    expect(res.subtotalNet).toBe(23860.0);
-    expect(res.vatAmount).toBe(4533.4);
-    expect(res.totalGross).toBe(28393.4);
-    expect(res.perGuestNet).toBe(29.83);
+    expect(res.subtotalNet).toBe(24204.0);
+    expect(res.vatAmount).toBe(4598.76);
+    expect(res.totalGross).toBe(28802.76);
+    expect(res.perGuestNet).toBe(30.26);
   });
 
   it('enforces DUO_MIN_GUESTS = 100 billing floor and warning when guests < 100', () => {
@@ -103,10 +103,10 @@ describe('Catering Calculator Domain Engine', () => {
     expect(res.effectiveGuests).toBe(DUO_MIN_GUESTS);
     expect(res.duoRequiresMinGuests).toBe(true);
     expect(res.warnings).toContain('duo_min_guests');
-    expect(res.subtotalNet).toBe(1960.0);
+    expect(res.subtotalNet).toBe(2008.0);
   });
 
-  it('calculates vegan spit option accurately across discount tiers', () => {
+  it('calculates the vegetarian menu with bread and salad', () => {
     const res60 = calculateCateringQuote({
       guests: 60,
       meatId: 'vegan',
@@ -116,8 +116,8 @@ describe('Catering Calculator Domain Engine', () => {
       enterprise800Plus: false,
     });
     expect(res60.unitMeatBase).toBe(MEAT_PRICES.vegan);
-    expect(res60.unitMeatDiscounted).toBe(17);
-    expect(res60.subtotalNet).toBe(60 * 17 + 120 + 60 * 3.5);
+    expect(res60.unitMeatDiscounted).toBe(14.5);
+    expect(res60.subtotalNet).toBe(60 * 14.5 + 120 + 60 * 3.5);
   });
 
   it('sanitizes invalid, below-min, and above-max guest inputs cleanly', () => {

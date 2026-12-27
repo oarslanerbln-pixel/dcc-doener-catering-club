@@ -79,6 +79,11 @@ export function LocaleProvider({
   const setLocale = useCallback((next: Locale) => {
     if (!isSupportedLocale(next)) return;
     setLocaleState(next);
+    const url = new URL(window.location.href);
+    if (next === 'de') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', next);
+    window.history.replaceState(window.history.state, '', url);
+
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', next);
     }
@@ -96,6 +101,12 @@ export function LocaleProvider({
       document.documentElement.setAttribute('lang', locale);
     }
   }, [locale]);
+
+  useEffect(() => {
+    const syncLocale = () => setLocaleState(resolveInitialLocale());
+    window.addEventListener('popstate', syncLocale);
+    return () => window.removeEventListener('popstate', syncLocale);
+  }, []);
 
   const value = useMemo<LocaleContextValue>(
     () => ({

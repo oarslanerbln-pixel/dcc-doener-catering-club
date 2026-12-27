@@ -1,3 +1,4 @@
+import { pagePath } from '../domain/pageUrl';
 import React from 'react';
 import { BRAND_METADATA } from '../data/catalog';
 import { GEO_PAGES } from '../data/geoPages';
@@ -33,7 +34,7 @@ export function Footer({
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Brand Column — Clean Typographic Wordmark matching Header */}
           <div className="md:col-span-5 space-y-4">
-            <a href="#hero" className="wordmark inline-flex">
+            <a href={pagePath('', locale) + '#hero'} className="wordmark inline-flex">
               <strong>DCC</strong>
               <span>
                 Döner
@@ -84,22 +85,22 @@ export function Footer({
               </h3>
               <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
                 <li>
-                  <a href="#rechner" className="hover:text-[var(--brand-primary)]">
+                  <a href={pagePath('', locale) + '#rechner'} className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.calculator}
                   </a>
                 </li>
                 <li>
-                  <a href="#galerie" className="hover:text-[var(--brand-primary)]">
+                  <a href={pagePath('', locale) + '#galerie'} className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.gallery}
                   </a>
                 </li>
                 <li>
-                  <a href="#produktion" className="hover:text-[var(--brand-primary)]">
+                  <a href={pagePath('', locale) + '#produktion'} className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.production}
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="hover:text-[var(--brand-primary)]">
+                  <a href={pagePath('', locale) + '#faq'} className="hover:text-[var(--brand-primary)]">
                     {t.header.nav.faq}
                   </a>
                 </li>
@@ -148,7 +149,7 @@ export function Footer({
           {GEO_PAGES.map((geo) => (
             <a
               key={geo.slug}
-              href={`/${geo.slug}`}
+              href={pagePath(geo.slug, locale)}
               onClick={(e) => {
                 if (!onNavigateGeo) return;
                 e.preventDefault();

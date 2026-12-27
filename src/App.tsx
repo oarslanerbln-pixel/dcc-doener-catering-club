@@ -27,6 +27,8 @@ import {
   calculateCateringQuote,
   generateQuoteId,
 } from './domain/calculator';
+import { pagePath, SITE_ORIGIN } from './domain/pageUrl';
+import type { Locale } from './types/i18n';
 import { LocaleProvider, useLocale } from './i18n';
 import type { ThemeId } from './types/brand';
 import type {
@@ -39,14 +41,14 @@ const LOCKED_THEME: ThemeId = 'obsidian';
 
 const EXTRA_KEYS: readonly ExtraId[] = ['bread_salad', 'drinks', 'dessert'];
 
-function AppContent(): React.ReactElement {
+function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
   const { locale, t } = useLocale();
   const theme: ThemeId = LOCKED_THEME;
   const [splashOpen, setSplashOpen] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState<boolean>(false);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocId | null>(null);
   const [activeGeoPage, setActiveGeoPage] = useState<GeoPageConfig | null>(() =>
-    typeof window !== 'undefined' ? findGeoPage(window.location.pathname) : null
+    findGeoPage(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
 
   const [quoteId] = useState<string>(() => generateQuoteId());
@@ -133,26 +135,31 @@ function AppContent(): React.ReactElement {
   useEffect(() => {
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (activeGeoPage) {
-      const geoCopy = activeGeoPage.copy[locale];
-      document.title = geoCopy.metaTitle;
-      if (desc) desc.content = geoCopy.metaDescription;
-      if (canonical) canonical.href = `https://www.doenercateringclub.de/${activeGeoPage.slug}`;
-    } else {
-      document.title = t.meta.title;
-      if (desc) desc.content = t.meta.description;
-      if (canonical) canonical.href = 'https://www.doenercateringclub.de/';
+    const copy = activeGeoPage?.copy[locale];
+    const slug = activeGeoPage?.slug ?? '';
+    document.title = copy?.metaTitle ?? t.meta.title;
+    if (desc) desc.content = copy?.metaDescription ?? t.meta.description;
+    const url = SITE_ORIGIN + pagePath(slug, locale);
+    if (canonical) canonical.href = url;
+    for (const tag of document.querySelectorAll<HTMLLinkElement>('link[hreflang]')) {
+      const language = tag.hreflang === 'x-default' ? 'de' : tag.hreflang as Locale;
+      tag.href = SITE_ORIGIN + pagePath(slug, language);
+    }
+    const social = { title: document.title, description: desc?.content, url, locale: { de: 'de_DE', en: 'en_GB', tr: 'tr_TR' }[locale] };
+    for (const [key, value] of Object.entries(social)) {
+      const tag = document.querySelector<HTMLMetaElement>(`meta[property="og:${key}"]`);
+      if (tag && value) tag.content = value;
     }
   }, [activeGeoPage, locale, t.meta.description, t.meta.title]);
 
   const handleNavigateGeo = useCallback((slug: string | null) => {
     const targetPath = slug ? `/${slug}` : '/';
     if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
+      window.history.pushState({}, '', pagePath(slug ?? '', locale));
     }
     setActiveGeoPage(slug ? findGeoPage(targetPath) : null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [locale]);
 
   const handleApplyGalleryPreset = useCallback((preset: GalleryPreset) => {
     setCalculatorInput((prev) => ({
@@ -166,7 +173,7 @@ function AppContent(): React.ReactElement {
     }));
     if (typeof window !== 'undefined') {
       if (window.location.pathname !== '/') {
-        window.history.pushState({}, '', '/#rechner');
+        window.history.pushState({}, '', pagePath('', locale) + '#rechner');
         setActiveGeoPage(null);
       }
       window.requestAnimationFrame(() => {
@@ -176,7 +183,7 @@ function AppContent(): React.ReactElement {
         }
       });
     }
-  }, []);
+  }, [locale]);
 
   const handleDirectWhatsApp = useCallback(() => {
     const labels: QuoteBuildLabels = {
@@ -231,7 +238,7 @@ function AppContent(): React.ReactElement {
         onDismiss={handleDismissSplash}
       />
 
-      <Header />
+      <Header onRequestQuote={handleOpenQuoteModal} />
 
       <main className="flex-1">
         {activeGeoPage ? (
@@ -302,10 +309,10 @@ function AppContent(): React.ReactElement {
   );
 }
 
-export function App(): React.ReactElement {
+export function App({ pathname, language }: { pathname?: string; language?: Locale } = {}): React.ReactElement {
   return (
-    <LocaleProvider>
-      <AppContent />
+    <LocaleProvider initialLocale={language}>
+      <AppContent pathname={pathname} />
     </LocaleProvider>
   );
 }

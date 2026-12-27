@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import {
   EXTRAS_CATALOG,
@@ -13,6 +13,7 @@ import {
   MIN_GUESTS,
   roundHalfUp2,
   sanitizeGuestCount,
+  VAT_RATE,
 } from '../domain/calculator';
 import { useLocale } from '../i18n';
 import type {
@@ -36,7 +37,9 @@ export interface CalculatorProps {
 }
 
 const EVENT_TYPES: readonly EventType[] = ['corporate', 'private', 'festival'];
-const QUICK_GUESTS: readonly number[] = [30, 60, 100, 200, 400];
+function grossPrice(net: number, locale: Locale): string {
+  return formatCurrency(roundHalfUp2(net * (1 + VAT_RATE)), locale);
+}
 
 const PRESET_MENUS = [
   {
@@ -68,8 +71,6 @@ const WIZARD_COPY: Record<
     step2Ask: string;
     step3Ask: string;
     back: string;
-    next: string;
-    totalPrefix: string;
   }
 > = {
   de: {
@@ -79,8 +80,6 @@ const WIZARD_COPY: Record<
     step2Ask: 'Döner-Auswahl & Aufbau',
     step3Ask: 'Optionale Extras & Ihr Angebot',
     back: 'Zurück',
-    next: 'Weiter',
-    totalPrefix: 'Gesamt',
   },
   en: {
     steps: ['Guests & Event', 'Döner & Service', 'Extras & Quote'],
@@ -89,8 +88,6 @@ const WIZARD_COPY: Record<
     step2Ask: 'Döner Selection & Setup',
     step3Ask: 'Optional Extras & Your Quote',
     back: 'Back',
-    next: 'Continue',
-    totalPrefix: 'Total',
   },
   tr: {
     steps: ['Misafir & Davet', 'Döner & Servis', 'Ekstralar & Teklif'],
@@ -99,8 +96,6 @@ const WIZARD_COPY: Record<
     step2Ask: 'Döner çeşidi ve servis şekli',
     step3Ask: 'İsteğe bağlı ekstralar ve teklifiniz',
     back: 'Geri',
-    next: 'Devam Et',
-    totalPrefix: 'Toplam',
   },
 };
 
@@ -125,6 +120,16 @@ export function Calculator({
   useEffect(() => {
     setRawGuests(String(input.guests));
   }, [input.guests]);
+
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(step);
+  useEffect(() => {
+    if (previousStep.current !== step) {
+      previousStep.current = step;
+      stepHeading.current?.focus({ preventScroll: true });
+      stepHeading.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [step]);
 
   function updateGuests(value: string | number) {
     const next = sanitizeGuestCount(value, input.guests);
@@ -182,7 +187,7 @@ export function Calculator({
 
   return (
     <section id="rechner" className="shell">
-      {/* Section Heading + Quick Presets */}
+
       <div className="wiz-outer-head">
         <div className="wiz-heading">
           <p className="wiz-eyebrow">{copy.eyebrow}</p>
@@ -190,37 +195,7 @@ export function Calculator({
           <p className="wiz-subtitle">{copy.subtitle}</p>
         </div>
 
-        <fieldset className="wiz-presets" aria-label={copy.menus}>
-          <legend className="wiz-presets-label">{copy.menus}</legend>
-          <div className="wiz-presets-row">
-            {PRESET_MENUS.map(({ id, meatId, setupId, extras: presetExtras }) => {
-              const menu = { meatId, setupId, extras: presetExtras };
-              const price = calculateCateringQuote({ ...input, ...menu });
-              const selected =
-                input.meatId === meatId &&
-                input.setupId === setupId &&
-                EXTRAS_CATALOG.every(
-                  (extra) => input.extras[extra.id] === presetExtras[extra.id]
-                );
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  data-testid={'menu-' + id}
-                  aria-pressed={selected}
-                  className="wiz-preset-chip"
-                  onClick={() => onChangeInput((prev) => ({ ...prev, ...menu }))}
-                >
-                  <span className="wiz-preset-title">{copy[id]}</span>
-                  <span className="wiz-preset-price">
-                    {formatCurrency(price.perGuestGross, locale)}
-                    <small>{spits.perGuestSuffix}</small>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
+
       </div>
 
       {/* Main Sage & Charcoal + Antique Gold 3-Step Concierge Card */}
@@ -264,7 +239,7 @@ export function Calculator({
               <span className="wiz-step-kicker">
                 {wiz.stepPrefix} 01 / 03
               </span>
-              <h3>{wiz.step1Ask}</h3>
+              <h3 ref={stepHeading} tabIndex={-1}>{wiz.step1Ask}</h3>
             </div>
 
             {/* Gold-Bordered + / - Stepper */}
@@ -272,6 +247,7 @@ export function Calculator({
               <button
                 type="button"
                 className="wiz-stepper-btn"
+                disabled={input.guests === MIN_GUESTS}
                 data-testid="guest-minus"
                 aria-label={guests.decreaseAria}
                 onClick={() => updateGuests(input.guests - 10)}
@@ -320,29 +296,15 @@ export function Calculator({
               />
               <div className="wiz-slider-scale">
                 <span>30</span>
-                <span>100 (−5%)</span>
-                <span>250 (−10%)</span>
-                <span>500 (−15%)</span>
-                <span>800+</span>
+                <span>{MAX_GUESTS}</span>
               </div>
             </div>
 
-            {/* 1-Tap Quick Guest Pills + Discount / 800+ Toggle */}
+
             <div className="wiz-quick-row">
-              {QUICK_GUESTS.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  className="wiz-pill"
-                  aria-pressed={!input.enterprise800Plus && input.guests === n}
-                  onClick={() => updateGuests(n)}
-                >
-                  {n} {guests.guestUnitPlural}
-                </button>
-              ))}
               <button
                 type="button"
-                className="wiz-pill wiz-pill-gold"
+                className="wiz-pill"
                 data-testid="enterprise-800-plus"
                 aria-pressed={input.enterprise800Plus}
                 onClick={() =>
@@ -399,64 +361,98 @@ export function Calculator({
                 <span className="wiz-step-kicker">
                   {wiz.stepPrefix} 02 / 03
                 </span>
-                <h3>{wiz.step2Ask}</h3>
+                <h3 ref={stepHeading} tabIndex={-1}>{wiz.step2Ask}</h3>
               </div>
               <span className="wiz-tax-note">{copy.taxNote}</span>
             </div>
 
-            {result.duoRequiresMinGuests && (
-              <p className="wiz-alert" data-testid="duo-min-warning">
-                {spits.duoFloorWarning}
-              </p>
-            )}
+            <fieldset className="wiz-presets" aria-label={copy.menus}>
+              <legend className="wiz-presets-label">{copy.menus}</legend>
+              <div className="wiz-presets-row">
+                {PRESET_MENUS.map(({ id, meatId, setupId, extras: presetExtras }) => {
+                  const menu = { meatId, setupId, extras: presetExtras };
+                  const price = calculateCateringQuote({ ...input, ...menu });
+                  const selected =
+                    input.meatId === meatId &&
+                    input.setupId === setupId &&
+                    EXTRAS_CATALOG.every(
+                      (extra) => input.extras[extra.id] === presetExtras[extra.id]
+                    );
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      data-testid={'menu-' + id}
+                      aria-pressed={selected}
+                      className="wiz-preset-chip"
+                      onClick={() => onChangeInput((prev) => ({ ...prev, ...menu }))}
+                    >
+                      <span className="wiz-preset-title">{copy[id]}</span>
+                      <span className="wiz-preset-price">
+                        {formatCurrency(price.perGuestGross, locale)}
+                        <small>{spits.perGuestSuffix}</small>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <details className="wiz-custom">
+              <summary>{copy.customize}</summary>
+              {result.duoRequiresMinGuests && (
+                <p className="wiz-alert" data-testid="duo-min-warning">
+                  {spits.duoFloorWarning}
+                </p>
+              )}
 
-            <div className="wiz-spits-grid">
-              {MEAT_CATALOG.map((meat) => {
-                const price = roundHalfUp2(
-                  meat.pricePerGuest *
-                    (1 - getDiscountRate(Math.max(input.guests, meat.minGuests)))
-                );
-                return (
+              <div className="wiz-spits-grid">
+                {MEAT_CATALOG.map((meat) => {
+                  const price = roundHalfUp2(
+                    meat.pricePerGuest *
+                      (1 - getDiscountRate(Math.max(input.guests, meat.minGuests)))
+                  );
+                  return (
+                    <ChoiceCard
+                      key={meat.id}
+                      testId={'meat-' + meat.id}
+                      image={meat.image}
+                      title={spits.items[meat.id].title}
+                      detail={
+                        meat.id === 'duo'
+                          ? spits.duoMinBadge
+                          : spits.items[meat.id].dietaryTag
+                      }
+                      price={grossPrice(price, locale)}
+                      suffix={spits.perGuestSuffix}
+                      selected={input.meatId === meat.id}
+                      onSelect={() =>
+                        onChangeInput((prev) => ({ ...prev, meatId: meat.id }))
+                      }
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="wiz-sub-divider">
+                <span className="wiz-sub-kicker">{setups.title}</span>
+                <span className="wiz-tax-note">{setups.flatFeeLabel}</span>
+              </div>
+
+              <div className="wiz-three-grid">
+                {SETUP_CATALOG.map((setup) => (
                   <ChoiceCard
-                    key={meat.id}
-                    testId={'meat-' + meat.id}
-                    image={meat.image}
-                    title={spits.items[meat.id].title}
-                    detail={
-                      meat.id === 'duo'
-                        ? spits.duoMinBadge
-                        : spits.items[meat.id].dietaryTag
-                    }
-                    price={formatCurrency(price, locale)}
-                    suffix={spits.perGuestSuffix}
-                    selected={input.meatId === meat.id}
-                    onSelect={() =>
-                      onChangeInput((prev) => ({ ...prev, meatId: meat.id }))
-                    }
+                    key={setup.id}
+                    testId={'setup-' + setup.id}
+                    image={setup.image}
+                    title={setups.items[setup.id].title}
+                    detail={setups.items[setup.id].badge}
+                    price={grossPrice(setup.flatFeeNet, locale)}
+                    selected={input.setupId === setup.id}
+                    onSelect={() => handleSelectSetup(setup.id)}
                   />
-                );
-              })}
-            </div>
-
-            <div className="wiz-sub-divider">
-              <span className="wiz-sub-kicker">{setups.title}</span>
-              <span className="wiz-tax-note">{setups.flatFeeLabel}</span>
-            </div>
-
-            <div className="wiz-three-grid">
-              {SETUP_CATALOG.map((setup) => (
-                <ChoiceCard
-                  key={setup.id}
-                  testId={'setup-' + setup.id}
-                  image={setup.image}
-                  title={setups.items[setup.id].title}
-                  detail={setups.items[setup.id].badge}
-                  price={formatCurrency(setup.flatFeeNet, locale)}
-                  selected={input.setupId === setup.id}
-                  onSelect={() => handleSelectSetup(setup.id)}
-                />
-              ))}
-            </div>
+                ))}
+              </div>
+            </details>
           </div>
         )}
 
@@ -469,8 +465,8 @@ export function Calculator({
                   <span className="wiz-step-kicker">
                     {wiz.stepPrefix} 03 / 03
                   </span>
-                  <h3>{wiz.step3Ask}</h3>
-                  <p className="wiz-extras-sub">{extras.subtitle}</p>
+                  <h3 ref={stepHeading} tabIndex={-1}>{wiz.step3Ask}</h3>
+                  <p className="wiz-extras-sub">{extras.subtitle} {copy.taxNote}</p>
                 </div>
 
                 <div className="wiz-extras-list">
@@ -480,7 +476,7 @@ export function Calculator({
                       testId={'extra-' + extra.id}
                       title={extras.items[extra.id].title}
                       detail={extras.items[extra.id].spec}
-                      price={`+${formatCurrency(extra.pricePerGuest, locale)}`}
+                      price={`+${grossPrice(extra.pricePerGuest, locale)}`}
                       suffix={spits.perGuestSuffix}
                       selected={input.extras[extra.id]}
                       onSelect={() => handleToggleExtra(extra.id)}
@@ -510,7 +506,7 @@ export function Calculator({
             </div>
             <div className="wiz-footer-total">
               <span>
-                {result.enterprise800Plus ? copy.estimate : wiz.totalPrefix}:{' '}
+                {result.enterprise800Plus ? copy.estimate : copy.grossTotal}:{' '}
               </span>
               <strong data-testid={step < 3 ? 'summary-gross' : undefined}>
                 {formatCurrency(result.totalGross, locale)}
@@ -536,19 +532,10 @@ export function Calculator({
                 data-testid="wizard-next"
                 onClick={() => setStep((s) => (s === 1 ? 2 : 3))}
               >
-                <span>{wiz.next}</span>
+                <span>{wiz.steps[step === 1 ? 1 : 2]}</span>
                 <ArrowRight size={16} />
               </button>
-            ) : (
-              <button
-                type="button"
-                className="wiz-nav-next"
-                onClick={onOpenModal}
-              >
-                <span>{t.receipt.modalCta}</span>
-                <ArrowRight size={16} />
-              </button>
-            )}
+            ) : null}
           </div>
         </div>
       </div>

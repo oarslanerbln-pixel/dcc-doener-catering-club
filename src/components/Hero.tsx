@@ -33,14 +33,9 @@ export function Hero() {
   const { locale, t } = useLocale();
   const [slide, setSlide] = useState(0);
   const [headlineIdx, setHeadlineIdx] = useState(0);
-  const [film] = useState(() =>
-    window.matchMedia('(max-width: 700px)').matches
-      ? '/media/yaprak-mobile'
-      : '/media/yaprak'
-  );
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   const [failed, setFailed] = useState(false);
 
@@ -102,13 +97,15 @@ export function Hero() {
 
   return (
     <section id="hero" aria-label={t.meta.title}>
-      <img
-        key={slide}
-        className="hero-photo"
-        fetchPriority="high"
-        src={slide === 0 ? film + '.webp' : '/media/' + images[slide] + '.webp'}
-        alt={captions[slide]}
-      />
+      <picture key={slide}>
+        {slide === 0 && <source media="(max-width: 700px)" srcSet="/media/yaprak-mobile.webp" />}
+        <img
+          className="hero-photo"
+          fetchPriority="high"
+          src={'/media/' + images[slide] + '.webp'}
+          alt={captions[slide]}
+        />
+      </picture>
       {slide === 0 && !failed && (
         <video
           ref={videoRef}
@@ -117,11 +114,12 @@ export function Hero() {
           playsInline
           loop
           preload="metadata"
-          poster={film + '.webp'}
           aria-label={captions[slide]}
-          src={film + '.mp4'}
           onError={() => setFailed(true)}
-        />
+        >
+          <source media="(max-width: 700px)" src="/media/yaprak-mobile.mp4" type="video/mp4" />
+          <source src="/media/yaprak.mp4" type="video/mp4" />
+        </video>
       )}
       <div className="shell">
         <div className="hero-copy">
@@ -130,7 +128,7 @@ export function Hero() {
               {currentHeadline.kicker}
             </p>
           </div>
-          <h1 aria-live="polite">
+          <h1 aria-label={t.meta.title}>
             <span className="hero-title-mask">
               <span key={`l1-${locale}-${headlineIdx}`} className="hero-line-in">
                 {currentHeadline.line1}

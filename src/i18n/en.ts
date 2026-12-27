@@ -87,7 +87,7 @@ export const en: TranslationSchema = {
     seitan: 'Veggie Cheese & Sauces · Buffet',
     seitanDetail: 'No spit: freshly made with grilled cheese, veggies & signature sauces.',
     customize: 'Customize your menu',
-    taxNote: 'Individual prices exclude VAT. The total includes 19% VAT.',
+    taxNote: 'All prices include 19% VAT.',
     grossUnit: 'Per guest incl. VAT',
     grossTotal: 'Total incl. VAT',
     breakdown: 'Price breakdown',
@@ -193,7 +193,7 @@ export const en: TranslationSchema = {
         title: 'Setup & Presentation Format',
         subtitle:
           'Architectural presence tailored to your venue — from indoor hotel ballrooms to open-air festival courtyards.',
-        flatFeeLabel: 'Flat setup fee (net)',
+        flatFeeLabel: 'One fee per event',
         items: {
           station: {
             badge: 'Indoor & Rooftop',

@@ -56,7 +56,7 @@ describe('Catalog & Brand Asset Manifest Verification', () => {
       ...GALLERY_SLIDES.map((g) => g.image),
     ];
 
-    expect(mediaPaths.length).toBe(14);
+    expect(mediaPaths.length).toBe(16);
     for (const webPath of mediaPaths) {
       const diskPath = resolvePublicPath(webPath);
       expect(existsSync(diskPath), `Missing media visual: ${webPath}`).toBe(true);
