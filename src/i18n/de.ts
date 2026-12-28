@@ -76,7 +76,7 @@ export const de: TranslationSchema = {
     replayIntro: 'Intro abspielen',
   },
   calculator: {
-    eyebrow: 'TRANSPARENTER CATERING-RECHNER',
+    eyebrow: 'Catering-Rechner',
     title: 'Was kostet Ihr Catering?',
     subtitle: 'Gästezahl eingeben, Menü wählen und den Gesamtpreis inklusive Service und MwSt. sehen.',
     menus: 'Menüvorschläge',
@@ -238,7 +238,7 @@ export const de: TranslationSchema = {
     },
   },
   receipt: {
-    eyebrow: 'LIVE-BELEG · RICHTPREIS',
+    eyebrow: 'Preisübersicht',
     title: 'Ihr Angebot',
     refLabel: 'Referenz',
     dateLabel: 'Stand',
@@ -255,7 +255,7 @@ export const de: TranslationSchema = {
     perGuestNetLabel: 'pro Gast · netto',
     perGuestGrossLabel: 'pro Gast · brutto',
     enterpriseBanner:
-      '800+ Enterprise-Anfrage: Kalkulation zeigt die 800-Gäste-Basislinie für das maßgeschneiderte Großevent-Angebot.',
+      'Der Richtpreis gilt für 800 Gäste. Für größere Gruppen erstellen wir ein individuelles Angebot.',
     duoAppliedNotice:
       'Duo-Mindestabnahme aktiv: Berechnung basiert auf 100 Gästen.',
     whatsappCta: 'Direkt per WhatsApp',
@@ -263,7 +263,7 @@ export const de: TranslationSchema = {
     mobileBarJump: 'Angebot',
   },
   quoteModal: {
-    eyebrow: 'UNVERBINDLICHE PROJEKTANFRAGE',
+    eyebrow: 'Unverbindliche Anfrage',
     title: 'Angebot anfragen',
     subtitle: 'Datum und Kontaktdaten ergänzen und per WhatsApp oder E-Mail anfragen.',
     closeAria: 'Anfragefenster schließen',
@@ -334,7 +334,7 @@ export const de: TranslationSchema = {
       'Keine automatische Übermittlung im Hintergrund: Erst beim Klick auf WhatsApp wird Ihr Text lokal zusammengestellt.',
   },
   gallery: {
-    eyebrow: 'REFERENZ-SZENARIEN',
+    eyebrow: 'Veranstaltungen',
     title: 'Events in Berlin',
     subtitle:
       'Sechs Einsatzformate — vom 5-Sterne-Hotel und privaten Geburtstagen bis zu Messen, Hochzeiten und Filmsets.',
@@ -418,7 +418,7 @@ export const de: TranslationSchema = {
     ],
   },
   bento: {
-    eyebrow: 'QUALITÄT & LOGISTIK',
+    eyebrow: 'Qualität und Logistik',
     title: 'Warum Veranstalter DCC buchen',
     subtitle:
       'Eigene Spieß-Manufaktur, lückenlose Kühlkette und eingespielte Crew aus Berlin.',
@@ -450,7 +450,7 @@ export const de: TranslationSchema = {
     ],
   },
   culinary: {
-    eyebrow: 'KULINARIK & BEILAGEN',
+    eyebrow: 'Kulinarik und Beilagen',
     title: 'Brot, Signature-Saucen & Antep-Finals',
     subtitle:
       'Drei aufeinander abgestimmte Komponenten — direkt im Rechner zu- oder abwählbar.',
@@ -539,7 +539,7 @@ export const de: TranslationSchema = {
     ],
   },
   timeline: {
-    eyebrow: 'OPERATIONS & TIMING',
+    eyebrow: 'Planung und Service',
     title: 'So läuft Ihr Event ab',
     subtitle:
       'Verlässliche B2B-Logistik für Agenturen, Hotels und Großveranstaltungen.',
@@ -605,7 +605,7 @@ export const de: TranslationSchema = {
     ],
   },
   faq: {
-    eyebrow: 'HÄUFIGE FRAGEN',
+    eyebrow: 'Häufige Fragen',
     title: 'Häufige Fragen',
     subtitle:
       'Antworten zu Halal-Standards, veganen Optionen, Strombedarf und B2B-Abrechnung.',

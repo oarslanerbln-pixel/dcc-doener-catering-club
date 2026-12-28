@@ -33,9 +33,7 @@ main h2 + p {
 }
 
 .wiz-eyebrow {
-  font: 700 11px/1.3 var(--font-monument);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #D4A853;
   margin-bottom: 6px;
 }
@@ -43,7 +41,7 @@ main h2 + p {
 .wiz-subtitle {
   margin-top: 6px;
   color: var(--text-secondary);
-  font: 400 14.5px/1.45 var(--font-sans);
+  font: 400 var(--type-body)/1.55 var(--font-sans);
 }
 
 .wiz-presets {
@@ -54,9 +52,7 @@ main h2 + p {
 }
 
 .wiz-presets-label {
-  font: 700 10.5px/1.2 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: var(--text-muted);
   margin-bottom: 8px;
 }
@@ -71,7 +67,8 @@ main h2 + p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px;
+  padding: 9px 14px;
+  min-height: 44px;
   border-radius: 4px;
   background: transparent;
   border: 1px solid #91a599;
@@ -89,11 +86,11 @@ main h2 + p {
 }
 
 .wiz-preset-title {
-  font: 700 12.5px/1.2 var(--font-sans);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
 }
 
 .wiz-preset-price {
-  font: 700 12px/1.2 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   font-variant-numeric: tabular-nums;
   color: #25553b;
   white-space: nowrap;
@@ -101,7 +98,7 @@ main h2 + p {
 
 .wiz-preset-price small {
   font-weight: 400;
-  font-size: 10.5px;
+  font-size: var(--type-caption);
   color: #465e51;
   margin-left: 2px;
 }
@@ -139,9 +136,7 @@ main h2 + p {
   align-items: center;
   gap: 9px;
   white-space: nowrap;
-  font: 600 12px/1.2 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5E6F66;
   background: transparent;
   border: 0;
@@ -164,7 +159,7 @@ main h2 + p {
   border-radius: 999px;
   display: grid;
   place-items: center;
-  font: 700 11px/1 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   background: #FFFFFF;
   border: 1.5px solid #C5D3C8;
   color: #53645B;
@@ -203,10 +198,8 @@ main h2 + p {
 
 .wiz-step-kicker {
   display: inline-block;
-  font: 700 11px/1.2 var(--font-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #9A7226;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
+  color: #476151;
 }
 
 .wiz-step-intro {
@@ -232,7 +225,7 @@ main h2 + p {
 }
 
 .wiz-tax-note {
-  font: 600 11.5px/1.3 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5C6E64;
 }
 
@@ -253,7 +246,7 @@ main h2 + p {
 .wiz-stepper-btn {
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: var(--control-radius);
   display: grid;
   place-items: center;
   background: #FFFFFF;
@@ -275,7 +268,7 @@ main h2 + p {
 .wiz-guest-input {
   width: 4.2ch;
   height: 56px;
-  border-radius: 14px;
+  border-radius: var(--control-radius);
   background: #FFFFFF;
   border: 1.5px solid #D3DFD5;
   text-align: center;
@@ -373,7 +366,7 @@ main h2 + p {
 .wiz-slider-scale {
   display: flex;
   justify-content: space-between;
-  font: 600 11px/1.2 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5C6E64;
   margin-top: 2px;
 }
@@ -388,12 +381,12 @@ main h2 + p {
 }
 
 .wiz-pill {
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 14px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid #CFDCD1;
-  font: 600 12px/1.2 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #3D4E45;
   transition: all 160ms;
 }
@@ -421,7 +414,7 @@ main h2 + p {
   border-radius: 999px;
   background: rgba(201, 157, 68, 0.14);
   border: 1px solid rgba(201, 157, 68, 0.38);
-  font: 700 11.5px/1.2 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #7D5B18;
 }
 
@@ -431,7 +424,7 @@ main h2 + p {
   border-radius: 10px;
   background: rgba(201, 157, 68, 0.14);
   border-left: 3px solid #C99D44;
-  font: 600 12.5px/1.4 var(--font-sans);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5C4210;
   text-align: left;
 }
@@ -445,9 +438,7 @@ main h2 + p {
 
 .wiz-sub-kicker {
   display: block;
-  font: 700 11px/1.2 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5B6D63;
   margin-bottom: 12px;
 }
@@ -462,7 +453,7 @@ main h2 + p {
   display: grid;
   gap: 3px;
   padding: 14px 12px;
-  border-radius: 14px;
+  border-radius: var(--control-radius);
   background: #FFFFFF;
   border: 1.5px solid #D5E0D7;
   color: #1C2420;
@@ -475,11 +466,11 @@ main h2 + p {
 }
 
 .wiz-event-card strong {
-  font: 700 13.5px/1.2 var(--font-sans);
+  font: var(--control-font);
 }
 
 .wiz-event-card small {
-  font: 500 11px/1.3 var(--font-sans);
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
   color: #5D6F65;
 }
 
@@ -491,7 +482,7 @@ main h2 + p {
 }
 
 .wiz-event-card[aria-pressed="true"] small {
-  color: #25553b;
+  color: #e1ece5;
 }
 
 /* STEP 2: Spits & Setups Grids */
@@ -530,7 +521,7 @@ main h2 + p {
   width: 100%;
   min-height: 76px;
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: var(--control-radius);
   text-align: left;
   background: #FFFFFF;
   border: 1.5px solid #D6E1D8;
@@ -577,12 +568,12 @@ main h2 + p {
 }
 
 .wiz-card-title {
-  font: 700 13.5px/1.22 var(--font-sans);
+  font: var(--control-font);
   color: inherit;
 }
 
 .wiz-card-detail {
-  font: 500 11.5px/1.3 var(--font-sans);
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
   color: #5C6E64;
 }
 
@@ -599,9 +590,9 @@ main h2 + p {
 }
 
 .wiz-card-price {
-  font: 700 13.5px/1.15 var(--font-mono);
+  font: var(--control-font);
   font-variant-numeric: tabular-nums;
-  color: #8F691F;
+  color: #294d37;
   white-space: nowrap;
 }
 
@@ -610,7 +601,7 @@ main h2 + p {
 }
 
 .wiz-card-suffix {
-  font: 500 10.5px/1.15 var(--font-mono);
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
   color: #6B7C73;
   white-space: nowrap;
 }
@@ -690,14 +681,12 @@ main h2 + p {
 }
 
 .wiz-summary-eyebrow {
-  font: 700 10.5px/1.2 var(--font-monument);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #9A7226;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
+  color: #476151;
 }
 
 .wiz-summary-ref {
-  font: 500 10.5px/1.2 var(--font-mono);
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
   color: #6B7C73;
 }
 
@@ -721,7 +710,7 @@ main h2 + p {
 }
 
 .wiz-summary-unit-label {
-  font: 700 12px/1.2 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #4A7C64;
 }
 
@@ -735,14 +724,14 @@ main h2 + p {
   border-radius: 10px;
   background: #F4F7F4;
   border: 1px solid #DCE5DD;
-  font: 600 12px/1.2 var(--font-sans);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #4B5C53;
 }
 
 .wiz-summary-total-row strong {
   font: 800 15px/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: #8A641A;
+  color: #294d37;
 }
 
 .wiz-summary-banner {
@@ -751,7 +740,7 @@ main h2 + p {
   border-radius: 8px;
   background: rgba(201, 157, 68, 0.14);
   border-left: 3px solid #C99D44;
-  font: 600 11.5px/1.35 var(--font-sans);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5C4210;
 }
 
@@ -765,16 +754,14 @@ main h2 + p {
 
 .wiz-summary-specs small {
   display: block;
-  font: 700 10px/1.2 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #6B7C73;
   margin-bottom: 2px;
 }
 
 .wiz-summary-specs strong {
   display: block;
-  font: 700 12px/1.3 var(--font-sans);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #1C2420;
 }
 
@@ -792,12 +779,12 @@ main h2 + p {
 
 .wiz-summary-ledger dt {
   color: #56685E;
-  font: 500 12px/1.3 var(--font-sans);
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
 }
 
 .wiz-summary-ledger dd {
   margin: 0;
-  font: 700 12.5px/1.3 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   font-variant-numeric: tabular-nums;
   color: #1C2420;
 }
@@ -808,7 +795,7 @@ main h2 + p {
 
 .wiz-summary-details summary {
   cursor: pointer;
-  font: 600 11.5px/1.3 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #5A6C62;
   padding-block: 4px;
 }
@@ -820,7 +807,7 @@ main h2 + p {
   margin: 6px 0 2px;
   padding-top: 6px;
   border-top: 1px dashed #D3DFD5;
-  font-size: 11.5px;
+  font-size: var(--type-caption);
 }
 
 .wiz-summary-positions dt {
@@ -849,13 +836,11 @@ main h2 + p {
   width: 100%;
   min-height: 46px;
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   background: #1C2420;
   border: 1.5px solid #52735f;
   color: #ffffff;
-  font: 800 13px/1 var(--font-sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: var(--control-font);
   transition: transform 160ms, background-color 160ms;
 }
 
@@ -872,11 +857,11 @@ main h2 + p {
   width: 100%;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   background: #EFF5F1;
   border: 1.5px solid #4A7C64;
   color: #1F4D39;
-  font: 700 12.5px/1 var(--font-sans);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   transition: background-color 160ms, color 160ms;
 }
 
@@ -918,19 +903,19 @@ main h2 + p {
 }
 
 .wiz-footer-unit span {
-  font: 700 11.5px/1.2 var(--font-mono);
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
   color: #4A7C64;
 }
 
 .wiz-footer-total {
-  font: 500 12.5px/1.2 var(--font-sans);
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
   color: #5C6E64;
 }
 
 .wiz-footer-total strong {
-  font: 700 13.5px/1.2 var(--font-mono);
+  font: var(--control-font);
   font-variant-numeric: tabular-nums;
-  color: #8A641A;
+  color: #294d37;
 }
 
 .wiz-footer-actions {
@@ -945,11 +930,11 @@ main h2 + p {
   gap: 7px;
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   background: #FFFFFF;
   border: 1.5px solid #C8D6CB;
   color: #1C2420;
-  font: 700 13px/1 var(--font-sans);
+  font: var(--control-font);
   transition: border-color 160ms;
 }
 
@@ -963,13 +948,11 @@ main h2 + p {
   gap: 9px;
   min-height: 44px;
   padding: 0 24px;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   background: #1C2420;
   border: 1.5px solid #52735f;
   color: #ffffff;
-  font: 800 13px/1 var(--font-sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: var(--control-font);
   transition: transform 160ms, background-color 160ms;
 }
 
@@ -1043,7 +1026,23 @@ main h2 + p {
     gap: 4px;
     padding: 12px 6px;
   }
-  .wiz-step-tab { flex-direction: column; white-space: normal; font-size: 10px; text-align: center; }
+  .wiz-step-tab { flex-direction: column; white-space: normal; font-size: var(--type-caption); text-align: center; }
   .wiz-step-line { display: none; }
   .wiz-step3-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .wiz-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "image copy check" "image price check";
+    gap: 4px 10px;
+  }
+  .wiz-card picture { grid-area: image; }
+  .wiz-card-copy { grid-area: copy; overflow-wrap: anywhere; }
+  .wiz-card-meta { grid-area: price; display: flex; align-items: baseline; gap: 4px; margin: 0; }
+  .wiz-card-check { grid-area: check; }
+  .wiz-card-compact { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy check" "price check"; }
+  .wiz-footer-actions { flex-wrap: wrap; }
+  .wiz-nav-back, .wiz-nav-next { padding-inline: 12px; }
 }

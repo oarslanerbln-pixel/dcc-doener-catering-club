@@ -11,13 +11,13 @@ export function EventTimeline(): React.ReactElement {
     >
       <div className="shell space-y-10">
         <div className="max-w-2xl space-y-2">
-          <p className="font-eyebrow text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] text-white/75">
+          <p className="font-eyebrow text-sm font-bold text-white/75">
             {t.timeline.eyebrow}
           </p>
           <h2 className="font-monument text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
             {t.timeline.title}
           </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+          <p className="text-base text-[var(--text-secondary)]">
             {t.timeline.subtitle}
           </p>
         </div>
@@ -29,10 +29,10 @@ export function EventTimeline(): React.ReactElement {
               className="border-t border-[var(--border-strong)] pt-5 flex flex-col justify-between space-y-3"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-monument text-2xl font-extrabold tracking-tight text-white/90 drop-shadow-[0_0_12px_rgba(255,255,255,0.28)]">
+                <span className="font-monument text-2xl font-extrabold tracking-tight text-white/90">
                   {step.code}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                <span className="font-mono text-sm text-[var(--text-muted)]">
                   {step.metric}
                 </span>
               </div>

@@ -57,7 +57,7 @@ export function CorporateFaq({
           <h2 className="font-monument text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
             {t.faq.title}
           </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+          <p className="text-base text-[var(--text-secondary)]">
             {t.faq.subtitle}
           </p>
         </div>
@@ -65,7 +65,7 @@ export function CorporateFaq({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left 4 Columns: B2B & VIP Concierge Desk */}
           <aside className="lg:col-span-4 dcc-lux-card p-6 space-y-5">
-            <span className="font-eyebrow text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#E6C986]">
+            <span className="font-eyebrow text-sm font-bold text-[#E6C986]">
               {desk.badge}
             </span>
 
@@ -73,11 +73,11 @@ export function CorporateFaq({
               {desk.title}
             </h3>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               {desk.body}
             </p>
 
-            <div className="space-y-2.5 py-4 font-mono text-xs text-[var(--text-secondary)]">
+            <div className="space-y-2.5 py-4 font-mono text-sm text-[var(--text-secondary)]">
               <div className="flex items-center gap-2.5">
                 <span>{desk.sla}</span>
               </div>

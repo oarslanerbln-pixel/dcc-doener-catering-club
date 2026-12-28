@@ -76,7 +76,7 @@ export const tr: TranslationSchema = {
     replayIntro: 'Açılışı Oynat',
   },
   calculator: {
-    eyebrow: 'ŞEFFAF CATERING HESAPLAYICI',
+    eyebrow: 'Catering hesabı',
     title: 'Davetinizin maliyeti',
     subtitle: 'Bir menü seçin veya kendi menünüzü oluşturun. Toplam fiyata servis ve KDV dahil.',
     menus: 'Hazır menüler',
@@ -238,7 +238,7 @@ export const tr: TranslationSchema = {
     },
   },
   receipt: {
-    eyebrow: 'CANLI TEKLİF · ÖN HESAPLAMA',
+    eyebrow: 'Tahmini fiyat',
     title: 'Tahmini tutar',
     refLabel: 'Referans',
     dateLabel: 'Tarih',
@@ -263,7 +263,7 @@ export const tr: TranslationSchema = {
     mobileBarJump: 'Teklif',
   },
   quoteModal: {
-    eyebrow: 'BAĞLAYICI OLMAYAN ETKİNLİK ÖZETİ',
+    eyebrow: 'Teklif talebi',
     title: 'Teklif isteyin',
     subtitle: 'Tarih ve iletişim bilgilerinizi girin. Talebinizi WhatsApp veya e-postayla gönderebilirsiniz.',
     closeAria: 'Teklif penceresini kapat',
@@ -330,7 +330,7 @@ export const tr: TranslationSchema = {
       'Arka planda gizli gönderim yapılmaz: bilgileriniz yalnızca WhatsApp, kopyalama veya yazdırma seçildiğinde yerel olarak hazırlanır.',
   },
   gallery: {
-    eyebrow: 'ÖRNEK ETKİNLİKLER',
+    eyebrow: 'Etkinlikler',
     title: 'Berlin’de etkinlikler',
     subtitle:
       'Altı farklı etkinlik konsepti — 5 yıldızlı otel balo salonlarından özel bahçe doğum günlerine, fuarlardan film setlerine.',
@@ -414,7 +414,7 @@ export const tr: TranslationSchema = {
     ],
   },
   bento: {
-    eyebrow: 'ÜRETİM & HİJYEN DİSİPLİNİ',
+    eyebrow: 'Kalite ve lojistik',
     title: 'Organizatörler Neden DCC’yi Seçiyor?',
     subtitle:
       'Berlin’de kendi döner üretimimiz, kesintisiz soğuk zincir ve deneyimli etkinlik ekibi.',
@@ -446,7 +446,7 @@ export const tr: TranslationSchema = {
     ],
   },
   culinary: {
-    eyebrow: 'LEZZET MİMARİSİ',
+    eyebrow: 'Menü ve garnitürler',
     title: 'Taş Fırın Pide, İmza Soslar & Antep Finali',
     subtitle:
       'Döner deneyimini tamamlayan üç temel bileşen — tek tıkla hesaplayıcıya ekleyin.',
@@ -535,7 +535,7 @@ export const tr: TranslationSchema = {
     ],
   },
   timeline: {
-    eyebrow: 'OPERASYON & ZAMANLAMA',
+    eyebrow: 'Planlama ve servis',
     title: 'Talepten Kapanışa Dört Kusursuz Aşama',
     subtitle:
       'Ajanslar, oteller ve büyük davetler için dakik B2B saha yönetimi.',
@@ -601,7 +601,7 @@ export const tr: TranslationSchema = {
     ],
   },
   faq: {
-    eyebrow: 'SIK SORULAN SORULAR',
+    eyebrow: 'Sık sorulan sorular',
     title: 'Etkinlik Planlamanız İçin Net Yanıtlar',
     subtitle:
       'Helal sertifikasyonu, vegan ayrımı, elektrik gereksinimi ve kurumsal KDV faturalandırması.',

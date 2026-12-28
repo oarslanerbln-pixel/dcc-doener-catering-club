@@ -45,7 +45,7 @@ export function Footer({
             <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
               {t.footer.tagline}
             </p>
-            <div className="space-y-1.5 font-mono text-xs text-[var(--text-secondary)]">
+            <div className="space-y-1.5 font-mono text-sm text-[var(--text-secondary)]">
               <div>
                 <a
                   href={t.header.phoneHref}
@@ -67,7 +67,7 @@ export function Footer({
 
           {/* Service Regions */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--brand-primary)]">
+            <h3 className="font-mono text-sm font-semibold text-[var(--brand-primary)]">
               {t.footer.citiesLabel}
             </h3>
             <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
@@ -80,7 +80,7 @@ export function Footer({
           {/* Navigation & Legal */}
           <div className="md:col-span-4 grid grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--brand-primary)]">
+              <h3 className="font-mono text-sm font-semibold text-[var(--brand-primary)]">
                 {t.footer.navigationHeading}
               </h3>
               <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
@@ -108,7 +108,7 @@ export function Footer({
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--brand-primary)]">
+              <h3 className="font-mono text-sm font-semibold text-[var(--brand-primary)]">
                 {t.footer.legalHeading}
               </h3>
               <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
@@ -145,7 +145,7 @@ export function Footer({
         </div>
 
         {/* Truthful GEO & Event Concept Sub-Pages Row */}
-        <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
+        <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--text-muted)]">
           {GEO_PAGES.map((geo) => (
             <a
               key={geo.slug}
@@ -162,7 +162,7 @@ export function Footer({
           ))}
         </div>
 
-        <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+        <div className="border-t border-[var(--border-main)] pt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
           <span>{t.footer.copyright}</span>
           <span className="font-mono">
             {BRAND_METADATA.name} · {BRAND_METADATA.heritageStamp}

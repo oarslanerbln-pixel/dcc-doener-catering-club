@@ -75,7 +75,7 @@ const WIZARD_COPY: Record<
 > = {
   de: {
     steps: ['Gäste & Anlass', 'Döner & Service', 'Extras & Angebot'],
-    stepPrefix: 'SCHRITT',
+    stepPrefix: 'Schritt',
     step1Ask: 'Wie viele Gäste erwarten Sie?',
     step2Ask: 'Döner-Auswahl & Aufbau',
     step3Ask: 'Optionale Extras & Ihr Angebot',
@@ -83,7 +83,7 @@ const WIZARD_COPY: Record<
   },
   en: {
     steps: ['Guests & Event', 'Döner & Service', 'Extras & Quote'],
-    stepPrefix: 'STEP',
+    stepPrefix: 'Step',
     step1Ask: 'How many guests are you hosting?',
     step2Ask: 'Döner Selection & Setup',
     step3Ask: 'Optional Extras & Your Quote',
@@ -91,7 +91,7 @@ const WIZARD_COPY: Record<
   },
   tr: {
     steps: ['Misafir & Davet', 'Döner & Servis', 'Ekstralar & Teklif'],
-    stepPrefix: 'ADIM',
+    stepPrefix: 'Adım',
     step1Ask: 'Kaç misafir ağırlıyorsunuz?',
     step2Ask: 'Döner çeşidi ve servis şekli',
     step3Ask: 'İsteğe bağlı ekstralar ve teklifiniz',

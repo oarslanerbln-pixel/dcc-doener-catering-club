@@ -53,7 +53,7 @@ export function GeoLandingPage({
               event.preventDefault();
               onBackHome();
             }}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] hover:text-[#D4A853] transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-sm text-[var(--text-muted)] hover:text-[#D4A853] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{ui.back}</span>
@@ -63,7 +63,7 @@ export function GeoLandingPage({
         {/* Hero Split */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D4A853]">
+            <p className="font-mono text-sm font-bold text-[#D4A853]">
               {copy.eyebrow}
             </p>
             <h1 className="font-monument text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.06] text-white">
@@ -134,7 +134,7 @@ export function GeoLandingPage({
 
         {/* Internal Cross-Links to Other GEO Pages */}
         <section className="border-t border-[var(--border-main)] pt-10 space-y-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4A853]">
+          <h2 className="font-mono text-sm text-[#D4A853]">
             {ui.otherTitle}
           </h2>
           <div className="flex flex-wrap gap-2.5">
@@ -146,7 +146,7 @@ export function GeoLandingPage({
                   e.preventDefault();
                   onSelectGeo(other.slug);
                 }}
-                className="border border-[var(--border-strong)] bg-[#0D0F0E] px-4 py-2.5 text-xs font-semibold text-neutral-200 hover:border-[#D4A853] hover:text-white transition-colors"
+                className="border border-[var(--border-strong)] bg-[#0D0F0E] px-4 py-2.5 text-sm font-semibold text-neutral-200 hover:border-[#D4A853] hover:text-white transition-colors"
               >
                 {other.copy[locale].navLabel} →
               </a>

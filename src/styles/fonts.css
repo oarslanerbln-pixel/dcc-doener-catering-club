@@ -65,12 +65,16 @@
 }
 
 :root {
-  --font-sans: 'Montserrat', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-monument: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-card: 'Space Grotesk', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-eyebrow: 'Space Grotesk', -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-monument: 'Montserrat', var(--font-sans);
+  --font-card: var(--font-sans);
+  --font-eyebrow: var(--font-sans);
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'Space Grotesk', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-sans);
+  --type-caption: 0.8125rem;
+  --type-label: 0.9375rem;
+  --type-body: 1rem;
+  --control-font: 600 var(--type-label)/1.35 var(--font-sans);
 }
 
 .font-sans {
@@ -84,14 +88,13 @@
 
 .font-eyebrow {
   font-family: var(--font-eyebrow);
-  letter-spacing: 0.18em;
-  font-weight: 700;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 600;
 }
 
 .font-monument {
   font-family: var(--font-monument);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.028em;
 }
 

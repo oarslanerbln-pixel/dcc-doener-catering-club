@@ -76,7 +76,7 @@ export const en: TranslationSchema = {
     replayIntro: 'Replay Intro',
   },
   calculator: {
-    eyebrow: 'TRANSPARENT CATERING CALCULATOR',
+    eyebrow: 'Catering calculator',
     title: 'Estimate your catering cost',
     subtitle: 'Choose a menu or build your own. The total includes service and VAT.',
     menus: 'Suggested menus',
@@ -238,7 +238,7 @@ export const en: TranslationSchema = {
     },
   },
   receipt: {
-    eyebrow: 'LIVE QUOTE · ESTIMATE',
+    eyebrow: 'Price estimate',
     title: 'Your estimate',
     refLabel: 'Reference',
     dateLabel: 'Prepared',
@@ -263,7 +263,7 @@ export const en: TranslationSchema = {
     mobileBarJump: 'Quote',
   },
   quoteModal: {
-    eyebrow: 'NON-BINDING EVENT BRIEFING',
+    eyebrow: 'Event enquiry',
     title: 'Request a quote',
     subtitle: 'Enter your contact details and event date, then send your request via WhatsApp or email.',
     closeAria: 'Close quote dialog',
@@ -330,7 +330,7 @@ export const en: TranslationSchema = {
       'No silent background submission: your briefing is assembled locally when you trigger WhatsApp, copy, or print.',
   },
   gallery: {
-    eyebrow: 'EVENT SCENARIOS',
+    eyebrow: 'Events',
     title: 'Events in Berlin',
     subtitle:
       'Six real-world deployment settings — from 5-star hotel ballrooms and private villa birthdays to trade fairs and film sets.',
@@ -414,7 +414,7 @@ export const en: TranslationSchema = {
     ],
   },
   bento: {
-    eyebrow: 'CRAFT & COMPLIANCE',
+    eyebrow: 'Quality and logistics',
     title: 'Why Event Teams Book DCC',
     subtitle:
       'In-house Berlin spit production, unbroken cold chain, and an experienced hospitality crew.',
@@ -446,7 +446,7 @@ export const en: TranslationSchema = {
     ],
   },
   culinary: {
-    eyebrow: 'CULINARY ANATOMY',
+    eyebrow: 'Food and sides',
     title: 'Stone-Oven Breads, Signature Sauces & Pairings',
     subtitle:
       'Three precision-crafted pillars — toggle them directly into your live quote.',
@@ -535,7 +535,7 @@ export const en: TranslationSchema = {
     ],
   },
   timeline: {
-    eyebrow: 'OPERATIONS & TIMING',
+    eyebrow: 'Planning and service',
     title: 'Four Disciplined Phases from Briefing to Load-Out',
     subtitle:
       'Predictable B2B execution engineered for agencies, hotels, and large courtyards.',
@@ -601,7 +601,7 @@ export const en: TranslationSchema = {
     ],
   },
   faq: {
-    eyebrow: 'FREQUENTLY ASKED QUESTIONS',
+    eyebrow: 'Common questions',
     title: 'Everything for Your Event Planning',
     subtitle:
       'Clear answers on Halal certification, vegan separation, power requirements, and corporate VAT billing.',

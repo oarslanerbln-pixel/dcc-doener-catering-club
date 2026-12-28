@@ -123,67 +123,32 @@ body {
   background-color: #111413;
 }
 
-/* Prominent Sharp-Cornered Warm-White LED Architectural Buttons */
-.dcc-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3.125rem;
-  padding: 0.75rem 1.85rem;
-  border-radius: 0;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background-color: #F7F6F2;
-  color: #060606;
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  box-shadow:
-    0 0 28px -8px rgba(255, 253, 248, 0.45),
-    0 10px 24px -12px rgba(0, 0, 0, 0.8);
-  transition:
-    background-color 220ms var(--ease-expo-out),
-    transform 220ms var(--ease-expo-out),
-    box-shadow 220ms var(--ease-expo-out);
-  cursor: pointer;
-}
-
-.dcc-btn-primary:hover {
-  background-color: #FFFFFF;
-  box-shadow:
-    0 0 36px -4px rgba(255, 255, 255, 0.6),
-    0 14px 30px -10px rgba(0, 0, 0, 0.85);
-  transform: translateY(-1px);
-}
-
+/* Text actions share the same type, hit area and focus treatment. */
+.outline-action,
+.dcc-btn-primary,
 .dcc-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3.125rem;
-  padding: 0.75rem 1.85rem;
-  border-radius: 0;
-  border: none;
-  background-color: #141716;
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition:
-    background-color 220ms var(--ease-expo-out),
-    color 220ms var(--ease-expo-out),
-    transform 220ms var(--ease-expo-out);
-  cursor: pointer;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: #fff;
+  font: var(--control-font);
+  text-align: center;
+  transition: background-color 150ms, border-color 150ms;
 }
-
-.dcc-btn-secondary:hover {
-  background-color: #1D2320;
-  color: #F2D58B;
-  transform: translateY(-1px);
+.dcc-btn-primary { border-color: #bed6ca; background: rgb(70 108 88 / 20%); }
+.dcc-btn-secondary { border-color: #718078; }
+:is(.outline-action, .dcc-btn-primary, .dcc-btn-secondary):hover {
+  border-color: #c7e9d8;
+  background: rgb(127 164 144 / 18%);
 }
+:is(.outline-action, .dcc-btn-primary, .dcc-btn-secondary) svg { flex-shrink: 0; }
 
 /* Guaranteed Sticky Configurator Grid & Laptop-Safe Summary */
 .dcc-configurator-grid {

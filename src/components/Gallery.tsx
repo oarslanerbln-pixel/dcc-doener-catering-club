@@ -99,13 +99,13 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
       <div className="shell space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2.5">
-            <p className="font-eyebrow text-xs sm:text-[13.5px] font-bold uppercase tracking-[0.20em] text-[#E6C986]">
+            <p className="font-eyebrow text-sm font-bold text-[#E6C986]">
               {t.gallery.eyebrow}
             </p>
             <h2 className="font-monument text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
               {t.gallery.title}
             </h2>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+            <p className="text-base text-[var(--text-secondary)]">
               {t.gallery.subtitle}
             </p>
           </div>
@@ -113,7 +113,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
           <div className="flex items-center gap-2">
             <span
               data-testid="gallery-counter"
-              className="px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-[#F2D58B]"
+              className="px-4 py-2.5 font-mono tabular-nums text-sm font-bold text-[#F2D58B]"
             >
               {activeIndex + 1} {t.gallery.counterSeparator} {total}
             </span>
@@ -157,7 +157,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
           </div>
 
           <div className="relative z-10 flex items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2.5 font-monument text-xs sm:text-[13px] font-bold uppercase tracking-[0.24em] text-white/90 [text-shadow:0_0_16px_rgba(255,255,255,0.35)]">
+            <span className="inline-flex items-center gap-2.5 font-monument text-sm font-bold text-white/90">
               <span className="h-1.5 w-1.5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
               {currentCopy.tag}
             </span>
@@ -194,7 +194,7 @@ export function Gallery({ onApplyPreset }: GalleryProps): React.ReactElement {
               {currentCopy.title}
             </h3>
 
-            <p className="max-w-2xl text-sm sm:text-base md:text-lg text-white/85 font-normal leading-relaxed [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
+            <p className="max-w-2xl text-base md:text-lg text-white/85 font-normal leading-relaxed [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
               {currentCopy.description}
             </p>
 

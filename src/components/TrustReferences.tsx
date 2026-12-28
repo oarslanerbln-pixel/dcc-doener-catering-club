@@ -128,13 +128,13 @@ export function TrustReferences(): React.ReactElement {
       <div className="shell space-y-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
-            <p className="font-eyebrow text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] text-white/75">
+            <p className="font-eyebrow text-sm font-bold text-white/75">
               {copy.eyebrow}
             </p>
             <h2 className="font-monument text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
               {copy.title}
             </h2>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+            <p className="text-base text-[var(--text-secondary)]">
               {copy.subtitle}
             </p>
           </div>
@@ -145,7 +145,7 @@ export function TrustReferences(): React.ReactElement {
                 <div className="font-monument tabular-nums text-lg sm:text-2xl font-extrabold text-white">
                   {m.value}
                 </div>
-                <div className="text-[11px] leading-tight text-[var(--text-muted)]">
+                <div className="text-sm leading-tight text-[var(--text-muted)]">
                   {m.label}
                 </div>
               </div>
@@ -160,7 +160,7 @@ export function TrustReferences(): React.ReactElement {
               className="dcc-lux-card border border-[var(--border-main)] p-5 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-white/70">
+                <span className="font-mono text-sm font-bold text-white/70">
                   {pillar.code}
                 </span>
                 <CheckCircle2 className="h-4 w-4 text-white/85 shrink-0 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]" />
@@ -168,7 +168,7 @@ export function TrustReferences(): React.ReactElement {
               <h3 className="font-monument text-base font-bold text-white leading-snug">
                 {pillar.title}
               </h3>
-              <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 {pillar.detail}
               </p>
             </div>

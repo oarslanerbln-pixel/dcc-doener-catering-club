@@ -7,8 +7,8 @@
   --bg-subtle: #141816;
   --bg-contrast: #FFFFFF;
   --text-primary: #FFFFFF;
-  --text-secondary: #D6CEC2;
-  --text-muted: #A89F91;
+  --text-secondary: #D4DBD6;
+  --text-muted: #ADB7B0;
   --brand-primary: #D4A853;
   --brand-hover: #E6BE6A;
   --brand-accent: #18A974;
@@ -17,7 +17,7 @@
   --border-strong: #262E2B;
   --badge-bg: #111A16;
   --badge-text: #E6BE6A;
-  --control-radius: 0px;
+  --control-radius: 4px;
   --control-fill: transparent;
   --control-border: #ffffffa8;
   --action: #39D69B;
