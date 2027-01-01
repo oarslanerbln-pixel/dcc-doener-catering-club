@@ -24,7 +24,7 @@ import type {
   SetupId,
 } from '../types/catering';
 import type { Locale } from '../types/i18n';
-import { ReceiptSummary } from './ReceiptSummary';
+import { ReceiptSummary, type TaxDisplayMode } from './ReceiptSummary';
 import { SmartPicture } from './SmartPicture';
 
 export interface CalculatorProps {
@@ -38,8 +38,11 @@ export interface CalculatorProps {
 }
 
 const EVENT_TYPES: readonly EventType[] = ['corporate', 'private', 'festival'];
-function grossPrice(net: number, locale: Locale): string {
-  return formatCurrency(roundHalfUp2(net * (1 + VAT_RATE)), locale);
+const QUICK_GUEST_STOPS: readonly number[] = [50, 100, 200, 400];
+
+function displayPrice(net: number, mode: TaxDisplayMode, locale: Locale): string {
+  const value = mode === 'net' ? net : roundHalfUp2(net * (1 + VAT_RATE));
+  return formatCurrency(value, locale);
 }
 
 const PRESET_MENUS = [
@@ -47,18 +50,24 @@ const PRESET_MENUS = [
     id: 'buffet',
     meatId: 'kalb',
     setupId: 'buffet',
+    image: '/media/spit-hackfleisch.png',
+    featured: false,
     extras: { bread_salad: false, drinks: false, dessert: false },
   },
   {
     id: 'live',
     meatId: 'scheiben',
     setupId: 'station',
+    image: '/media/spit-steak-yaprak.png',
+    featured: true,
     extras: { bread_salad: true, drinks: true, dessert: false },
   },
   {
     id: 'seitan',
     meatId: 'vegan',
     setupId: 'buffet',
+    image: '/media/spit-veggie-cheese.png',
+    featured: false,
     extras: { bread_salad: true, drinks: false, dessert: false },
   },
 ] as const;
@@ -72,6 +81,13 @@ const WIZARD_COPY: Record<
     step2Ask: string;
     step3Ask: string;
     back: string;
+    featuredBadge: string;
+    grossToggle: string;
+    netToggle: string;
+    netTaxNote: string;
+    netUnit: string;
+    netTotal: string;
+    presetHints: Record<'buffet' | 'live' | 'seitan', string>;
   }
 > = {
   de: {
@@ -81,6 +97,17 @@ const WIZARD_COPY: Record<
     step2Ask: 'Döner-Auswahl & Aufbau',
     step3Ask: 'Optionale Extras & Ihr Angebot',
     back: 'Zurück',
+    featuredBadge: 'Beliebt für Events',
+    grossToggle: 'Brutto',
+    netToggle: 'Netto',
+    netTaxNote: 'Alle Preise netto zzgl. 19 % MwSt.',
+    netUnit: 'Pro Gast netto',
+    netTotal: 'Gesamt netto',
+    presetHints: {
+      buffet: 'Klassik Döner · Warmes Buffet',
+      live: '100 % Steak-Yaprak · Live-Koch · Pide & Drinks',
+      seitan: 'Gegrillter Käse & 3 Saucen · Buffet · Pide',
+    },
   },
   en: {
     steps: ['Guests & Event', 'Döner & Service', 'Extras & Quote'],
@@ -89,6 +116,17 @@ const WIZARD_COPY: Record<
     step2Ask: 'Döner Selection & Setup',
     step3Ask: 'Optional Extras & Your Quote',
     back: 'Back',
+    featuredBadge: 'Most Popular',
+    grossToggle: 'Gross',
+    netToggle: 'Net',
+    netTaxNote: 'All prices net excl. 19% VAT.',
+    netUnit: 'Per guest net',
+    netTotal: 'Total net',
+    presetHints: {
+      buffet: 'Classic Döner · Warm Buffet',
+      live: '100% Steak Yaprak · Live Chef · Pide & Drinks',
+      seitan: 'Grilled Cheese & 3 Sauces · Buffet · Pide',
+    },
   },
   tr: {
     steps: ['Misafir & Davet', 'Döner & Servis', 'Ekstralar & Teklif'],
@@ -97,6 +135,17 @@ const WIZARD_COPY: Record<
     step2Ask: 'Döner çeşidi ve servis şekli',
     step3Ask: 'İsteğe bağlı ekstralar ve teklifiniz',
     back: 'Geri',
+    featuredBadge: 'En Çok Tercih Edilen',
+    grossToggle: 'KDV Dahil',
+    netToggle: 'Net',
+    netTaxNote: 'Tüm fiyatlar %19 KDV hariç nettir.',
+    netUnit: 'Kişi başı net',
+    netTotal: 'Toplam net',
+    presetHints: {
+      buffet: 'Klasik Döner · Sıcak Büfe',
+      live: '%100 Yaprak Döner · Canlı Kesim · Pide & İçecek',
+      seitan: 'Izgara Peynir & 3 Sos · Büfe · Pide',
+    },
   },
 };
 
@@ -115,6 +164,8 @@ export function Calculator({
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [rawGuests, setRawGuests] = useState(String(input.guests));
+  const [priceMode, setPriceMode] = useState<TaxDisplayMode>('gross');
+  const [manualPriceMode, setManualPriceMode] = useState<boolean>(false);
   const [notice, setNotice] = useState<
     'clampedMinNotice' | 'clampedMaxNotice' | null
   >(null);
@@ -170,6 +221,14 @@ export function Calculator({
 
   const handleSelectEvent = (ev: EventType) => {
     onChangeInput((prev) => ({ ...prev, eventType: ev }));
+    if (!manualPriceMode) {
+      setPriceMode(ev === 'corporate' ? 'net' : 'gross');
+    }
+  };
+
+  const handleManualPriceMode = (mode: TaxDisplayMode) => {
+    setManualPriceMode(true);
+    setPriceMode(mode);
   };
 
   const handleSelectSetup = (setupId: SetupId) => {
@@ -187,6 +246,7 @@ export function Calculator({
   };
 
   const copy = t.calculator;
+  const isNet = priceMode === 'net';
   const discountPct = Math.round(result.discountRate * 100);
   const sliderPct = Math.max(
     0,
@@ -195,15 +255,12 @@ export function Calculator({
 
   return (
     <section id="rechner" className="shell">
-
       <div className="wiz-outer-head">
         <div className="wiz-heading">
           <p className="wiz-eyebrow">{copy.eyebrow}</p>
           <h2>{copy.title}</h2>
           <p className="wiz-subtitle">{copy.subtitle}</p>
         </div>
-
-
       </div>
 
       {/* Main Sage & Charcoal + Antique Gold 3-Step Concierge Card */}
@@ -308,8 +365,20 @@ export function Calculator({
               </div>
             </div>
 
-
+            {/* Tactile Quick Guest Stops + 800+ Enterprise Toggle */}
             <div className="wiz-quick-row">
+              {QUICK_GUEST_STOPS.map((count) => (
+                <button
+                  key={count}
+                  type="button"
+                  className="wiz-pill"
+                  data-testid={`guest-quick-${count}`}
+                  aria-pressed={!input.enterprise800Plus && input.guests === count}
+                  onClick={() => updateGuests(count)}
+                >
+                  {count}
+                </button>
+              ))}
               <button
                 type="button"
                 className="wiz-pill"
@@ -326,7 +395,10 @@ export function Calculator({
             </div>
 
             <div className="wiz-discount-line">
-              <span data-testid="active-discount-badge">
+              <span
+                data-testid="active-discount-badge"
+                className={discountPct > 0 ? 'is-active-discount' : undefined}
+              >
                 {discountPct
                   ? `${guests.activeDiscountPrefix} ${discountPct}%`
                   : guests.tiers.tier5}
@@ -361,7 +433,7 @@ export function Calculator({
           </div>
         )}
 
-        {/* STEP 2: Döner Varieties & Service Setup */}
+        {/* STEP 2: Editorial Signature Menus + Optional Customizer */}
         {step === 2 && (
           <div className="wiz-body wiz-step2" data-testid="wizard-panel-2">
             <div className="wiz-step-intro wiz-step-intro-split">
@@ -371,13 +443,34 @@ export function Calculator({
                 </span>
                 <h3 ref={stepHeading} tabIndex={-1}>{wiz.step2Ask}</h3>
               </div>
-              <span className="wiz-tax-note">{copy.taxNote}</span>
+
+              <div className="wiz-header-tax-controls">
+                <span className="wiz-tax-note">
+                  {isNet ? wiz.netTaxNote : copy.taxNote}
+                </span>
+                <div className="wiz-tax-switch wiz-tax-switch-light" role="group">
+                  <button
+                    type="button"
+                    aria-pressed={!isNet}
+                    onClick={() => handleManualPriceMode('gross')}
+                  >
+                    {wiz.grossToggle}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={isNet}
+                    onClick={() => handleManualPriceMode('net')}
+                  >
+                    {wiz.netToggle}
+                  </button>
+                </div>
+              </div>
             </div>
 
             <fieldset className="wiz-presets" aria-label={copy.menus}>
               <legend className="wiz-presets-label">{copy.menus}</legend>
-              <div className="wiz-presets-row">
-                {PRESET_MENUS.map(({ id, meatId, setupId, extras: presetExtras }) => {
+              <div className="wiz-signature-grid">
+                {PRESET_MENUS.map(({ id, meatId, setupId, image, featured, extras: presetExtras }) => {
                   const menu = { meatId, setupId, extras: presetExtras };
                   const price = calculateCateringQuote({ ...input, ...menu });
                   const selected =
@@ -392,19 +485,44 @@ export function Calculator({
                       type="button"
                       data-testid={'menu-' + id}
                       aria-pressed={selected}
-                      className="wiz-preset-chip"
+                      className={`wiz-signature-card${featured ? ' is-featured' : ''}`}
                       onClick={() => onChangeInput((prev) => ({ ...prev, ...menu }))}
                     >
-                      <span className="wiz-preset-title">{copy[id]}</span>
-                      <span className="wiz-preset-price">
-                        {formatCurrency(price.perGuestGross, locale)}
-                        <small>{spits.perGuestSuffix}</small>
-                      </span>
+                      <div className="wiz-signature-media">
+                        <SmartPicture
+                          src={image}
+                          alt=""
+                          loading="eager"
+                          className="wiz-signature-img"
+                        />
+                        {featured && (
+                          <span className="wiz-signature-badge">
+                            {wiz.featuredBadge}
+                          </span>
+                        )}
+                        <i className="wiz-card-check wiz-signature-check" aria-hidden="true">
+                          {selected ? '✓' : ''}
+                        </i>
+                      </div>
+                      <div className="wiz-signature-body">
+                        <strong className="wiz-signature-title">{copy[id]}</strong>
+                        <small className="wiz-signature-hint">{wiz.presetHints[id]}</small>
+                        <div className="wiz-signature-price">
+                          <strong>
+                            {formatCurrency(
+                              isNet ? price.perGuestNet : price.perGuestGross,
+                              locale
+                            )}
+                          </strong>
+                          <small>{spits.perGuestSuffix}</small>
+                        </div>
+                      </div>
                     </button>
                   );
                 })}
               </div>
             </fieldset>
+
             <details className="wiz-custom">
               <summary>{copy.customize}</summary>
               {result.duoRequiresMinGuests && (
@@ -430,7 +548,7 @@ export function Calculator({
                           ? spits.duoMinBadge
                           : spits.items[meat.id].dietaryTag
                       }
-                      price={grossPrice(price, locale)}
+                      price={displayPrice(price, priceMode, locale)}
                       suffix={spits.perGuestSuffix}
                       selected={input.meatId === meat.id}
                       onSelect={() =>
@@ -454,7 +572,7 @@ export function Calculator({
                     image={setup.image}
                     title={setups.items[setup.id].title}
                     detail={setups.items[setup.id].badge}
-                    price={grossPrice(setup.flatFeeNet, locale)}
+                    price={displayPrice(setup.flatFeeNet, priceMode, locale)}
                     selected={input.setupId === setup.id}
                     onSelect={() => handleSelectSetup(setup.id)}
                   />
@@ -464,7 +582,7 @@ export function Calculator({
           </div>
         )}
 
-        {/* STEP 3: Optional Extras + Full Receipt Summary */}
+        {/* STEP 3: Optional Extras + Dark Luxury Receipt Summary */}
         {step === 3 && (
           <div className="wiz-body wiz-step3" data-testid="wizard-panel-3">
             <div className="wiz-step3-grid">
@@ -474,7 +592,9 @@ export function Calculator({
                     {wiz.stepPrefix} 03 / 03
                   </span>
                   <h3 ref={stepHeading} tabIndex={-1}>{wiz.step3Ask}</h3>
-                  <p className="wiz-extras-sub">{extras.subtitle} {copy.taxNote}</p>
+                  <p className="wiz-extras-sub">
+                    {extras.subtitle} {isNet ? wiz.netTaxNote : copy.taxNote}
+                  </p>
                 </div>
 
                 <div className="wiz-extras-list">
@@ -484,7 +604,7 @@ export function Calculator({
                       testId={'extra-' + extra.id}
                       title={extras.items[extra.id].title}
                       detail={extras.items[extra.id].spec}
-                      price={`+${grossPrice(extra.pricePerGuest, locale)}`}
+                      price={`+${displayPrice(extra.pricePerGuest, priceMode, locale)}`}
                       suffix={spits.perGuestSuffix}
                       selected={input.extras[extra.id]}
                       onSelect={() => handleToggleExtra(extra.id)}
@@ -498,6 +618,8 @@ export function Calculator({
                 quoteId={quoteId}
                 input={input}
                 result={result}
+                priceMode={priceMode}
+                onChangePriceMode={handleManualPriceMode}
                 onOpenModal={onOpenModal}
                 onDirectWhatsApp={onDirectWhatsApp}
               />
@@ -513,15 +635,27 @@ export function Calculator({
           {step < 3 ? (
             <div className="wiz-footer-price" aria-live="polite">
               <div className="wiz-footer-unit">
-                <strong>{formatCurrency(result.perGuestGross, locale)}</strong>
-                <span>{copy.grossUnit}</span>
+                <strong>
+                  {formatCurrency(
+                    isNet ? result.perGuestNet : result.perGuestGross,
+                    locale
+                  )}
+                </strong>
+                <span>{isNet ? wiz.netUnit : copy.grossUnit}</span>
               </div>
               <div className="wiz-footer-total">
                 <span>
-                  {result.enterprise800Plus ? copy.estimate : copy.grossTotal}:{' '}
+                  {result.enterprise800Plus
+                    ? copy.estimate
+                    : isNet
+                      ? wiz.netTotal
+                      : copy.grossTotal}:{' '}
                 </span>
-                <strong data-testid="summary-gross">
-                  {formatCurrency(result.totalGross, locale)}
+                <strong data-testid={isNet ? 'summary-net-footer' : 'summary-gross'}>
+                  {formatCurrency(
+                    isNet ? result.subtotalNet : result.totalGross,
+                    locale
+                  )}
                 </strong>
               </div>
             </div>

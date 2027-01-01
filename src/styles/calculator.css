@@ -115,6 +115,197 @@ main h2 + p {
   color: #C3D0C8;
 }
 
+/* Tax Mode Segmented Switch (Brutto | Netto) */
+.wiz-header-tax-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.wiz-tax-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 2px;
+}
+
+.wiz-tax-switch button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #AEBDB4;
+  font: 600 12px/1 var(--font-sans);
+  white-space: nowrap;
+  transition: background-color 140ms, color 140ms;
+}
+
+.wiz-tax-switch button:hover {
+  color: #FFFFFF;
+}
+
+.wiz-tax-switch button[aria-pressed="true"] {
+  background: #D4A853;
+  color: #141A17;
+  font-weight: 700;
+}
+
+.wiz-tax-switch-light {
+  background: #E4ECE5;
+  border-color: #C7D6CA;
+}
+
+.wiz-tax-switch-light button {
+  color: #465B50;
+}
+
+.wiz-tax-switch-light button:hover {
+  color: #1C2420;
+}
+
+.wiz-tax-switch-light button[aria-pressed="true"] {
+  background: #1C2420;
+  color: #E6BE6A;
+}
+
+/* Step 2 Editorial Visual Signature Menu Cards */
+.wiz-signature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wiz-signature-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #D3E0D6;
+  color: #1C2420;
+  transition: border-color 160ms var(--ease-expo-out), transform 160ms var(--ease-expo-out), box-shadow 160ms var(--ease-expo-out);
+}
+
+.wiz-signature-card:hover {
+  border-color: #4A7C64;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px rgba(28, 36, 32, 0.3);
+}
+
+.wiz-signature-card.is-featured {
+  border-color: rgba(201, 157, 68, 0.72);
+}
+
+.wiz-signature-card[aria-pressed="true"] {
+  background: #161D19;
+  border-color: #C99D44;
+  color: #FFFFFF;
+  box-shadow: 0 16px 32px -14px rgba(20, 26, 23, 0.65);
+}
+
+.wiz-signature-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1A221E;
+  overflow: hidden;
+}
+
+.wiz-signature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wiz-signature-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(20, 26, 23, 0.88);
+  border: 1px solid rgba(212, 168, 83, 0.7);
+  color: #F0CA7A;
+  font: 700 11px/1.2 var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.wiz-signature-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.wiz-signature-card[aria-pressed="true"] .wiz-signature-check {
+  background: #C99D44;
+  border-color: #C99D44;
+  color: #141A17;
+}
+
+.wiz-signature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  flex: 1;
+}
+
+.wiz-signature-title {
+  font: 700 15px/1.25 var(--font-monument);
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.wiz-signature-hint {
+  font: 400 var(--type-caption)/1.4 var(--font-sans);
+  color: #54665C;
+}
+
+.wiz-signature-card[aria-pressed="true"] .wiz-signature-hint {
+  color: #BAC9C0;
+}
+
+.wiz-signature-price {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.wiz-signature-price strong {
+  font: 800 19px/1 var(--font-monument);
+  font-variant-numeric: tabular-nums;
+  color: #214B35;
+}
+
+.wiz-signature-card[aria-pressed="true"] .wiz-signature-price strong {
+  color: #E6BE6A;
+}
+
+.wiz-signature-price small {
+  font: 500 var(--type-caption)/1 var(--font-sans);
+  color: #5C6E64;
+}
+
+.wiz-signature-card[aria-pressed="true"] .wiz-signature-price small {
+  color: #A9B9B0;
+}
+
+.wiz-discount-line span.is-active-discount {
+  background: rgba(43, 196, 138, 0.14);
+  border-color: rgba(43, 196, 138, 0.45);
+  color: #175C41;
+}
+
 /* Main Sage & Charcoal + Antique Gold Studio Card */
 .wiz-shell {
   position: relative;
@@ -664,48 +855,77 @@ main h2 + p {
   margin-top: 16px;
 }
 
-/* Step 3 Receipt Summary Card (Crisp White + Gold Accents) */
+/* Step 3 Calm Extras (Light-Tactile Active State so Dark Luxury Receipt Dominates Visual Focus) */
+.wiz-step3 .wiz-card[aria-pressed="true"] {
+  background: #E2ECE5;
+  border-color: #3D6E56;
+  color: #16211C;
+  box-shadow: 0 8px 20px -14px rgba(28, 36, 32, 0.25);
+}
+
+.wiz-step3 .wiz-card[aria-pressed="true"] .wiz-card-detail {
+  color: #42594D;
+}
+
+.wiz-step3 .wiz-card[aria-pressed="true"] .wiz-card-price {
+  color: #1E4D36;
+}
+
+.wiz-step3 .wiz-card[aria-pressed="true"] .wiz-card-suffix {
+  color: #4C6357;
+}
+
+.wiz-step3 .wiz-card[aria-pressed="true"] .wiz-card-check {
+  background: #1C2420;
+  border-color: #C99D44;
+  color: #E6BE6A;
+}
+
+/* Step 3 Dark Obsidian-Charcoal Atelier Receipt Summary Card */
 .wiz-summary {
   position: relative;
-  background: #FFFFFF;
-  color: #1C2420;
-  border: 1.5px solid #D1DDD3;
+  background: #141A17;
+  color: #F4F6F4;
+  border: 1px solid #2A352F;
   border-radius: 16px;
-  padding: 20px 22px;
+  padding: 22px 24px;
   font-size: 13px;
   overflow: hidden;
-  box-shadow: 0 12px 30px -16px rgba(28, 36, 32, 0.22);
+  box-shadow: 0 22px 44px -20px rgba(10, 14, 12, 0.65);
 }
 
 .wiz-summary::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, #C99D44 0%, #4A7C64 100%);
+  height: 2.5px;
+  background: linear-gradient(90deg, #D4A853 0%, #E6BE6A 50%, #2BC48A 100%);
 }
 
 .wiz-summary-topline {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .wiz-summary-eyebrow {
-  font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #476151;
+  display: block;
+  font: 700 var(--type-caption)/1.35 var(--font-sans);
+  color: #E6BE6A;
 }
 
 .wiz-summary-ref {
-  font: 400 var(--type-caption)/1.4 var(--font-sans);
-  color: #6B7C73;
+  display: block;
+  margin-top: 2px;
+  font: 400 12px/1.35 var(--font-mono);
+  color: #8E9E95;
 }
 
 .wiz-summary-hero {
-  padding-bottom: 14px;
-  border-bottom: 1px solid #E3EBE4;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .wiz-summary-unit-row {
@@ -716,115 +936,112 @@ main h2 + p {
 }
 
 .wiz-summary-unit {
-  font: 800 clamp(30px, 2.7vw, 40px)/1.05 var(--font-monument);
+  font: 800 clamp(32px, 2.8vw, 42px)/1.02 var(--font-monument);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: #1C2420;
+  color: #FFFFFF;
 }
 
 .wiz-summary-unit-label {
   font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #4A7C64;
+  color: #73E8BA;
 }
 
 .wiz-summary-total-row {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: 10px;
-  background: #F4F7F4;
-  border: 1px solid #DCE5DD;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 168, 83, 0.28);
   font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #4B5C53;
+  color: #D2DCD6;
 }
 
 .wiz-summary-total-row strong {
-  font: 800 15px/1.2 var(--font-mono);
+  font: 800 16px/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: #294d37;
+  color: #F2CB76;
+}
+
+.wiz-summary-sub-gross {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+  font: 500 12.5px/1.4 var(--font-sans);
+  color: #9FB0A6;
+}
+
+.wiz-summary-sub-gross strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: #D8E2DC;
 }
 
 .wiz-summary-banner {
-  margin: 10px 0 0;
-  padding: 8px 10px;
+  margin: 12px 0 0;
+  padding: 9px 12px;
   border-radius: 8px;
-  background: rgba(201, 157, 68, 0.14);
-  border-left: 3px solid #C99D44;
+  background: rgba(212, 168, 83, 0.14);
+  border-left: 3px solid #D4A853;
   font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #5C4210;
+  color: #F4D896;
 }
 
 .wiz-summary-specs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 12px;
+  gap: 12px 14px;
   padding-block: 14px;
-  border-bottom: 1px solid #E3EBE4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .wiz-summary-specs small {
   display: block;
-  font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #6B7C73;
+  font: 600 11.5px/1.35 var(--font-sans);
+  color: #95A59C;
   margin-bottom: 2px;
 }
 
 .wiz-summary-specs strong {
   display: block;
   font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #1C2420;
-}
-
-.wiz-summary-ledger {
-  display: grid;
-  gap: 6px;
-  margin: 12px 0 8px;
-}
-
-.wiz-summary-ledger > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.wiz-summary-ledger dt {
-  color: #56685E;
-  font: 400 var(--type-caption)/1.4 var(--font-sans);
-}
-
-.wiz-summary-ledger dd {
-  margin: 0;
-  font: 600 var(--type-caption)/1.4 var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  color: #1C2420;
+  color: #F5F7F5;
 }
 
 .wiz-summary-details {
-  margin-bottom: 12px;
+  margin-block: 12px 14px;
 }
 
 .wiz-summary-details summary {
   cursor: pointer;
   font: 600 var(--type-caption)/1.4 var(--font-sans);
-  color: #5A6C62;
+  color: #B4C3BA;
   padding-block: 4px;
+}
+
+.wiz-summary-details summary:hover {
+  color: #FFFFFF;
 }
 
 .wiz-summary-positions {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 5px 12px;
-  margin: 6px 0 2px;
-  padding-top: 6px;
-  border-top: 1px dashed #D3DFD5;
+  gap: 6px 12px;
+  margin: 8px 0 2px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
   font-size: var(--type-caption);
 }
 
 .wiz-summary-positions dt {
-  color: #5C6E64;
+  color: #9EB0A6;
 }
 
 .wiz-summary-positions dd {
@@ -832,13 +1049,19 @@ main h2 + p {
   text-align: right;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: #1C2420;
+  color: #F2F5F3;
+}
+
+.wiz-summary-positions .wiz-pos-sep {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .wiz-summary-actions {
   display: grid;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 9px;
+  margin-top: 12px;
 }
 
 .wiz-cta-primary {
@@ -847,18 +1070,19 @@ main h2 + p {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   padding: 0 18px;
-  border-radius: var(--control-radius);
-  background: #1C2420;
-  border: 1.5px solid #52735f;
-  color: #ffffff;
-  font: var(--control-font);
-  transition: transform 160ms, background-color 160ms;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #E6BE6A 0%, #D4A853 100%);
+  border: 1px solid #F2D28B;
+  color: #111714;
+  font: 700 15px/1 var(--font-sans);
+  box-shadow: 0 10px 24px -12px rgba(212, 168, 83, 0.55);
+  transition: transform 150ms, filter 150ms;
 }
 
 .wiz-cta-primary:hover {
-  background: #26322C;
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -870,17 +1094,34 @@ main h2 + p {
   width: 100%;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: var(--control-radius);
-  background: #EFF5F1;
-  border: 1.5px solid #4A7C64;
-  color: #1F4D39;
+  border-radius: 6px;
+  background: rgba(43, 196, 138, 0.1);
+  border: 1px solid rgba(43, 196, 138, 0.45);
+  color: #8CF0C9;
   font: 600 var(--type-caption)/1.4 var(--font-sans);
-  transition: background-color 160ms, color 160ms;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
 }
 
 .wiz-cta-whatsapp:hover {
-  background: #4A7C64;
-  color: #FFFFFF;
+  background: #2BC48A;
+  border-color: #2BC48A;
+  color: #0E1713;
+}
+
+.wiz-summary-reassurance {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 500 12px/1.4 var(--font-sans);
+  color: #9BB0A5;
+  text-align: center;
+}
+
+.wiz-summary-reassurance svg {
+  color: #2BC48A;
+  flex: none;
 }
 
 /* Persistent Bottom Price & Navigation Bar */
@@ -984,6 +1225,7 @@ main h2 + p {
 /* Responsive Tablet & Mobile */
 @media (max-width: 959px) {
   .wiz-three-grid,
+  .wiz-signature-grid,
   .wiz-step3-grid {
     grid-template-columns: 1fr;
   }
