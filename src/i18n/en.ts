@@ -78,12 +78,12 @@ export const en: TranslationSchema = {
   calculator: {
     eyebrow: 'Catering calculator',
     title: 'Estimate your catering cost',
-    subtitle: 'Enter your guest count, pick your döner & service format, and see the complete price incl. flatbread, salad & sauces.',
+    subtitle: 'Enter your guest count, pick your döner & setup format, and see the estimate incl. flatbread, salad & sauces.',
     menus: 'Quick presets',
     buffet: 'Classic · Warm Buffet',
     buffetDetail: 'Traditional Berlin döner incl. flatbread, salad & sauces in chafing warmers.',
     live: 'Steak Yaprak · Live-Station',
-    liveDetail: '100% sliced beef carved fresh on site by our Master Carver.',
+    liveDetail: '100% sliced beef for fresh live carving on site.',
     seitan: 'Veggie Grilled Cheese · Buffet',
     seitanDetail: 'Freshly made with grilled halloumi, white cheese, veggies & 3 sauces.',
     customize: 'Customize individually',
@@ -190,23 +190,23 @@ export const en: TranslationSchema = {
       },
       setups: {
         index: '03',
-        title: 'Service & Setup Format',
+        title: 'Equipment & Setup Format',
         subtitle:
-          'Pick the right operational setup for your venue — from drop-off warm buffet to a live carving chef or autonomous foodtruck.',
-        flatFeeLabel: 'One-time flat fee incl. setup & teardown',
+          'Pick the right equipment setup for your venue — on-site service staff is quoted separately based on event duration.',
+        flatFeeLabel: 'Equipment, delivery & setup fee',
         items: {
           station: {
-            badge: 'Indoor & Outdoor · With Chef',
-            title: 'Live-Station + Master Carver',
-            spec: 'Our Master Carver slices live off the spit for 2–3 hours before your guests (approx. 3 × 2 m space, 2 × standard 230V outlets).',
+            badge: 'Indoor & Outdoor · Live Carving',
+            title: 'Live-Station (Indoor & Outdoor)',
+            spec: 'Modular stainless-steel & brass rotisserie station for live carving (approx. 3 × 2 m space, 2 × 230V outlets, staff billed separately).',
           },
           truck: {
             badge: 'Outdoor · Self-Contained',
-            title: 'Event-Trailer (Foodtruck + Crew)',
-            spec: 'Matte-black catering trailer with a 2–3 person crew for courtyards & festivals (5 × 2.5 m access, zero power/water hookup required).',
+            title: 'Event-Trailer (Foodtruck)',
+            spec: 'Matte-black catering trailer for courtyards & festivals (5 × 2.5 m access, zero power/water needed, service staff billed separately).',
           },
           buffet: {
-            badge: 'Drop-Off & Setup · No Chef',
+            badge: 'Drop-Off & Setup · Self-Service',
             title: 'Warm Buffet (Self-Service)',
             spec: 'Freshly carved portions delivered and set up in professional chafing warmers, collected after your event (approx. 2 × 1.5 m table space).',
           },
@@ -994,6 +994,6 @@ export const en: TranslationSchema = {
     ustIdLine: 'VAT ID',
     notesLine: 'Notes',
     closingLine:
-      'Generated via DCC Catering Calculator (Berlin) — non-binding estimate.',
+      'Generated via DCC Catering Calculator (Berlin) — non-binding estimate (excl. on-site service staff by event duration).',
   },
 };

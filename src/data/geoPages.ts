@@ -57,7 +57,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Ob Innenstadt-Büro, Hotelballsaal, privater Garten oder offener Festivalhof: Wir liefern täglich frisch gesteckte Halal-Dönerspieße inklusive Steinofenbrot, Salatbar und Saucen.',
         highlights: [
           '30 bis 800+ Gäste · Automatischer Mengenrabatt (5 % / 10 % / 15 %)',
-          'Warmes Buffet (150 €), Live-Station + Meister (390 €) oder Event-Trailer (650 €)',
+          'Warmes Buffet (150 €), Live-Station (390 €) oder Event-Trailer (650 €) · Personal nach Dauer separat',
           'Immer inkl. Steinofenbrot, Dürüm, Salatbar & 3 hausgemachten Saucen',
         ],
         qa: [
@@ -82,7 +82,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'From central Berlin offices and hotel ballrooms to private gardens and open courtyards: we craft fresh daily Halal spits complete with stone-oven flatbread, salad bar, and house sauces.',
         highlights: [
           '30 to 800+ guests · Automatic volume discounts (5% / 10% / 15%)',
-          'Warm Buffet (€150), Live-Station + Carver (€390), or Event-Trailer (€650)',
+          'Warm Buffet (€150), Live-Station (€390), or Event-Trailer (€650) · staff billed by duration',
           'Flatbread, wraps, crisp salad bar & 3 house sauces always included',
         ],
         qa: [
@@ -107,7 +107,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Şehir merkezi ofislerinden 5 yıldızlı otel balo salonlarına, özel bahçelerden açık hava avlularına kadar günlük taze hazırlanan Helal dönerleri ekmek, salata barı ve soslarıyla sunuyoruz.',
         highlights: [
           '30’dan 800+ misafire · Otomatik hacim indirimi (%5 / %10 / %15)',
-          'Sıcak Büfe (150 €), Live-Station + Usta (390 €) veya Event-Trailer (650 €)',
+          'Sıcak Büfe (150 €), Live-Station (390 €) veya Event-Trailer (650 €) · personel süreye göre eklenir',
           'Taş fırın ekmeği, dürüm, salata barı ve 3 ev yapımı sos fiyata dahil',
         ],
         qa: [
@@ -409,13 +409,13 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Kein Einkaufsstress und kein Abwasch: Ab 30 Gästen bringen wir frischen Berliner Klassik-Döner, Steak Yaprak, Hähnchen oder Veggie-Grillkäse inklusive Brot, Salatbar & Saucen direkt in Ihren Garten.',
         highlights: [
           'Schon ab 30 Gästen buchbar — inkl. Steinofenbrot, Salatbar & 3 Saucen',
-          'Warmes Buffet (150 €) oder Live-Station mit Meister (390 €) für Garten & Hof',
-          'Kompletter Service inkl. Lieferung, Aufbau & sauberer Abholung',
+          'Warmes Buffet (150 €) oder Live-Station (390 €) für Garten & Hof',
+          'Lieferung, Technik-Aufbau & saubere Abholung (Servicepersonal optional nach Dauer)',
         ],
         qa: [
           {
             q: 'Ab wie vielen Gästen kann man DCC für einen privaten Geburtstag buchen?',
-            a: 'Bereits ab 30 Gästen. Im Online-Rechner sehen Sie sofort den genauen Preis pro Person inklusive Service und 19 % MwSt.',
+            a: 'Bereits ab 30 Gästen. Im Online-Rechner sehen Sie sofort den Preis pro Person inklusive Steinofenbrot, Salatbar, Saucen und 19 % MwSt. (Servicepersonal vor Ort wird bei Bedarf nach Einsatzdauer ergänzt).',
           },
           {
             q: 'Wie viel Platz braucht der Aufbau im eigenen Garten?',
@@ -434,13 +434,13 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Zero shopping stress and zero cleanup: starting from 30 guests, we bring fresh Berlin Classic, Steak Yaprak, Chicken, or Vegetarian Cheese Döner straight to your terrace or garden.',
         highlights: [
           'Bookable from just 30 guests — flatbread, salad bar & 3 sauces included',
-          'Warm Buffet (€150) or Live-Station with Carver (€390) for private gardens',
-          'Full turnkey service with delivery, setup & spotless cleanup',
+          'Warm Buffet (€150) or Live-Station (€390) for private gardens',
+          'Includes delivery, equipment setup & cleanup (on-site service staff optional by duration)',
         ],
         qa: [
           {
             q: 'What is the minimum guest count for a private birthday party?',
-            a: 'Just 30 guests. Our online calculator shows the exact per-person price including service and 19% VAT immediately.',
+            a: 'Just 30 guests. Our online calculator shows the per-person price including flatbread, salad bar, sauces, and 19% VAT immediately (on-site service staff quoted separately if needed).',
           },
           {
             q: 'How much space is needed in a private garden or terrace?',
@@ -459,13 +459,13 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Alışveriş, ızgara ve bulaşık derdi olmadan: 30 kişiden itibaren Klasik Berlin Döneri, Steak Yaprak, Tavuk veya Vejetaryen Peynirli Döneri doğrudan bahçenize veya terasınıza getiriyoruz.',
         highlights: [
           '30 kişiden itibaren rezervasyon — taş fırın ekmeği, salata & 3 sos dahil',
-          'Bahçe ve teraslar için Sıcak Büfe (150 €) veya Canlı İstasyon + Usta (390 €)',
-          'Teslimat, kurulum ve temiz toplama dahil eksiksiz hizmet',
+          'Bahçe ve teraslar için Sıcak Büfe (150 €) veya Canlı İstasyon (390 €)',
+          'Teslimat, ekipman kurulumu ve toplama dahil (yerinde servis personeli süreye göre ayrıca eklenir)',
         ],
         qa: [
           {
             q: 'Özel doğum günü için minimum kaç kişi gerekiyor?',
-            a: '30 kişiden itibaren rezervasyon alıyoruz. Hesaplayıcıda servis ve %19 KDV dahil kişi başı net tutarı anında görebilirsiniz.',
+            a: '30 kişiden itibaren rezervasyon alıyoruz. Hesaplayıcıda ekmek, salata, soslar ve %19 KDV dahil kişi başı tutarı anında görebilirsiniz (servis personeli talebe ve süreye göre ayrıca hesaplanır).',
           },
           {
             q: 'Ev bahçesinde veya terasta ne kadar alan gerekir?',
@@ -498,12 +498,12 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         highlights: [
           'Autarker Outdoor-Betrieb inkl. aktiver HACCP-Kühlung im Trailer',
           '150+ Portionen pro Stunde · ideal für 80 bis 800+ Gäste ohne lange Schlangen',
-          'Trailer-Pauschale 650 € netto (773,50 € brutto) inkl. 2–3-köpfiger Crew & Auf-/Abbau',
+          'Trailer-Pauschale 650 € netto (773,50 € brutto) inkl. Anfahrt Berlin, Auf- & Abbau (Servicepersonal separat nach Dauer)',
         ],
         qa: [
           {
             q: 'Was kostet es, den Döner Foodtruck / Event-Trailer in Berlin zu mieten?',
-            a: 'Die Trailer-Pauschale inklusive 2–3-köpfiger Crew, Auf- und Abbau beträgt 650 € netto (773,50 € inkl. 19 % MwSt.), zuzüglich des gewählten Döner-Menüs pro Gast (ab 15,50 € netto inkl. Brot, Salat & Saucen) mit Mengenrabatt ab 100 Gästen.',
+            a: 'Die Trailer-Pauschale für Fahrzeug, Technik sowie Auf- und Abbau beträgt 650 € netto (773,50 € inkl. 19 % MwSt.), zuzüglich Döner-Menü pro Gast (ab 15,50 € netto inkl. Brot, Salat & Saucen) und Servicepersonal je nach Einsatzdauer.',
           },
           {
             q: 'Welche Stellfläche benötigt der Event-Trailer vor Ort?',
@@ -527,12 +527,12 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         highlights: [
           'Self-contained outdoor setup with active HACCP onboard refrigeration',
           '150+ portions per hour — built for 80 to 800+ guests without queues',
-          'Flat trailer & crew fee €650 net (€773.50 incl. VAT) including setup & teardown',
+          'Flat trailer equipment fee €650 net (€773.50 incl. VAT) incl. setup & teardown (service staff billed by duration)',
         ],
         qa: [
           {
             q: 'How much does it cost to rent the Döner Event-Trailer in Berlin?',
-            a: 'The flat trailer fee including a 2–3 person crew, setup, and teardown is €650 net (€773.50 gross), plus your chosen döner menu per guest (from €15.50 net incl. flatbread, salad & sauces) with automatic volume discounts from 100 guests.',
+            a: 'The flat trailer fee covering vehicle, equipment, setup, and teardown is €650 net (€773.50 gross), plus your chosen döner menu per guest (from €15.50 net incl. flatbread, salad & sauces) and on-site service staff according to event duration.',
           },
           {
             q: 'How much outdoor space does the Event-Trailer require?',
@@ -556,12 +556,12 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         highlights: [
           'Araç içi aktif HACCP soğutma ile tamamen otonom açık hava operasyonu',
           'Saatte 150+ porsiyon hız — 80’den 800+ misafire kuyruksuz servis',
-          '2–3 kişilik ekip, kurulum ve toplama dahil sabit 650 € net (773,50 € KDV dahil)',
+          'Araç kurulum ve toplama bedeli sabit 650 € net (773,50 € KDV dahil · servis personeli süreye göre ayrıca eklenir)',
         ],
         qa: [
           {
             q: 'Berlin’de Döner Event-Trailer kiralama ücreti ne kadar?',
-            a: '2–3 kişilik servis ekibi, kurulum ve toplama dahil sabit araç ücreti 650 € net (KDV dahil 773,50 €), buna ek olarak ekmek, salata ve soslar dahil kişi başı döner menüsü (15,50 € netten itibaren) ve 100+ kişide hacim indirimi uygulanır.',
+            a: 'Araç, ekipman, kurulum ve toplama bedeli sabit 650 € net (KDV dahil 773,50 €); buna ek olarak ekmek, salata ve soslar dahil kişi başı döner menüsü (15,50 € netten itibaren) ve etkinlik süresine göre servis personeli ücreti hesaplanır.',
           },
           {
             q: 'Event-Trailer kurulumu için ne kadar alan gerekiyor?',

@@ -109,6 +109,7 @@ const WIZARD_COPY: Record<
     setupSectionTitle: string;
     setupSectionHint: string;
     setupOnceSuffix: string;
+    setupStaffNote: string;
     setupSpecs: Record<SetupId, SetupComparisonSpec>;
     step3IncludedTitle: string;
     step3IncludedItems: [string, string, string];
@@ -116,10 +117,10 @@ const WIZARD_COPY: Record<
   }
 > = {
   de: {
-    steps: ['Gäste & Anlass', 'Döner & Service', 'Extras & Angebot'],
+    steps: ['Gäste & Anlass', 'Döner & Aufbau', 'Extras & Angebot'],
     stepPrefix: 'Schritt',
     step1Ask: 'Wie viele Gäste erwarten Sie?',
-    step2Ask: 'Döner-Auswahl & Service-Format',
+    step2Ask: 'Döner-Auswahl & Aufbauformat',
     step3Ask: 'Inklusivleistungen & Optionale Extras',
     back: 'Zurück',
     featuredBadge: 'Beliebt',
@@ -131,50 +132,52 @@ const WIZARD_COPY: Record<
     quickPresetsLabel: 'Schnellwahl-Kombinationen:',
     includedBannerStrong: 'In jedem Döner-Preis inklusive:',
     includedBannerText:
-      'Frisches Steinofen-Fladenbrot & Dürüm · Knackige Salatbar · 3 hausgemachte Saucen · Servietten & Geschirr · Auf- & Abbau.',
+      'Frisches Steinofen-Fladenbrot & Dürüm · Knackige Salatbar · 3 hausgemachte Saucen · Servietten & Einweggeschirr · Lieferung, Auf- & Abbau.',
     spitSectionTitle: '1. Döner-Sorte wählen',
     veggieMixNote:
       'Gemischte Gruppe? Bei jedem Fleisch-Döner können Sie im Angebot kostenfrei einen vegetarischen Anteil (z. B. 15 % Veggie) angeben — wir bereiten diese Portionen separat zu.',
-    setupSectionTitle: '2. Service- & Aufbauformat wählen',
-    setupSectionHint: 'Einmalige Event-Pauschale inkl. Anfahrt in Berlin, Auf- & Abbau',
-    setupOnceSuffix: 'einmalig',
+    setupSectionTitle: '2. Aufbau- & Technikformat wählen',
+    setupSectionHint: 'Technik-, Liefer- & Aufbau-Pauschale (Servicepersonal separat nach Einsatzdauer)',
+    setupOnceSuffix: 'Aufbau-Pauschale',
+    setupStaffNote:
+      'Hinweis zu Personal & Ausgabe: Servicekräfte und Grillmeister vor Ort sind nicht in der Technik-Pauschale enthalten und werden je nach Einsatzdauer & Gästezahl transparent im Angebot ausgewiesen.',
     setupSpecs: {
       buffet: {
-        tagline: 'Lieferung & Aufbau · Selbstbedienung',
+        tagline: 'Wärmebehälter-Setup · Selbstbedienung',
         serviceLine:
-          'Ohne Koch vor Ort: Frisch geschnitten in Profi-Wärmebehältern aufgebaut, Abholung nach dem Event.',
+          'Fertig geschnitten in Profi-Wärmebehältern angeliefert, aufgebaut und nach dem Event wieder abgeholt (ohne Personal vor Ort).',
         guestsLine: 'Ideal für 30–100 Gäste (Büro-Lunch, Meeting, Geburtstag zu Hause)',
         techLine: 'Ca. 2 × 1,5 m Tisch-/Stellfläche · Kein Starkstrom nötig',
       },
       station: {
         popularBadge: 'Meistgebucht',
-        tagline: 'Live-Anschnitt am Spieß · Indoor & Outdoor',
+        tagline: 'Mobile Grillstation · Indoor & Outdoor',
         serviceLine:
-          'Inkl. Döner-Meister (2–3 Std. Ausgabe): Frisch vom Spieß vor Ihren Gästen geschnitten & nach Wunsch belegt.',
+          'Modulare Edelstahl- & Messing-Station für frischen Live-Anschnitt am Spieß vor Ihren Gästen (Servicepersonal separat nach Dauer).',
         guestsLine: 'Ideal für 40–300 Gäste (Firmenfeier, Hochzeit, Hotel & Garten)',
         techLine: 'Ca. 3 × 2 m Fläche (aufzugtauglich) · 2 × normale 230V-Steckdose',
       },
       truck: {
         tagline: 'Mattschwarzer Foodtruck · Komplett autark',
         serviceLine:
-          'Inkl. 2–3-köpfiger Crew (2–3 Std. Ausgabe): Bis zu 150+ Portionen/Std. direkt aus dem Event-Trailer.',
+          'Autarker Catering-Trailer mit Hochleistungs-Grill- & Kühltechnik für bis zu 150+ Portionen/Std. (Servicepersonal separat nach Dauer).',
         guestsLine: 'Ideal für 80–800+ Gäste (Sommerfest, Firmenhof, Festival & Filmset)',
         techLine: 'Ca. 5 × 2,5 m Zufahrt im Freien · Kein Strom- oder Wasseranschluss nötig',
       },
     },
-    step3IncludedTitle: 'Bereits in Ihrem Grundpreis enthalten',
+    step3IncludedTitle: 'Bereits im Döner- & Aufbaupreis enthalten',
     step3IncludedItems: [
       'Frisches Steinofen-Fladenbrot & Dürüm-Wraps für alle Gäste',
       'Knackige Salatbar (Rotkohl, Eisberg, Tomate, Gurke, Zwiebel) & 3 hausgemachte Saucen',
-      'Servietten, Einweggeschirr sowie Berliner Anfahrt, Auf- & Abbau',
+      'Servietten, Einweggeschirr sowie Berliner Lieferung, Technik-Aufbau & Abbau (Servicepersonal nach Dauer separat)',
     ],
     step3OptionalLabel: 'Optionale Zusatzpakete pro Gast (frei wählbar)',
   },
   en: {
-    steps: ['Guests & Event', 'Döner & Service', 'Extras & Quote'],
+    steps: ['Guests & Event', 'Döner & Setup', 'Extras & Quote'],
     stepPrefix: 'Step',
     step1Ask: 'How many guests are you hosting?',
-    step2Ask: 'Döner Selection & Service Format',
+    step2Ask: 'Döner Selection & Setup Format',
     step3Ask: 'Included Standards & Optional Extras',
     back: 'Back',
     featuredBadge: 'Popular',
@@ -186,50 +189,52 @@ const WIZARD_COPY: Record<
     quickPresetsLabel: 'Quick-start combinations:',
     includedBannerStrong: 'Included with every döner:',
     includedBannerText:
-      'Fresh stone-oven flatbread & wraps · Crisp salad bar · 3 house sauces · Napkins & tableware · Setup & cleanup.',
+      'Fresh stone-oven flatbread & wraps · Crisp salad bar · 3 house sauces · Napkins & tableware · Equipment delivery, setup & teardown.',
     spitSectionTitle: '1. Choose Your Döner Variety',
     veggieMixNote:
       'Mixed group? With any meat selection you can specify a vegetarian share in your quote notes (e.g. 15% veggie) at no extra surcharge — prepared on separate surfaces.',
-    setupSectionTitle: '2. Choose Your Service & Setup Format',
-    setupSectionHint: 'One-time flat event fee incl. Berlin delivery, setup & teardown',
-    setupOnceSuffix: 'one-time',
+    setupSectionTitle: '2. Choose Your Equipment & Setup Format',
+    setupSectionHint: 'Equipment, delivery & setup fee (on-site service staff billed separately by duration)',
+    setupOnceSuffix: 'setup fee',
+    setupStaffNote:
+      'Service staff note: On-site carving chefs and service staff are not included in the equipment fee and are quoted transparently based on event duration and guest count.',
     setupSpecs: {
       buffet: {
-        tagline: 'Drop-Off & Setup · Self-Service Buffet',
+        tagline: 'Chafing Warmer Setup · Self-Service Buffet',
         serviceLine:
-          'No chef on site: freshly carved portions set up in professional chafing warmers, collected after your event.',
+          'Freshly carved portions delivered and set up in professional chafing warmers, collected after your event (no staff on site).',
         guestsLine: 'Best for 30–100 guests (office lunch, team meeting, home birthday)',
         techLine: 'Approx. 2 × 1.5 m table/floor space · No heavy power needed',
       },
       station: {
         popularBadge: 'Most Booked',
-        tagline: 'Live Carving Station · Indoor & Outdoor',
+        tagline: 'Mobile Carving Station · Indoor & Outdoor',
         serviceLine:
-          'Includes Master Carver (2–3 hrs live service): sliced fresh off the spit and assembled to order before your guests.',
+          'Modular stainless-steel & brass rotisserie station for fresh live carving before your guests (service staff billed separately by duration).',
         guestsLine: 'Best for 40–300 guests (corporate event, wedding, hotel & garden)',
         techLine: 'Approx. 3 × 2 m space (elevator-friendly) · 2 × standard 230V outlets',
       },
       truck: {
         tagline: 'Matte-Black Foodtruck · Fully Self-Contained',
         serviceLine:
-          'Includes 2–3 crew members (2–3 hrs service): 150+ portions/hr served straight from our Event-Trailer.',
+          'Self-contained catering trailer with high-output rotisserie & cooling tech for 150+ portions/hr (service staff billed separately by duration).',
         guestsLine: 'Best for 80–800+ guests (summer party, courtyard, festival & film set)',
         techLine: 'Approx. 5 × 2.5 m outdoor access · Zero external power or water needed',
       },
     },
-    step3IncludedTitle: 'Already Included in Your Base Price',
+    step3IncludedTitle: 'Already Included in Your Base & Setup Price',
     step3IncludedItems: [
       'Fresh stone-oven flatbread & dürüm wraps for all guests',
       'Crisp salad bar (red cabbage, lettuce, tomato, cucumber, onion) & 3 house-made sauces',
-      'Napkins, disposable tableware plus Berlin delivery, setup & spotless cleanup',
+      'Napkins, disposable tableware plus Berlin delivery, equipment setup & teardown (service staff billed separately by duration)',
     ],
     step3OptionalLabel: 'Optional Add-On Packages per Guest',
   },
   tr: {
-    steps: ['Misafir & Davet', 'Döner & Servis', 'Ekstralar & Teklif'],
+    steps: ['Misafir & Davet', 'Döner & Kurulum', 'Ekstralar & Teklif'],
     stepPrefix: 'Adım',
     step1Ask: 'Kaç misafir ağırlıyorsunuz?',
-    step2Ask: 'Döner Seçimi ve Kurulum Hizmeti',
+    step2Ask: 'Döner Seçimi ve Kurulum Ünitesi',
     step3Ask: 'Dahil Olanlar ve İsteğe Bağlı Ekstralar',
     back: 'Geri',
     featuredBadge: 'Popüler',
@@ -241,42 +246,44 @@ const WIZARD_COPY: Record<
     quickPresetsLabel: 'Hızlı paket seçimi:',
     includedBannerStrong: 'Her döner fiyatına dahildir:',
     includedBannerText:
-      'Taze taş fırın ekmeği & dürüm · Zengin salata barı · 3 çeşit ev yapımı sos · Peçete & servis malzemesi · Kurulum & toplama.',
+      'Taze taş fırın ekmeği & dürüm · Zengin salata barı · 3 çeşit ev yapımı sos · Peçete & tek kullanımlık servis · Ekipman nakliye, kurulum & toplama.',
     spitSectionTitle: '1. Döner Çeşidini Seçin',
     veggieMixNote:
       'Misafirleriniz arasında vejetaryenler mi var? Et döner seçtiğinizde teklif notunda vejetaryen oranını (örn. %15 vejetaryen) belirtmeniz yeterli — ek ücret olmadan ayrı hazırlıyoruz.',
-    setupSectionTitle: '2. Servis ve Kurulum Şeklini Seçin',
-    setupSectionHint: 'Berlin içi ulaşım, kurulum ve toplama dahil etkinlik başına tek sabit ücret',
-    setupOnceSuffix: 'sabit ücret',
+    setupSectionTitle: '2. Kurulum ve Ekipman Formatını Seçin',
+    setupSectionHint: 'Ekipman, ulaşım ve kurulum bedeli (servis personeli etkinlik süresine göre ayrıca eklenir)',
+    setupOnceSuffix: 'kurulum bedeli',
+    setupStaffNote:
+      'Servis Personeli Bilgisi: Kesim ustası ve servis elemanları kurulum bedeline dahil değildir; etkinlik süresine ve misafir sayısına göre teklifte ayrıca hesaplanır.',
     setupSpecs: {
       buffet: {
-        tagline: 'Teslimat & Sıcak Kurulum · Self-Servis',
+        tagline: 'Isıtıcılı Büfe Kurulumu · Self-Servis',
         serviceLine:
-          'Usta beklemez: Taze kesilmiş döner profesyonel ısıtıcılı büfe kaplarında sıcak kurulur, etkinlik sonunda toplanır.',
+          'Taze kesilmiş döner profesyonel ısıtıcılı kaplarda sıcak kurulur, etkinlik bitiminde toplanır (yerinde servis personeli bulunmaz).',
         guestsLine: '30–100 kişi için ideal (Ofis öğle yemeği, toplantı, ev/bahçe daveti)',
         techLine: 'Yaklaşık 2 × 1,5 m masa/alan · Özel elektrik bağlantısı gerekmez',
       },
       station: {
         popularBadge: 'En Çok Tercih Edilen',
-        tagline: 'Canlı Kesim İstasyonu · İç & Dış Mekân',
+        tagline: 'Mobil Canlı Kesim Ünitesi · İç & Dış Mekân',
         serviceLine:
-          'Döner ustası dahil (2–3 saat canlı servis): Misafirlerinizin gözü önünde döner ocağından taze kesilir ve hazırlanır.',
+          'Misafirlerinizin önünde sıcak kesim için paslanmaz çelik & pirinç mobil döner istasyonu kurulumu (servis personeli süreye göre ayrıca eklenir).',
         guestsLine: '40–300 kişi için ideal (Şirket etkinliği, düğün, otel balo salonu & bahçe)',
         techLine: 'Yaklaşık 3 × 2 m alan (asansöre uygun) · 2 adet standart 230V priz',
       },
       truck: {
         tagline: 'Mat Siyah Foodtruck · Tam Otonom Araç',
         serviceLine:
-          '2–3 kişilik ekip dahil (2–3 saat hızlı servis): Event-Trailer aracımızdan saatte 150+ porsiyon kuyruksuz ikram.',
+          'Saatte 150+ porsiyon kapasiteli, kendi soğutma ve pişirme sistemine sahip mat siyah Event-Trailer kurulumu (servis personeli ayrıca eklenir).',
         guestsLine: '80–800+ kişi için ideal (Şirket avlusu, yaz partisi, festival & film seti)',
         techLine: 'Açık alanda 5 × 2,5 m araç girişi · Dışarıdan elektrik veya su gerekmez',
       },
     },
-    step3IncludedTitle: 'Taban Fiyatınıza Zaten Dahil Olanlar',
+    step3IncludedTitle: 'Döner ve Kurulum Fiyatına Dahil Olanlar',
     step3IncludedItems: [
       'Tüm misafirler için taze taş fırın döner ekmeği ve dürüm lavaşı',
       'Taze salata barı (mor lahana, marul, domates, salatalık, soğan) ve 3 ev yapımı sos',
-      'Peçete, servis ekipmanı, Berlin içi ulaşım, kurulum ve temiz toplama',
+      'Peçete, tek kullanımlık servis, Berlin içi ulaşım ve ekipman kurulum/toplama (servis personeli hariç)',
     ],
     step3OptionalLabel: 'İsteğe Bağlı Ek Paketler (Kişi Başı)',
   },
@@ -767,6 +774,13 @@ export function Calculator({
                   );
                 })}
               </div>
+
+              {input.setupId !== 'buffet' && (
+                <div className="wiz-veggie-mix-note">
+                  <Info size={15} aria-hidden="true" />
+                  <span>{wiz.setupStaffNote}</span>
+                </div>
+              )}
             </div>
           </div>
         )}

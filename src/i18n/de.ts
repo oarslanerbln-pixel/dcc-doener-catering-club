@@ -78,12 +78,12 @@ export const de: TranslationSchema = {
   calculator: {
     eyebrow: 'Catering-Rechner',
     title: 'Was kostet Ihr Catering?',
-    subtitle: 'Gästezahl eingeben, Döner & Service-Format wählen und sofort den Komplettpreis inkl. Brot, Salat & Saucen sehen.',
+    subtitle: 'Gästezahl eingeben, Döner & Aufbauformat wählen und sofort den Richtpreis inkl. Brot, Salat & Saucen sehen.',
     menus: 'Schnellwahl',
     buffet: 'Klassik · Warmes Buffet',
     buffetDetail: 'Berliner Klassik-Döner inkl. Brot, Salat & Saucen im Wärmebuffet.',
     live: 'Steak Yaprak · Live-Station',
-    liveDetail: '100 % Rind-Scheibenfleisch frisch vor Ort vom Döner-Meister geschnitten.',
+    liveDetail: '100 % Rind-Scheibenfleisch für den frischen Live-Anschnitt vor Ort.',
     seitan: 'Veggie Grillkäse · Buffet',
     seitanDetail: 'Frisch mit gegrilltem Halloumi, Weichkäse, Gemüse & 3 Saucen.',
     customize: 'Einzeln zusammenstellen',
@@ -190,23 +190,23 @@ export const de: TranslationSchema = {
       },
       setups: {
         index: '03',
-        title: 'Service- & Aufbauformat',
+        title: 'Aufbau- & Technikformat',
         subtitle:
-          'Wählen Sie das passende Format für Ihre Location — von der unkomplizierten Buffet-Lieferung bis zum Live-Meister oder Foodtruck.',
-        flatFeeLabel: 'Einmalige Pauschale inkl. Auf- & Abbau',
+          'Wählen Sie das passende Format für Ihre Location — Servicepersonal vor Ort wird je nach Einsatzdauer separat ausgewiesen.',
+        flatFeeLabel: 'Technik-, Liefer- & Aufbau-Pauschale',
         items: {
           station: {
-            badge: 'Indoor & Outdoor · Mit Koch',
-            title: 'Live-Station + Döner-Meister',
-            spec: 'Unser Meister schneidet 2–3 Std. live vor Ihren Gästen am Spieß (ca. 3 × 2 m Fläche, 2 × normale 230V-Steckdose).',
+            badge: 'Indoor & Outdoor · Live-Anschnitt',
+            title: 'Live-Station (Indoor & Outdoor)',
+            spec: 'Modulare Edelstahl- & Messing-Station für frischen Live-Anschnitt am Spieß (ca. 3 × 2 m Fläche, 2 × 230V, Personal separat).',
           },
           truck: {
             badge: 'Outdoor · Komplett autark',
-            title: 'Event-Trailer (Foodtruck + Crew)',
-            spec: 'Mattschwarzer Catering-Trailer mit 2–3-köpfiger Crew für Höfe & Festivals (ca. 5 × 2,5 m Zufahrt, kein Strom/Wasser nötig).',
+            title: 'Event-Trailer (Foodtruck)',
+            spec: 'Mattschwarzer Catering-Trailer für Höfe & Festivals (ca. 5 × 2,5 m Zufahrt, kein Strom/Wasser nötig, Servicepersonal separat).',
           },
           buffet: {
-            badge: 'Lieferung & Aufbau · Ohne Koch',
+            badge: 'Lieferung & Aufbau · Selbstbedienung',
             title: 'Warmes Buffet (Selbstbedienung)',
             spec: 'Frisch geschnitten in Profi-Wärmebehältern geliefert, aufgebaut und nach dem Event wieder abgeholt (ca. 2 × 1,5 m Tischfläche).',
           },
@@ -998,6 +998,6 @@ export const de: TranslationSchema = {
     ustIdLine: 'USt-IdNr.',
     notesLine: 'Hinweise',
     closingLine:
-      'Erstellt über den DCC Catering-Kalkulator (Berlin) — unverbindliches Richtangebot.',
+      'Erstellt über den DCC Catering-Kalkulator (Berlin) — unverbindliches Richtangebot (zzgl. Servicepersonal vor Ort nach Einsatzdauer).',
   },
 };

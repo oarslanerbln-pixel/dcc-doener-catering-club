@@ -32,6 +32,7 @@ const RECEIPT_UI: Record<
     netUnit: string;
     totalNetLabel: string;
     grossIncludedLine: string;
+    staffSeparateLine: string;
     taxDetailsSummary: string;
     reassurance: string;
   }
@@ -43,6 +44,7 @@ const RECEIPT_UI: Record<
     netUnit: 'pro Gast zzgl. 19 % MwSt.',
     totalNetLabel: 'Gesamt netto',
     grossIncludedLine: 'inkl. 19 % MwSt.',
+    staffSeparateLine: 'zzgl. Servicepersonal vor Ort (nach Einsatzdauer)',
     taxDetailsSummary: 'Preisdetails & MwSt. (19 %)',
     reassurance: 'Unverbindliche Terminprüfung · Antwort in < 2 Std.',
   },
@@ -53,6 +55,7 @@ const RECEIPT_UI: Record<
     netUnit: 'per guest excl. 19% VAT',
     totalNetLabel: 'Total net',
     grossIncludedLine: 'incl. 19% VAT',
+    staffSeparateLine: 'excl. on-site service staff (quoted by event duration)',
     taxDetailsSummary: 'Price details & 19% VAT',
     reassurance: 'Non-binding date check · Reply in < 2 hrs',
   },
@@ -63,6 +66,7 @@ const RECEIPT_UI: Record<
     netUnit: 'kişi başı, %19 KDV hariç',
     totalNetLabel: 'Toplam net',
     grossIncludedLine: '%19 KDV dahil',
+    staffSeparateLine: 'yerinde servis personeli ücreti hariçtir (süreye göre eklenir)',
     taxDetailsSummary: 'Fiyat detayı ve %19 KDV',
     reassurance: 'Bağlayıcı olmayan tarih kontrolü · 2 saat içinde yanıt',
   },
@@ -153,6 +157,9 @@ export function ReceiptSummary({
               {formatCurrency(result.totalGross, locale)}
             </strong>
           </div>
+        )}
+        {input.setupId !== 'buffet' && (
+          <p className="wiz-summary-sub-gross">{ui.staffSeparateLine}</p>
         )}
       </div>
 

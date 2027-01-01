@@ -78,12 +78,12 @@ export const tr: TranslationSchema = {
   calculator: {
     eyebrow: 'Catering hesabı',
     title: 'Davetinizin maliyeti',
-    subtitle: 'Misafir sayısını girin, döner ve kurulum şeklini seçin; ekmek, salata ve soslar dahil toplam fiyatı anında görün.',
+    subtitle: 'Misafir sayısını girin, döner ve kurulum şeklini seçin; ekmek, salata ve soslar dahil fiyatı anında görün (servis personeli hariç).',
     menus: 'Hızlı menüler',
     buffet: 'Klasik · Sıcak Büfe',
     buffetDetail: 'Ekmek, salata ve soslar dahil ısıtıcılı büfe servisi.',
     live: 'Steak Yaprak · Canlı İstasyon',
-    liveDetail: 'Döner ustamız eşliğinde yerinde canlı kesilen %100 yaprak döner.',
+    liveDetail: 'Yerinde taze kesim için %100 yaprak döner ve mobil canlı kesim ünitesi.',
     seitan: 'Vejetaryen Hellim · Büfe',
     seitanDetail: 'Izgara hellim, beyaz peynir, köz sebze ve 3 sos ile taze hazırlık.',
     customize: 'Tek tek özelleştirin',
@@ -190,25 +190,25 @@ export const tr: TranslationSchema = {
       },
       setups: {
         index: '03',
-        title: 'Servis ve kurulum şekli',
+        title: 'Kurulum ve ekipman formatı',
         subtitle:
-          'Mekânınıza en uygun hizmeti seçin — pratik sıcak büfe teslimatından canlı döner ustasına veya tam donanımlı Event-Trailer aracına kadar.',
-        flatFeeLabel: 'Kurulum ve toplama dahil tek sabit ücret',
+          'Mekânınıza uygun kurulum ünitesini seçin — yerinde servis personeli etkinlik süresine göre teklifte ayrıca hesaplanır.',
+        flatFeeLabel: 'Ekipman, nakliye ve kurulum bedeli',
         items: {
           station: {
-            badge: 'İç & Dış Mekân · Ustalı',
-            title: 'Live-Station + Döner Ustası',
-            spec: 'Ustamız 2–3 saat boyunca misafirlerinizin önünde döner ocağından sıcak kesim yapar (yaklaşık 3 × 2 m alan, 2 adet normal 230V priz).',
+            badge: 'İç & Dış Mekân · Canlı Kesim',
+            title: 'Live-Station (Canlı Kesim Ünitesi)',
+            spec: 'Misafirlerin önünde sıcak kesim için mobil döner istasyonu kurulumu (3 × 2 m alan, 2 × 230V priz; servis personeli ayrıca eklenir).',
           },
           truck: {
             badge: 'Açık Alan · Tam Otonom',
-            title: 'Event-Trailer (Foodtruck + Ekip)',
-            spec: 'Avlu ve festivaller için 2–3 kişilik ekibiyle mat siyah catering aracı (5 × 2,5 m giriş alanı, dışarıdan su/elektrik gerekmez).',
+            title: 'Event-Trailer (Foodtruck)',
+            spec: 'Avlu ve festivaller için tam donanımlı mat siyah catering aracı kurulumu (5 × 2,5 m alan, su/elektrik gerekmez; personel ayrıca eklenir).',
           },
           buffet: {
-            badge: 'Teslimat & Kurulum · Ustasız',
+            badge: 'Teslimat & Kurulum · Self-Servis',
             title: 'Sıcak Açık Büfe (Self-Servis)',
-            spec: 'Taze kesilmiş döner profesyonel ısıtıcılı kaplarda sıcak kurulur, etkinlik bitiminde ekibimizce toplanır (2 × 1,5 m masa alanı).',
+            spec: 'Taze kesilmiş döner profesyonel ısıtıcılı kaplarda sıcak kurulur, etkinlik bitiminde toplanır (2 × 1,5 m masa alanı).',
           },
         },
       },
@@ -994,6 +994,6 @@ export const tr: TranslationSchema = {
     ustIdLine: 'KDV / Vergi No',
     notesLine: 'Notlar',
     closingLine:
-      'DCC Catering Hesaplayıcı (Berlin) üzerinden oluşturuldu — bağlayıcı olmayan ön teklif.',
+      'DCC Catering Hesaplayıcı (Berlin) üzerinden oluşturuldu — bağlayıcı olmayan ön teklif (yerinde servis personeli süreye göre ayrıca eklenir).',
   },
 };

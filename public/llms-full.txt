@@ -15,9 +15,11 @@
 
 ## 2. Transparente Preisstruktur (Online-Preisrechner)
 Alle Kunden können im Online-Rechner zwischen **Brutto (inkl. 19 % MwSt.)** für Privatfeiern und **Netto (zzgl. 19 % MwSt.)** für B2B-Firmenkunden umschalten.
-**Wichtig:** Steinofen-Fladenbrot, Dürüm-Wraps, knackige Salatbar, 3 hausgemachte Saucen, Servietten/Einweggeschirr sowie Auf- & Abbau in Berlin sind **bei jeder Döner-Sorte bereits inklusive**. Bei gemischten Gruppen kann kostenfrei ein vegetarischer Anteil angegeben werden.
+**Wichtig:**
+- Steinofen-Fladenbrot, Dürüm-Wraps, knackige Salatbar, 3 hausgemachte Saucen, Servietten/Einweggeschirr sowie Lieferung, Technik-Aufbau & Abbau in Berlin sind **bei jeder Döner-Sorte inklusive**.
+- **Servicepersonal vor Ort** (Grillmeister & Servicekräfte) ist **nicht** in der Technik-Pauschale enthalten und wird je nach Einsatzdauer und Gästezahl transparent im schriftlichen Angebot ausgewiesen.
 
-### Döner-Auswahl (Komplettpreis pro Gast inkl. Brot, Salatbar & 3 Saucen)
+### Döner-Auswahl (Preis pro Gast inkl. Brot, Salatbar & 3 Saucen)
 | Sorte | Beschreibung | Netto / Gast | Brutto (inkl. 19 % MwSt.) |
 |---|---|---:|---:|
 | Vegetarischer Grillkäse- & Gemüse-Döner | Frisch auf separater Fläche mit gegrilltem Halloumi, Weichkäse & Ofengemüse | 15,50 € | 18,45 € |
@@ -32,12 +34,12 @@ Alle Kunden können im Online-Rechner zwischen **Brutto (inkl. 19 % MwSt.)** fü
 - 250–499 Gäste: **10 % Rabatt**
 - 500–800+ Gäste: **15 % Rabatt**
 
-### 3 Service- & Aufbauformate (einmalige Event-Pauschale inkl. Anfahrt Berlin, Auf- & Abbau)
-| Format | Personal & Ablauf | Ideal für | Platz & Strom | Netto | Brutto (19 %) |
+### 3 Aufbau- & Technikformate (einmalige Technik- & Lieferpauschale, zzgl. Servicepersonal nach Dauer)
+| Format | Technik & Ablauf | Ideal für | Platz & Strom | Netto | Brutto (19 %) |
 |---|---|---|---|---:|---:|
-| Warmes Buffet | Lieferung & Aufbau in Profi-Wärmebehältern (Selbstbedienung, ohne Koch vor Ort) | 30–100 Gäste (Büro, Meeting, Zuhause) | ca. 2 × 1,5 m Tischfläche · kein Starkstrom | 150,00 € | 178,50 € |
-| Live-Station + Döner-Meister | 2–3 Std. Live-Anschnitt am Spieß vor den Gästen (Indoor & Outdoor) | 40–300 Gäste (Firmenfeier, Hochzeit, Hotel) | ca. 3 × 2 m (aufzugtauglich) · 2 × 230V | 390,00 € | 464,10 € |
-| Event-Trailer (Foodtruck + Crew) | Mattschwarzer Trailer inkl. 2–3 Crew-Mitgliedern (150+ Portionen/Std.) | 80–800+ Gäste (Sommerfest, Hof, Festival) | ca. 5 × 2,5 m Zufahrt · komplett autark | 650,00 € | 773,50 € |
+| Warmes Buffet | Lieferung & Aufbau in Profi-Wärmebehältern zur Selbstbedienung (ohne Personal vor Ort) | 30–100 Gäste (Büro, Meeting, Zuhause) | ca. 2 × 1,5 m Tischfläche · kein Starkstrom | 150,00 € | 178,50 € |
+| Live-Station | Mobile Edelstahl- & Messing-Grillstation (Indoor & Outdoor, Personal separat nach Dauer) | 40–300 Gäste (Firmenfeier, Hochzeit, Hotel) | ca. 3 × 2 m (aufzugtauglich) · 2 × 230V | 390,00 € | 464,10 € |
+| Event-Trailer (Foodtruck) | Autarker mattschwarzer Trailer für 150+ Portionen/Std. (Servicepersonal separat nach Dauer) | 80–800+ Gäste (Sommerfest, Hof, Festival) | ca. 5 × 2,5 m Zufahrt · komplett autark | 650,00 € | 773,50 € |
 
 ### Optionale Zusatzpakete (pro Gast)
 - **Kaltgetränke-Paket (Hausgemachter Minz-Ayran, Uludağ, Fritz-Kola, Club-Mate & Wasser):** +4,50 € netto (+5,36 € brutto)
