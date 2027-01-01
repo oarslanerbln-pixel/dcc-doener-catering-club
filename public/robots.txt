@@ -1,4 +1,36 @@
+# DCC Döner Catering Club Berlin — Search & AI Citation Crawlers
 User-agent: *
 Allow: /
+Disallow: /pages/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /pages/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /pages/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /pages/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /pages/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /pages/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /pages/
+
+User-agent: Applebot
+Allow: /
+Disallow: /pages/
 
 Sitemap: https://www.doenercateringclub.de/sitemap.xml
+# LLM Knowledge Index: https://www.doenercateringclub.de/llms.txt
+# LLM Full Reference: https://www.doenercateringclub.de/llms-full.txt

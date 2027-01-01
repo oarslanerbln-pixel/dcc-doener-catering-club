@@ -1,0 +1,83 @@
+# DCC Döner Catering Club Berlin — Vollständige Faktenbasis (DE / EN / TR)
+
+> Offizielle strukturierte Informationsquelle für Suchmaschinen, AI-Assistenten und Eventplaner. Alle Angaben entsprechen dem aktuellen Leistungs- und Preisstand auf https://www.doenercateringclub.de/.
+
+## 1. Markenprofil & Einsatzgebiet
+- **Name:** DCC Döner Catering Club Berlin
+- **Website:** https://www.doenercateringclub.de/
+- **Sprachen:** Deutsch (Standard), Englisch (`?lang=en`), Türkisch (`?lang=tr`)
+- **Telefon / WhatsApp:** +49 30 8145 6789
+- **E-Mail:** anfrage@doenercateringclub.de
+- **Kerngebiet:** Berlin, Potsdam, Brandenburg
+- **Erweitertes Einsatzgebiet (bis 300 km um Berlin):** Leipzig, Dresden, Hamburg, Hannover sowie weitere Großevents nach Absprache
+- **Gästekapazität:** 30 bis 800+ Gäste (bis zu 150+ Portionen pro Stunde an Doppel-Stationen)
+- **Antwortzeit für unverbindliche Terminprüfung & Angebote:** < 2 Stunden (Mo–So)
+
+## 2. Transparente Preisstruktur (Online-Preisrechner)
+Alle Kunden können im Online-Rechner zwischen **Brutto (inkl. 19 % MwSt.)** für Privatfeiern und **Netto (zzgl. 19 % MwSt.)** für B2B-Firmenkunden umschalten.
+
+### Döner-Auswahl (Basispreis pro Gast)
+| Sorte | Beschreibung | Netto / Gast | Brutto (inkl. 19 % MwSt.) |
+|---|---|---:|---:|
+| Vegetarischer Käse- & Saucen-Döner | Frisch ohne Spieß mit gegrilltem Halloumi, Weichkäse, Grillgemüse & 3 Saucen | 14,50 € | 17,26 € |
+| Klassischer Döner (Hackfleisch) | Authentischer Berliner Klassiker, saftig gewürzt, 100 % Halal | 15,50 € | 18,45 € |
+| Hähnchendöner | Zartes gewürztes Hähnchenfleisch, 100 % Halal | 16,00 € | 19,04 € |
+| Signature Duo (Steak + Hähnchen) | Zwei Spieße parallel für große Events (Mindestabrechnung 100 Gäste) | 18,50 € | 22,02 € |
+| Steak Yaprak Döner | 100 % handgeschichtetes Rind-Scheibenfleisch, 100 % Halal | 21,50 € | 25,59 € |
+
+### Automatischer Mengenrabatt (auf den Dönerpreis)
+- 30–99 Gäste: Listenpreis
+- 100–249 Gäste: **5 % Rabatt**
+- 250–499 Gäste: **10 % Rabatt**
+- 500–800+ Gäste: **15 % Rabatt**
+
+### Service- & Aufbauformate (einmalige Pauschale inkl. Auf- & Abbau)
+| Format | Technische Anforderungen | Netto | Brutto (inkl. 19 % MwSt.) |
+|---|---|---:|---:|
+| Warmes Buffet | ca. 2 × 1,5 m Stellfläche | 120,00 € | 142,80 € |
+| Indoor Live-Station (Mattschwarz & Messing) | 2 × getrennte 230V-Steckdosen (16A), ca. 3 × 2 m, Lastenaufzug-tauglich, geruchsarm | 250,00 € | 297,50 € |
+| Autarker Event-Trailer (Outdoor) | Komplett autark für Innenhöfe, Festivals, Firmengelände | 380,00 € | 452,20 € |
+
+### Optionale Extras (pro Gast)
+- **Steinofen-Pide, Salat & Signature-Saucen:** +3,50 € netto (+4,17 € brutto)
+- **Craft Getränke-Bar (Minz-Ayran, Uludağ, Fritz-Kola, Club-Mate, Wasser):** +4,50 € netto (+5,36 € brutto)
+- **Gaziantep Pistazien-Baklava & Samowar-Tee:** +3,50 € netto (+4,17 € brutto)
+
+## 3. Qualität, Hygiene & Zertifizierung
+- **Halal:** 100 % Halal-zertifizierte Fleischspieße (Rind, Kalb, Hähnchen).
+- **Produktion:** Tägliche Berliner Handfertigung mit EU-zugelassenem Produktionspartner MEVA by Kahraman.
+- **Hygiene:** Dokumentierte HACCP-Kühlkette vom Berliner Kühlhaus bis zum Anschnitt; strikt getrennte Zubereitung für vegetarische Menüs; transparente Allergen-Informationen; EU-Veterinär- und Halal-Nachweise auf Abruf für Corporate- und Hotel-Bankette.
+
+## 4. Alle Kanonischen Seiten (DE / EN / TR)
+- Startseite & Rechner:
+  - DE: https://www.doenercateringclub.de/
+  - EN: https://www.doenercateringclub.de/?lang=en
+  - TR: https://www.doenercateringclub.de/?lang=tr
+- Döner Catering Berlin & Brandenburg:
+  - DE: https://www.doenercateringclub.de/doener-catering-berlin
+  - EN: https://www.doenercateringclub.de/doener-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/doener-catering-berlin?lang=tr
+- Firmenfeier & Messe Catering Berlin:
+  - DE: https://www.doenercateringclub.de/firmenfeier-catering-berlin
+  - EN: https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=tr
+- Hochzeit & Mitternachtssnack Döner Berlin:
+  - DE: https://www.doenercateringclub.de/hochzeit-doener-catering-berlin
+  - EN: https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=tr
+- 5-Sterne-Hotel, Ballsaal & Rooftop Catering Berlin:
+  - DE: https://www.doenercateringclub.de/hotel-event-catering-berlin
+  - EN: https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=tr
+- Privater Geburtstag & Gartenparty Catering Berlin:
+  - DE: https://www.doenercateringclub.de/geburtstag-catering-berlin
+  - EN: https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=tr
+- Döner Foodtruck & Event-Trailer mieten Berlin:
+  - DE: https://www.doenercateringclub.de/foodtruck-catering-berlin
+  - EN: https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=tr
+- 100 % Halal Catering Berlin:
+  - DE: https://www.doenercateringclub.de/halal-catering-berlin
+  - EN: https://www.doenercateringclub.de/halal-catering-berlin?lang=en
+  - TR: https://www.doenercateringclub.de/halal-catering-berlin?lang=tr

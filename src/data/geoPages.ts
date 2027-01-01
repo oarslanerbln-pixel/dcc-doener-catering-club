@@ -6,7 +6,9 @@ export type GeoSlug =
   | 'firmenfeier-catering-berlin'
   | 'hochzeit-doener-catering-berlin'
   | 'hotel-event-catering-berlin'
-  | 'geburtstag-catering-berlin';
+  | 'geburtstag-catering-berlin'
+  | 'foodtruck-catering-berlin'
+  | 'halal-catering-berlin';
 
 export interface GeoPageLocaleCopy {
   navLabel: string;
@@ -471,6 +473,206 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
           },
         ],
         ctaLabel: 'Fiyat hesapla',
+      },
+    },
+  },
+  {
+    slug: 'foodtruck-catering-berlin',
+    image: '/media/setup-trailer-new.png',
+    preset: {
+      guests: 200,
+      meatId: 'duo',
+      setupId: 'truck',
+      eventType: 'festival',
+      extras: { bread_salad: true, drinks: true, dessert: false },
+    },
+    copy: {
+      de: {
+        navLabel: 'Foodtruck & Event-Trailer',
+        metaTitle: 'Döner Foodtruck & Event-Trailer mieten Berlin (30–800+ Gäste) | DCC',
+        metaDescription:
+          'Mattschwarzer Döner Event-Trailer & Foodtruck für Sommerfeste, Firmenhöfe, Festivals und Filmsets in Berlin & Brandenburg. Autarker Betrieb, 150+ Portionen/Std.',
+        eyebrow: 'Autarker Event-Trailer · Berlin & bis 300 km',
+        headline: 'Döner Foodtruck & Event-Trailer in Berlin mieten',
+        lead: 'Unser mattschwarzer Event-Trailer mit Messing-Akzenten verwandelt Firmenhöfe, Festivals, Sommerfeste und Filmsets in eine professionelle Live-Döner-Station — komplett autark und hochleistungsfähig.',
+        highlights: [
+          'Autarker Outdoor-Betrieb inkl. aktiver HACCP-Kühlung im Trailer',
+          '150+ Portionen pro Stunde · ideal für 100 bis 800+ Gäste ohne lange Schlangen',
+          'Pauschale 380 € netto (452,20 € brutto) inkl. Auf- & Abbau in Berlin',
+        ],
+        qa: [
+          {
+            q: 'Was kostet es, den Döner Foodtruck / Event-Trailer in Berlin zu mieten?',
+            a: 'Die Trailer-Pauschale beträgt 380 € netto (452,20 € inkl. 19 % MwSt.) inklusive Auf- und Abbau, zuzüglich des gewählten Döner-Menüs pro Gast (ab 14,50 € netto) mit automatischem Mengenrabatt ab 100 Gästen.',
+          },
+          {
+            q: 'Welche Stellfläche benötigt der Event-Trailer vor Ort?',
+            a: 'Der Trailer benötigt eine ebene Zufahrt und ca. 5 × 2,5 Meter Stellfläche im Innenhof, auf dem Firmengelände oder Festivalplatz. Strom- oder Wasseranschlüsse sind vor Ort nicht zwingend nötig.',
+          },
+          {
+            q: 'Für welche Events lohnt sich der Event-Trailer besonders?',
+            a: 'Ideal für Firmensommerfeste, Campus-Events, Open-Air-Hochzeiten, Messen, Filmsets und größere private Gartenpartys ab etwa 80 bis 800+ Gästen.',
+          },
+        ],
+        ctaLabel: 'Trailer-Preis berechnen',
+      },
+      en: {
+        navLabel: 'Foodtruck & Trailer',
+        metaTitle: 'Rent a Döner Foodtruck & Event-Trailer in Berlin (30–800+ Guests) | DCC',
+        metaDescription:
+          'Matte-black Döner Event-Trailer & foodtruck for Berlin summer parties, corporate courtyards, festivals & film sets. Autonomous operation, 150+ portions/hour.',
+        eyebrow: 'Autonomous Event-Trailer · Berlin & up to 300 km',
+        headline: 'Rent a Döner Foodtruck & Event-Trailer in Berlin',
+        lead: 'Our matte-black Event-Trailer with brushed brass trim turns corporate courtyards, festivals, summer parties, and film sets into a high-speed live döner station — fully self-contained.',
+        highlights: [
+          'Self-contained outdoor setup with active HACCP onboard refrigeration',
+          '150+ portions per hour — built for 100 to 800+ guests without queues',
+          'Flat setup fee €380 net (€452.20 incl. VAT) including setup & teardown',
+        ],
+        qa: [
+          {
+            q: 'How much does it cost to rent the Döner Event-Trailer in Berlin?',
+            a: 'The flat trailer fee is €380 net (€452.20 gross) including setup and teardown, plus your chosen döner menu per guest (starting at €14.50 net) with automatic volume discounts from 100 guests.',
+          },
+          {
+            q: 'How much outdoor space does the Event-Trailer require?',
+            a: 'A level access route and roughly 5 × 2.5 meters in a courtyard, campus, or outdoor venue. External power or water hookups are not strictly required.',
+          },
+          {
+            q: 'Which events are best suited for the Event-Trailer?',
+            a: 'Corporate summer parties, tech campus gatherings, open-air weddings, trade shows, film crew catering, and festivals from 80 to 800+ guests.',
+          },
+        ],
+        ctaLabel: 'Calculate trailer quote',
+      },
+      tr: {
+        navLabel: 'Foodtruck & Event-Trailer',
+        metaTitle: 'Berlin Döner Foodtruck & Event-Trailer Kiralama (30–800+ Kişi) | DCC',
+        metaDescription:
+          'Berlin’deki yaz partileri, şirket avluları, festivaller ve film setleri için otonom mat siyah Döner Event-Trailer kiralama. Saatte 150+ porsiyon canlı servis.',
+        eyebrow: 'Otonom Event-Trailer · Berlin ve 300 km çevresi',
+        headline: 'Berlin’de Döner Foodtruck & Event-Trailer Kiralama',
+        lead: 'Fırçalanmış pirinç detaylı mat siyah Event-Trailer aracımız şirket avlularını, açık hava düğünlerini, festivalleri ve film setlerini saatte 150+ porsiyonluk canlı döner sahnesine dönüştürür.',
+        highlights: [
+          'Araç içi aktif HACCP soğutma ile tamamen otonom açık hava operasyonu',
+          'Saatte 150+ porsiyon hız — 100’den 800+ misafire kuyruksuz servis',
+          'Kurulum ve toplama dahil sabit 380 € net (452,20 € KDV dahil) araç ücreti',
+        ],
+        qa: [
+          {
+            q: 'Berlin’de Döner Event-Trailer kiralama ücreti ne kadar?',
+            a: 'Kurulum ve toplama dahil sabit araç ücreti 380 € net (KDV dahil 452,20 €), buna ek olarak kişi başı seçtiğiniz döner menüsü (14,50 € netten başlayan fiyatlarla) ve 100+ kişide otomatik hacim indirimi uygulanır.',
+          },
+          {
+            q: 'Event-Trailer kurulumu için ne kadar alan gerekiyor?',
+            a: 'Düz bir giriş yolu ve yaklaşık 5 × 2,5 metre açık alan yeterlidir; araç dışarıdan su veya elektrik bağlantısı olmadan da çalışabilir.',
+          },
+          {
+            q: 'Event-Trailer hangi etkinlikler için en uygundur?',
+            a: 'Şirket yaz partileri, açık hava düğünleri, festivaller, fuar alanları ve 80–800+ kişilik film seti organizasyonları için idealdir.',
+          },
+        ],
+        ctaLabel: 'Trailer fiyatını hesapla',
+      },
+    },
+  },
+  {
+    slug: 'halal-catering-berlin',
+    image: '/media/spit-steak-yaprak.png',
+    preset: {
+      guests: 120,
+      meatId: 'scheiben',
+      setupId: 'station',
+      eventType: 'private',
+      extras: { bread_salad: true, drinks: true, dessert: true },
+    },
+    copy: {
+      de: {
+        navLabel: '100 % Halal Catering',
+        metaTitle: '100 % Halal Catering Berlin — Live Yaprak Döner & Veggie (30–800+ Gäste) | DCC',
+        metaDescription:
+          'Zertifiziertes 100 % Halal-Döner-Catering in Berlin für Hochzeiten, Firmenfeiern, Iftar & Familienfeste. Täglich frisch gesteckt mit EU-Veterinärzulassung & HACCP.',
+        eyebrow: 'Zertifizierte Qualität · 100 % Halal & EU-Standard',
+        headline: '100 % Halal-Catering in Berlin — frisch vor Ort geschnitten',
+        lead: 'Für gemischte Firmen-Teams, multikulturelle Hochzeiten, Familienfeste und gehobene Bankette: Alle Fleischspieße stammen zu 100 % aus Halal-zertifizierter Berliner Handfertigung mit EU-Veterinärzulassung.',
+        highlights: [
+          '100 % Halal-zertifiziertes Rind-, Kalb- & Hähnchenfleisch (Nachweis auf Abruf)',
+          'Tägliche Handfertigung in Berlin mit EU-zugelassenem Produktionspartner',
+          'Strikt getrennte Zubereitung für vegetarische Gäste & transparente Allergenliste',
+        ],
+        qa: [
+          {
+            q: 'Sind alle Fleischsorten bei DCC zu 100 % Halal-zertifiziert?',
+            a: 'Ja. Sowohl unser 100 % Steak Yaprak Döner als auch Klassischer Hackfleisch-Döner und Hähnchendöner stammen ausschließlich aus Halal-zertifizierten Betrieben mit EU-Veterinärzulassung. Zertifikate legen wir auf Wunsch jedem Angebot bei.',
+          },
+          {
+            q: 'Eignet sich das Halal-Catering auch für große Firmenfeiern mit gemischten Teams?',
+            a: 'Ja — genau das ist ein großer Vorteil: Durch 100 % Halal-Fleisch und den separat zubereiteten Vegetarischen Käse- & Saucen-Döner können alle Mitarbeitenden und Gäste sorgenfrei gemeinsam genießen.',
+          },
+          {
+            q: 'Bietet DCC auch alkoholfreie Getränke und Gaziantep-Baklava dazu an?',
+            a: 'Ja. Unsere Craft Getränke-Bar umfasst hausgemachten Minz-Ayran, Uludağ, Fritz-Kola, Club-Mate und Wasser; als Dessert servieren wir auf Wunsch frische Gaziantep-Pistazien-Baklava mit Samowar-Tee.',
+          },
+        ],
+        ctaLabel: 'Halal-Catering berechnen',
+      },
+      en: {
+        navLabel: '100% Halal Catering',
+        metaTitle: '100% Halal Catering Berlin — Live Yaprak Döner & Veggie (30–800+ Guests) | DCC',
+        metaDescription:
+          'Certified 100% Halal live döner catering in Berlin for weddings, corporate events, Iftar & private celebrations. Crafted daily with EU veterinary & HACCP compliance.',
+        eyebrow: 'Certified Quality · 100% Halal & EU Standard',
+        headline: '100% Halal Catering in Berlin — Carved Live On Site',
+        lead: 'Ideal for diverse corporate teams, multicultural weddings, family celebrations, and hotel banquets: every meat spit is 100% Halal-certified and hand-stacked daily in Berlin under EU veterinary standards.',
+        highlights: [
+          '100% Halal-certified beef, veal & chicken (certificates available on request)',
+          'Crafted fresh daily in Berlin with an EU-licensed production partner',
+          'Strictly separate vegetarian preparation & transparent allergen documentation',
+        ],
+        qa: [
+          {
+            q: 'Is all meat served by DCC 100% Halal certified?',
+            a: 'Yes. Our 100% Steak Yaprak Döner, Classic minced Döner, and Chicken Döner are sourced exclusively from Halal-certified, EU-veterinary-approved suppliers. Certificates are attached to proposals on request.',
+          },
+          {
+            q: 'Does Halal catering work well for international corporate teams?',
+            a: 'Yes — combining 100% Halal meats with our separately prepared Vegetarian Cheese & Sauce Döner ensures every guest can eat comfortably from the same live station experience.',
+          },
+          {
+            q: 'Do you also provide non-alcoholic drinks and traditional desserts?',
+            a: 'Yes. Our drinks bar serves house-made mint ayran, Uludağ, Fritz-Kola, Club-Mate, and chilled water, paired optionally with Gaziantep pistachio baklava and samovar tea.',
+          },
+        ],
+        ctaLabel: 'Calculate Halal quote',
+      },
+      tr: {
+        navLabel: '%100 Helal Catering',
+        metaTitle: 'Berlin %100 Helal Catering — Canlı Yaprak Döner & Vejetaryen (30–800+ Kişi) | DCC',
+        metaDescription:
+          'Berlin’de düğünler, şirket etkinlikleri, iftar davetleri ve özel kutlamalar için %100 Helal sertifikalı, AB veteriner onaylı canlı yaprak döner catering.',
+        eyebrow: 'Belgeli Kalite · %100 Helal & AB Standartları',
+        headline: 'Berlin’de %100 Helal Canlı Döner Catering',
+        lead: 'Çok kültürlü şirket ekipleri, düğünler, nişanlar, iftar davetleri ve seçkin otel organizasyonları için: tüm et dönerlerimiz Berlin’de günlük el işçiliğiyle %100 Helal ve AB veteriner onaylı üretilir.',
+        highlights: [
+          '%100 Helal sertifikalı dana, yaprak ve tavuk döner (belgeler teklife eklenir)',
+          'Berlin içi AB onaylı tesislerde günlük taze üretim ve kesintisiz HACCP soğuk zincir',
+          'Vejetaryen misafirler için ayrı ekipmanla hazırlık ve şeffaf alerjen bilgisi',
+        ],
+        qa: [
+          {
+            q: 'DCC’deki tüm et çeşitleri %100 Helal sertifikalı mı?',
+            a: 'Evet. %100 Steak Yaprak Döner, Klasik Döner ve Tavuk Döner çeşitlerimizin tamamı AB veteriner onaylı ve Helal sertifikalı üretimden gelir; talep halinde belgeler teklifinizle birlikte iletilir.',
+          },
+          {
+            q: 'Karışık kurumsal ekipler için uygun mu?',
+            a: 'Evet — %100 Helal et seçenekleri ile ayrı ekipmanda taze hazırlanan Vejetaryen Peynirli Döner sayesinde tüm misafirleriniz gönül rahatlığıyla aynı ikramı paylaşabilir.',
+          },
+          {
+            q: 'Alkolsüz içecek barı ve tatlı servisi de sunuyor musunuz?',
+            a: 'Evet. Taze naneli ev yapımı ayran, Uludağ, Fritz-Kola, Club-Mate ve su içeren içecek barımız ile Gaziantep fıstıklı baklava ve semaver çayı servisimiz mevcuttur.',
+          },
+        ],
+        ctaLabel: 'Helal catering hesapla',
       },
     },
   },

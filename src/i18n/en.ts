@@ -2,9 +2,9 @@ import type { TranslationSchema } from '../types/i18n';
 
 export const en: TranslationSchema = {
   meta: {
-    title: 'DCC Döner Catering Club — Live Rotisserie & Quote Calculator',
+    title: 'Döner Catering Berlin – Live Carving & Price Calculator | DCC',
     description:
-      'Ember-Cut Architectural Hospitality: Hand-stacked Yaprak rotisserie spits, live carving stations & autonomous Event Trailers for 30 to 800+ guests in Berlin.',
+      'Live döner catering in Berlin & Brandenburg (30 to 800+ guests): 100% Halal Steak Yaprak, Classic, Chicken & fresh Veggie Cheese Döner with instant online pricing.',
     skipToContent: 'Skip to main content',
   },
   header: {

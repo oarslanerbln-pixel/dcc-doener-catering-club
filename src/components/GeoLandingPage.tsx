@@ -44,8 +44,8 @@ export function GeoLandingPage({
   return (
     <article className="pt-28 pb-16">
       <div className="shell space-y-12">
-        {/* Breadcrumb / Back */}
-        <div>
+        {/* Semantic Breadcrumb matching BreadcrumbList JSON-LD */}
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-sm text-[var(--text-muted)]">
           <a
             href={pagePath('', locale)}
             onClick={(event) => {
@@ -53,12 +53,16 @@ export function GeoLandingPage({
               event.preventDefault();
               onBackHome();
             }}
-            className="inline-flex items-center gap-2 font-mono text-sm text-[var(--text-muted)] hover:text-[#D4A853] transition-colors"
+            className="inline-flex items-center gap-2 hover:text-[#D4A853] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{ui.back}</span>
           </a>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-white/85">
+            {copy.navLabel}
+          </span>
+        </nav>
 
         {/* Hero Split */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">

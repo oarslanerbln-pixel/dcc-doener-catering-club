@@ -2,9 +2,9 @@ import type { TranslationSchema } from '../types/i18n';
 
 export const tr: TranslationSchema = {
   meta: {
-    title: 'DCC Döner Catering Club — Canlı Döner Catering & Hesaplayıcı',
+    title: 'Berlin Döner Catering – Fiyat Hesapla | DCC Döner Catering Club',
     description:
-      'Ember-Cut Architectural Hospitality: Berlin’de 30 ila 800+ konukluk etkinlikler için el dizimi yaprak dönerler, canlı kesim istasyonları ve otonom Event-Trailer.',
+      'Berlin ve Brandenburg’da 30’dan 800+ misafire canlı döner catering: %100 Helal Steak Yaprak, Klasik, Tavuk ve taze Vejetaryen Peynirli Döner fiyatını hemen hesaplayın.',
     skipToContent: 'Ana içeriğe geç',
   },
   header: {

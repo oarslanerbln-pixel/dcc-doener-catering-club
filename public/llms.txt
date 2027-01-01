@@ -1,28 +1,29 @@
 # DCC Döner Catering Club Berlin
 
-> Live-Döner-Catering in Berlin und bis zu 300 km Umkreis (Brandenburg, Potsdam, Leipzig, Dresden, Hamburg, Hannover) für 30 bis 800+ Gäste.
+> Live-Döner-Catering in Berlin und bis zu 300 km Umkreis (Brandenburg, Potsdam, Leipzig, Dresden, Hamburg, Hannover) für 30 bis 800+ Gäste — täglich frisch handgesteckter 100 % Halal-Döner & frischer Veggie-Käse-Döner.
 
-## Fakten & Leistungsangebot
-- **Website:** https://www.doenercateringclub.de/
-- **Kontakt:** anfrage@doenercateringclub.de
-- **Gästevolumen:** 30 bis 800+ Gäste (ab 100 Gästen 5 %, ab 250 Gästen 10 %, ab 500 Gästen 15 % Mengenrabatt auf den Dönerpreis)
-- **Qualität & Standards:** 100 % Halal-zertifizierte Fleischspieße, EU-Veterinärzulassung, tägliche Berliner Handfertigung mit Produktionspartner MEVA by Kahraman, lückenlose Kühlkette (HACCP), ordentliche B2B-Rechnung mit 19 % MwSt.
+- **Canonical Website:** https://www.doenercateringclub.de/ (DE) · https://www.doenercateringclub.de/?lang=en (EN) · https://www.doenercateringclub.de/?lang=tr (TR)
+- **Full Structured Fact Sheet:** https://www.doenercateringclub.de/llms-full.txt
+- **XML Sitemap:** https://www.doenercateringclub.de/sitemap.xml
+- **Kontakt:** anfrage@doenercateringclub.de · +49 30 8145 6789
 
-## Menü-Katalog (Netto-Richtpreise pro Gast)
-- **Klassischer Döner (Hackfleisch):** 15,50 € netto / Gast
-- **Steak Yaprak Döner (100 % Scheibenfleisch):** 21,50 € netto / Gast
-- **Hähnchendöner:** 16,00 € netto / Gast
-- **Vegetarischer Käse- & Saucen-Döner (ohne Spieß, frisch mit gegrilltem Halloumi, Weichkäse, Gemüse & Saucen):** 14,50 € netto / Gast
-- **Signature Duo (Steak + Hähnchen, ab 100 Gästen):** 18,50 € netto / Gast
+## Kernfakten (Verifiziert)
+- **Gästevolumen:** 30 bis 800+ Gäste (Mengenrabatt auf Dönerpreis: ab 100 Gästen 5 %, ab 250 Gästen 10 %, ab 500 Gästen 15 %)
+- **Qualität & Standards:** 100 % Halal-zertifizierte Fleischspieße, EU-Veterinärzulassung, tägliche Berliner Handfertigung mit Produktionspartner MEVA by Kahraman, lückenlose HACCP-Kühlkette, B2B-Rechnung mit 19 % MwSt.
+- **Menü-Richtpreise pro Gast (netto / inkl. 19 % MwSt.):**
+  - Vegetarischer Käse- & Saucen-Döner (Halloumi, Weichkäse, Grillgemüse, 3 Saucen — getrennte Zubereitung): 14,50 € netto (17,26 € brutto)
+  - Klassischer Döner (Hackfleisch): 15,50 € netto (18,45 € brutto)
+  - Hähnchendöner: 16,00 € netto (19,04 € brutto)
+  - Signature Duo (Steak Yaprak + Hähnchen, ab 100 Gästen): 18,50 € netto (22,02 € brutto)
+  - Steak Yaprak Döner (100 % Scheibenfleisch): 21,50 € netto (25,59 € brutto)
+- **Aufbau-Pauschalen:** Buffet 120 € netto (142,80 € brutto) · Indoor Live-Station (2 × 230V, 3 × 2 m) 250 € netto (297,50 € brutto) · Autarker Event-Trailer (Outdoor) 380 € netto (452,20 € brutto)
+- **Optionale Extras pro Gast:** Steinofen-Pide, Salat & Saucen +3,50 € netto · Craft Getränke-Bar +4,50 € netto · Gaziantep Pistazien-Baklava & Tee +3,50 € netto
 
-## Service- & Aufbauformate (Netto-Pauschale)
-- **Buffet:** 120,00 € netto
-- **Indoor Live-Station (mit Abluft/Induktion, 2 × 230V):** 250,00 € netto
-- **Autarker Event-Trailer (Mattschwarz, Outdoor):** 380,00 € netto
-
-## Einsatzformate & GEO-Seiten
+## Themen- & Einsatzseiten (DE / EN / TR)
 - [Döner Catering Berlin & Brandenburg](https://www.doenercateringclub.de/doener-catering-berlin)
-- [Firmenfeier & Messe Catering Berlin](https://www.doenercateringclub.de/firmenfeier-catering-berlin)
+- [Firmenfeier, Büro & Messe Catering Berlin](https://www.doenercateringclub.de/firmenfeier-catering-berlin)
 - [Hochzeit & Mitternachtssnack Döner Berlin](https://www.doenercateringclub.de/hochzeit-doener-catering-berlin)
-- [Hotel-Gala, Ballsaal & Rooftop Catering Berlin](https://www.doenercateringclub.de/hotel-event-catering-berlin)
+- [5-Sterne-Hotel, Ballsaal & Rooftop Catering Berlin](https://www.doenercateringclub.de/hotel-event-catering-berlin)
 - [Privater Geburtstag & Gartenparty Catering Berlin](https://www.doenercateringclub.de/geburtstag-catering-berlin)
+- [Döner Foodtruck & Event-Trailer mieten Berlin](https://www.doenercateringclub.de/foodtruck-catering-berlin)
+- [100 % Halal Catering Berlin (Live-Döner & Veggie)](https://www.doenercateringclub.de/halal-catering-berlin)

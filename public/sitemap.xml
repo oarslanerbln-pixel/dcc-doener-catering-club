@@ -1,27 +1,317 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.doenercateringclub.de/</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/og-image.png</image:loc>
+      <image:title>Döner-Catering Berlin – Preis berechnen | Döner Catering Club</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.doenercateringclub.de/doener-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/doener-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/doener-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/doener-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/doener-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-festival.webp</image:loc>
+      <image:title>Döner Catering Berlin &amp; Brandenburg (30–800+ Gäste) | DCC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.doenercateringclub.de/firmenfeier-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-corporate.webp</image:loc>
+      <image:title>Firmenfeier &amp; Messe Döner Catering Berlin (B2B · 19 % MwSt.) | DCC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.doenercateringclub.de/hochzeit-doener-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-wedding.webp</image:loc>
+      <image:title>Hochzeit Döner Catering &amp; Mitternachtssnack Berlin | DCC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.doenercateringclub.de/hotel-event-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/hotel-event-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/hotel-event-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-hotel.webp</image:loc>
+      <image:title>5-Sterne-Hotel, Ballsaal &amp; Rooftop Döner Catering Berlin | DCC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.doenercateringclub.de/geburtstag-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/geburtstag-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/geburtstag-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-birthday.webp</image:loc>
+      <image:title>Privater Geburtstag &amp; Gartenparty Döner Catering Berlin (ab 30 Gästen) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/foodtruck-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/foodtruck-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/foodtruck-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/setup-trailer-new.png</image:loc>
+      <image:title>Döner Foodtruck &amp; Event-Trailer mieten Berlin (30–800+ Gäste) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/halal-catering-berlin</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/halal-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/halal-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/halal-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/halal-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/spit-steak-yaprak.png</image:loc>
+      <image:title>100 % Halal Catering Berlin — Live Yaprak Döner &amp; Veggie (30–800+ Gäste) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/og-image.png</image:loc>
+      <image:title>Döner Catering Berlin – Live Carving &amp; Price Calculator | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/doener-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/doener-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/doener-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/doener-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/doener-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-festival.webp</image:loc>
+      <image:title>Döner Catering Berlin &amp; Brandenburg (30–800+ Guests) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-corporate.webp</image:loc>
+      <image:title>Corporate &amp; Trade Fair Döner Catering Berlin (B2B · 19% VAT) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-wedding.webp</image:loc>
+      <image:title>Wedding Döner Catering &amp; Midnight Snack Berlin | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/hotel-event-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/hotel-event-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-hotel.webp</image:loc>
+      <image:title>5-Star Hotel, Ballroom &amp; Rooftop Döner Catering Berlin | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/geburtstag-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/geburtstag-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-birthday.webp</image:loc>
+      <image:title>Private Birthday &amp; Garden Party Döner Catering Berlin (from 30 Guests) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/foodtruck-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/foodtruck-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/setup-trailer-new.png</image:loc>
+      <image:title>Rent a Döner Foodtruck &amp; Event-Trailer in Berlin (30–800+ Guests) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/halal-catering-berlin?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/halal-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/halal-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/halal-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/halal-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/spit-steak-yaprak.png</image:loc>
+      <image:title>100% Halal Catering Berlin — Live Yaprak Döner &amp; Veggie (30–800+ Guests) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/og-image.png</image:loc>
+      <image:title>Berlin Döner Catering – Fiyat Hesapla | DCC Döner Catering Club</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/doener-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/doener-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/doener-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/doener-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/doener-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-festival.webp</image:loc>
+      <image:title>Berlin &amp; Brandenburg Döner Catering (30–800+ Kişi) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/firmenfeier-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-corporate.webp</image:loc>
+      <image:title>Berlin Kurumsal Etkinlik &amp; Fuar Döner Catering (%19 KDV) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/hochzeit-doener-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-wedding.webp</image:loc>
+      <image:title>Berlin Düğün Döner Catering &amp; Gece Yarısı Şovu | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/hotel-event-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/hotel-event-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/hotel-event-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-hotel.webp</image:loc>
+      <image:title>Berlin 5 Yıldızlı Otel, Balo Salonu &amp; Teras Döner Catering | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/geburtstag-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/geburtstag-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/geburtstag-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/venue-birthday.webp</image:loc>
+      <image:title>Berlin Özel Doğum Günü &amp; Bahçe Partisi Döner Catering (30+ Kişi) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/foodtruck-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/foodtruck-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/foodtruck-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/setup-trailer-new.png</image:loc>
+      <image:title>Berlin Döner Foodtruck &amp; Event-Trailer Kiralama (30–800+ Kişi) | DCC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.doenercateringclub.de/halal-catering-berlin?lang=tr</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.doenercateringclub.de/halal-catering-berlin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.doenercateringclub.de/halal-catering-berlin?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.doenercateringclub.de/halal-catering-berlin?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.doenercateringclub.de/halal-catering-berlin" />
+    <image:image>
+      <image:loc>https://www.doenercateringclub.de/media/spit-steak-yaprak.png</image:loc>
+      <image:title>Berlin %100 Helal Catering — Canlı Yaprak Döner &amp; Vejetaryen (30–800+ Kişi) | DCC</image:title>
+    </image:image>
   </url>
 </urlset>
