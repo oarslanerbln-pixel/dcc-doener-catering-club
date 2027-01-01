@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Calculator } from './components/Calculator';
 import { CorporateFaq } from './components/CorporateFaq';
 
@@ -9,18 +9,12 @@ import { GeoLandingPage } from './components/GeoLandingPage';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { IntroSplash } from './components/IntroSplash';
-import type { LegalDocId } from './components/LegalModal';
+import { LegalModal, type LegalDocId } from './components/LegalModal';
 import { ProductionBento } from './components/ProductionBento';
+import { QuoteModal } from './components/QuoteModal';
 import { RevealSection } from './components/RevealSection';
 import { TrustReferences } from './components/TrustReferences';
 import { findGeoPage, type GeoPageConfig } from './data/geoPages';
-
-const QuoteModal = lazy(() =>
-  import('./components/QuoteModal').then((m) => ({ default: m.QuoteModal }))
-);
-const LegalModal = lazy(() =>
-  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
-);
 import {
   buildQuoteText,
   buildWhatsAppUrl,
@@ -50,6 +44,7 @@ function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
   const [activeGeoPage, setActiveGeoPage] = useState<GeoPageConfig | null>(() =>
     findGeoPage(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
+  const [presetJumpVersion, setPresetJumpVersion] = useState<number>(0);
 
   const [quoteId] = useState<string>(() => generateQuoteId());
   const [calculatorInput, setCalculatorInput] = useState<CalculatorInput>({
@@ -171,6 +166,7 @@ function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
       extras: preset.extras,
       enterprise800Plus: preset.guests > 800,
     }));
+    setPresetJumpVersion((v) => v + 1);
     if (typeof window !== 'undefined') {
       if (window.location.pathname !== '/') {
         window.history.pushState({}, '', pagePath('', locale) + '#rechner');
@@ -255,6 +251,7 @@ function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
               quoteId={quoteId}
               input={calculatorInput}
               result={calculatorResult}
+              presetJumpVersion={presetJumpVersion}
               onChangeInput={setCalculatorInput}
               onOpenModal={handleOpenQuoteModal}
               onDirectWhatsApp={handleDirectWhatsApp}
@@ -286,24 +283,20 @@ function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
       />
 
       {quoteModalOpen && (
-        <Suspense fallback={null}>
-          <QuoteModal
-            isOpen={quoteModalOpen}
-            quoteId={quoteId}
-            input={calculatorInput}
-            result={calculatorResult}
-            onClose={() => setQuoteModalOpen(false)}
-          />
-        </Suspense>
+        <QuoteModal
+          isOpen={quoteModalOpen}
+          quoteId={quoteId}
+          input={calculatorInput}
+          result={calculatorResult}
+          onClose={() => setQuoteModalOpen(false)}
+        />
       )}
 
       {activeLegalDoc && (
-        <Suspense fallback={null}>
-          <LegalModal
-            activeDoc={activeLegalDoc}
-            onClose={() => setActiveLegalDoc(null)}
-          />
-        </Suspense>
+        <LegalModal
+          activeDoc={activeLegalDoc}
+          onClose={() => setActiveLegalDoc(null)}
+        />
       )}
     </div>
   );

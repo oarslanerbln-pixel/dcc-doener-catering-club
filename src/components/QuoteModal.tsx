@@ -52,7 +52,7 @@ function getTodayIso(): string {
 }
 
 const INPUT_CLASS =
-  'w-full bg-[#141816] border border-[var(--border-strong)] px-3.5 py-2.5 text-base text-[var(--text-primary)] transition-colors duration-200 focus:border-[var(--brand-primary)] focus:bg-[#191F1D] focus:outline-none';
+  'w-full bg-[#141816] border border-[var(--border-strong)] px-3.5 py-2.5 text-base text-[var(--text-primary)] transition-colors duration-200 focus:border-[var(--brand-primary)] focus:bg-[#191F1D] focus:outline-none aria-[invalid=true]:border-[var(--status-error)]';
 
 export function QuoteModal({
   isOpen,
@@ -307,9 +307,9 @@ export function QuoteModal({
           {hasErrors && (
             <div
               role="alert"
-              className="mt-4 flex items-center gap-2 bg-[var(--badge-bg)] shadow-[inset_3px_0_0_0_var(--brand-accent)] p-3 text-sm font-semibold text-[var(--text-primary)]"
+              className="mt-4 flex items-center gap-2 bg-[var(--status-error-bg)] shadow-[inset_3px_0_0_0_var(--status-error)] p-3 text-sm font-semibold text-[var(--text-primary)]"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--status-error)]" />
               <span>{t.quoteModal.errors.formBanner}</span>
             </div>
           )}
@@ -336,7 +336,7 @@ export function QuoteModal({
                 className={INPUT_CLASS}
               />
               {errors.name && (
-                <p data-testid="error-name" className="mt-1 text-sm text-[var(--brand-accent)]">
+                <p data-testid="error-name" className="mt-1 text-sm text-[var(--status-error)]">
                   {t.quoteModal.errors[errors.name]}
                 </p>
               )}
@@ -362,7 +362,7 @@ export function QuoteModal({
                 className={INPUT_CLASS}
               />
               {errors.email && (
-                <p data-testid="error-email" className="mt-1 text-sm text-[var(--brand-accent)]">
+                <p data-testid="error-email" className="mt-1 text-sm text-[var(--status-error)]">
                   {t.quoteModal.errors[errors.email]}
                 </p>
               )}
@@ -388,7 +388,7 @@ export function QuoteModal({
                 className={INPUT_CLASS}
               />
               {errors.phone && (
-                <p data-testid="error-phone" className="mt-1 text-sm text-[var(--brand-accent)]">
+                <p data-testid="error-phone" className="mt-1 text-sm text-[var(--status-error)]">
                   {t.quoteModal.errors[errors.phone]}
                 </p>
               )}
@@ -413,7 +413,7 @@ export function QuoteModal({
                 className={INPUT_CLASS}
               />
               {errors.eventDate && (
-                <p data-testid="error-date" className="mt-1 text-sm text-[var(--brand-accent)]">
+                <p data-testid="error-date" className="mt-1 text-sm text-[var(--status-error)]">
                   {t.quoteModal.errors[errors.eventDate]}
                 </p>
               )}
@@ -485,7 +485,7 @@ export function QuoteModal({
                   className={INPUT_CLASS}
                 />
                 {errors.vatId && (
-                  <p data-testid="error-vat" className="mt-1 text-sm text-[var(--brand-accent)]">
+                  <p data-testid="error-vat" className="mt-1 text-sm text-[var(--status-error)]">
                     {t.quoteModal.errors[errors.vatId]}
                   </p>
                 )}

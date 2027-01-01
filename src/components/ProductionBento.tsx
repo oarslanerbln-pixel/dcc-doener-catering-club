@@ -78,7 +78,7 @@ export function ProductionBento(): React.ReactElement {
             key={media.image}
             src={media.image}
             alt={active.title}
-            loading="lazy"
+            loading="eager"
             className="h-full w-full object-cover"
           />
           {media.video && !videoFailed && (
@@ -123,7 +123,7 @@ export function ProductionBento(): React.ReactElement {
       </div>
       <a
         className="inline-flex items-center gap-3 text-sm text-neutral-300 mt-6 hover:text-white"
-        href="https://mevadöner.de"
+        href="https://xn--mevadner-n4a.de"
         target="_blank"
         rel="noopener noreferrer"
       >

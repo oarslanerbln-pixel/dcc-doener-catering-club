@@ -12,6 +12,9 @@ export function Hero() {
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   const [failed, setFailed] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches
+  );
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,6 +22,19 @@ export function Hero() {
     preference.addEventListener('change', update);
     return () => preference.removeEventListener('change', update);
   }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 700px)');
+    const update = () => {
+      setIsMobileViewport(mq.matches);
+      setFailed(false);
+    };
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const videoSrc = isMobileViewport ? '/media/yaprak-mobile.mp4' : '/media/yaprak.mp4';
 
   useEffect(() => {
     const video = videoRef.current;
@@ -46,7 +62,7 @@ export function Hero() {
       document.removeEventListener('visibilitychange', syncPlayback);
       video.pause();
     };
-  }, [paused, slide, failed]);
+  }, [paused, slide, failed, videoSrc]);
 
   const captions = [
     t.hero.headlineAccent,
@@ -70,7 +86,10 @@ export function Hero() {
       </picture>
       {slide === 0 && !failed && (
         <video
+          key={videoSrc}
           ref={videoRef}
+          src={videoSrc}
+          poster={isMobileViewport ? '/media/yaprak-mobile.webp' : '/media/yaprak.webp'}
           className="hero-photo hero-film"
           muted
           playsInline
@@ -78,10 +97,7 @@ export function Hero() {
           preload="metadata"
           aria-label={captions[slide]}
           onError={() => setFailed(true)}
-        >
-          <source media="(max-width: 700px)" src="/media/yaprak-mobile.mp4" type="video/mp4" />
-          <source src="/media/yaprak.mp4" type="video/mp4" />
-        </video>
+        />
       )}
       <div className="shell">
         <div className="hero-copy">

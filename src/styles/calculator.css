@@ -67,22 +67,26 @@ main h2 + p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 14px;
-  min-height: 44px;
-  border-radius: 4px;
-  background: transparent;
-  border: 1px solid #91a599;
-  color: #1c3025;
-  transition: border-color 180ms, background-color 180ms;
+  padding: 10px 15px;
+  min-height: 46px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1.5px solid #C8D6CB;
+  color: #1C2420;
+  transition: border-color 160ms, transform 150ms, box-shadow 160ms;
 }
 
 .wiz-preset-chip:hover {
-  border-color: #386949;
+  border-color: #4A7C64;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -10px rgba(28, 36, 32, 0.28);
 }
 
 .wiz-preset-chip[aria-pressed="true"] {
-  background: #d7e6dc;
-  border-color: #345b44;
+  background: #1C2420;
+  border-color: #C99D44;
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px -12px rgba(28, 36, 32, 0.52);
 }
 
 .wiz-preset-title {
@@ -90,10 +94,14 @@ main h2 + p {
 }
 
 .wiz-preset-price {
-  font: 600 var(--type-caption)/1.4 var(--font-sans);
+  font: 700 var(--type-caption)/1.4 var(--font-sans);
   font-variant-numeric: tabular-nums;
   color: #25553b;
   white-space: nowrap;
+}
+
+.wiz-preset-chip[aria-pressed="true"] .wiz-preset-price {
+  color: #E6BE6A;
 }
 
 .wiz-preset-price small {
@@ -101,6 +109,10 @@ main h2 + p {
   font-size: var(--type-caption);
   color: #465e51;
   margin-left: 2px;
+}
+
+.wiz-preset-chip[aria-pressed="true"] .wiz-preset-price small {
+  color: #C3D0C8;
 }
 
 /* Main Sage & Charcoal + Antique Gold Studio Card */
@@ -117,6 +129,7 @@ main h2 + p {
 .wiz-gold-bar {
   height: 3px;
   width: 100%;
+  border-radius: 19px 19px 0 0;
   background: linear-gradient(90deg, #C99D44 0%, #DFBA6B 48%, #4A7C64 100%);
 }
 
@@ -125,7 +138,7 @@ main h2 + p {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 18px clamp(18px, 3vw, 36px);
+  padding: 15px clamp(18px, 3vw, 36px);
   border-bottom: 1px solid #D5E0D7;
   background: #F6F9F6;
   overflow-x: auto;
@@ -193,7 +206,7 @@ main h2 + p {
 
 /* Body Padding */
 .wiz-body {
-  padding: clamp(22px, 3.2vw, 36px) clamp(18px, 3vw, 36px);
+  padding: clamp(18px, 2.5vw, 28px) clamp(18px, 3vw, 36px);
 }
 
 .wiz-step-kicker {
@@ -204,7 +217,7 @@ main h2 + p {
 
 .wiz-step-intro {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .wiz-step-intro h3,
@@ -240,7 +253,7 @@ main h2 + p {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .wiz-stepper-btn {
@@ -405,7 +418,7 @@ main h2 + p {
 
 .wiz-discount-line {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .wiz-discount-line span {
@@ -526,7 +539,7 @@ main h2 + p {
   background: #FFFFFF;
   border: 1.5px solid #D6E1D8;
   color: #1C2420;
-  transition: all 180ms var(--ease-expo-out);
+  transition: border-color 150ms var(--ease-expo-out), transform 150ms var(--ease-expo-out), box-shadow 150ms var(--ease-expo-out);
 }
 
 .wiz-card-compact {
@@ -877,9 +890,16 @@ main h2 + p {
   align-items: center;
   justify-content: space-between;
   gap: 14px 20px;
-  padding: 16px clamp(18px, 3vw, 36px);
+  padding: 14px clamp(18px, 3vw, 36px);
   background: #F6F9F6;
   border-top: 1px solid #D5E0D7;
+  border-radius: 0 0 19px 19px;
+}
+
+.wiz-footer-note {
+  margin: 0;
+  font: 500 var(--type-caption)/1.4 var(--font-sans);
+  color: #55675D;
 }
 
 .wiz-footer-price {
@@ -1015,7 +1035,7 @@ main h2 + p {
 .wiz-custom summary { padding: 1rem 0; cursor: pointer; font-weight: 700; }
 .wiz-custom summary:focus-visible { outline: 2px solid currentColor; }
 @media (min-width: 960px) {
-  .wiz-shell { overflow: visible; }
+  .wiz-shell { overflow: clip; }
   .wiz-summary { position: sticky; top: 5rem; align-self: start; max-height: calc(100vh - 5.75rem); overflow-y: auto; }
 }
 @media (max-width: 700px) {
@@ -1044,5 +1064,5 @@ main h2 + p {
   .wiz-card-check { grid-area: check; }
   .wiz-card-compact { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy check" "price check"; }
   .wiz-footer-actions { flex-wrap: wrap; }
-  .wiz-nav-back, .wiz-nav-next { padding-inline: 12px; }
+  .wiz-nav-back, .wiz-nav-next { padding: 8px 14px; line-height: 1.25; }
 }

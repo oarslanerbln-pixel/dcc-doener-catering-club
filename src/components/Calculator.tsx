@@ -31,6 +31,7 @@ export interface CalculatorProps {
   quoteId: string;
   input: CalculatorInput;
   result: CalculatorResult;
+  presetJumpVersion?: number;
   onChangeInput: React.Dispatch<React.SetStateAction<CalculatorInput>>;
   onOpenModal: () => void;
   onDirectWhatsApp: () => void;
@@ -103,6 +104,7 @@ export function Calculator({
   quoteId,
   input,
   result,
+  presetJumpVersion = 0,
   onChangeInput,
   onOpenModal,
   onDirectWhatsApp,
@@ -120,6 +122,12 @@ export function Calculator({
   useEffect(() => {
     setRawGuests(String(input.guests));
   }, [input.guests]);
+
+  useEffect(() => {
+    if (presetJumpVersion > 0) {
+      setStep(3);
+    }
+  }, [presetJumpVersion]);
 
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(step);
@@ -498,21 +506,28 @@ export function Calculator({
         )}
 
         {/* Persistent Calm Bottom Price & Navigation Bar */}
-        <div className="wiz-footer" data-testid="mobile-calculator-sticky-bar">
-          <div className="wiz-footer-price" aria-live="polite">
-            <div className="wiz-footer-unit">
-              <strong>{formatCurrency(result.perGuestGross, locale)}</strong>
-              <span>{copy.grossUnit}</span>
+        <div
+          className={`wiz-footer${step === 3 ? ' is-step3' : ''}`}
+          data-testid="mobile-calculator-sticky-bar"
+        >
+          {step < 3 ? (
+            <div className="wiz-footer-price" aria-live="polite">
+              <div className="wiz-footer-unit">
+                <strong>{formatCurrency(result.perGuestGross, locale)}</strong>
+                <span>{copy.grossUnit}</span>
+              </div>
+              <div className="wiz-footer-total">
+                <span>
+                  {result.enterprise800Plus ? copy.estimate : copy.grossTotal}:{' '}
+                </span>
+                <strong data-testid="summary-gross">
+                  {formatCurrency(result.totalGross, locale)}
+                </strong>
+              </div>
             </div>
-            <div className="wiz-footer-total">
-              <span>
-                {result.enterprise800Plus ? copy.estimate : copy.grossTotal}:{' '}
-              </span>
-              <strong data-testid={step < 3 ? 'summary-gross' : undefined}>
-                {formatCurrency(result.totalGross, locale)}
-              </strong>
-            </div>
-          </div>
+          ) : (
+            <p className="wiz-footer-note">{t.quoteModal.privacyHint}</p>
+          )}
 
           <div className="wiz-footer-actions">
             {step > 1 && (

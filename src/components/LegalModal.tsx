@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ShieldCheck, X } from 'lucide-react';
 import { useLocale } from '../i18n';
+import type { Locale } from '../types/i18n';
 
 export type LegalDocId = 'impressum' | 'datenschutz' | 'ifs';
 
@@ -9,15 +10,33 @@ export interface LegalModalProps {
   onClose: () => void;
 }
 
+const DRAFT_NOTICE: Record<Locale, { heading: string; body: string }> = {
+  de: {
+    heading: 'Status: In Bearbeitung',
+    body: 'Diese rechtlichen Angaben befinden sich derzeit in der juristischen Finalisierung vor dem Regelbetrieb. Unverbindliche Voranfragen und Kalkulationen werden bereits entgegengenommen.',
+  },
+  en: {
+    heading: 'Status: In Preparation',
+    body: 'These legal disclosures are currently being finalized ahead of formal company incorporation. Non-binding inquiries and catering estimates are already available.',
+  },
+  tr: {
+    heading: 'Durum: Hazırlık Aşamasında',
+    body: 'Bu yasal bilgiler şirket kuruluş süreci tamamlanırken son haline getirilmektedir. Bağlayıcı olmayan ön talepler ve fiyat hesaplamaları şimdiden alınmaktadır.',
+  },
+};
+
 export function LegalModal({
   activeDoc,
   onClose,
 }: LegalModalProps): React.ReactElement | null {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!activeDoc) return;
 
+    const opener = document.activeElement;
+    dialogRef.current?.focus({ preventScroll: true });
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -30,6 +49,7 @@ export function LegalModal({
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
       document.body.style.overflow = prevOverflow || '';
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -38,13 +58,16 @@ export function LegalModal({
   if (!activeDoc) return null;
 
   const doc = t.legal[activeDoc];
+  const draftNotice = DRAFT_NOTICE[locale];
 
   return (
     <div
-      className="fixed inset-0 z-[48] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-[48] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={doc.title}
@@ -53,9 +76,9 @@ export function LegalModal({
           backgroundColor: 'var(--bg-card)',
           color: 'var(--text-primary)',
         }}
-        className="relative my-auto w-full max-w-2xl shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="relative my-auto w-full max-w-2xl border border-[var(--border-strong)] shadow-2xl max-h-[90vh] overflow-y-auto"
       >
-        <div className="h-[2px] w-full bg-gradient-to-r from-white via-[#E6C986] to-[#FFA733]" />
+        <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#D4A853] to-transparent" />
         <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border-main)] pb-4">
           <div className="space-y-1">
@@ -75,22 +98,21 @@ export function LegalModal({
             type="button"
             aria-label={`${doc.closeLabel} (Close)`}
             onClick={onClose}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors duration-[260ms] hover:bg-[var(--action-hover)] hover:text-[var(--btn-text)] cursor-pointer"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Baustelle / In Bearbeitung Advisory Notice */}
+        {/* Localized In-Progress Legal Status Notice */}
         {(activeDoc === 'impressum' || activeDoc === 'datenschutz') && (
-          <div className="mt-4 flex items-start gap-3 rounded-lg border border-[#FFA733]/30 bg-[#FFA733]/10 p-3.5 text-sm text-[#FFA733] font-mono leading-relaxed">
-            <span className="text-base select-none shrink-0">🚧</span>
+          <div className="mt-4 flex items-start gap-3 border-l-2 border-[#D4A853] bg-[#D4A853]/10 p-3.5 text-sm leading-relaxed">
             <div>
-              <strong className="font-bold">
-                Status: In Bearbeitung
+              <strong className="font-mono font-bold text-[#E6BE6A]">
+                {draftNotice.heading}
               </strong>
-              <p className="mt-0.5 text-white/80">
-                Diese rechtlichen Angaben befinden sich derzeit in der redaktionellen und juristischen Finalisierung vor dem Regelbetrieb. Voranfragen und Kalkulationen werden bereits entgegengenommen.
+              <p className="mt-1 text-[var(--text-secondary)]">
+                {draftNotice.body}
               </p>
             </div>
           </div>

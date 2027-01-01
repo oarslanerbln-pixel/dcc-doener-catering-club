@@ -114,20 +114,19 @@ export function CorporateFaq({
           </aside>
 
           {/* Right 8 Columns: Accordion Items */}
-          <div className="lg:col-span-8 space-y-3">
+          <div className="lg:col-span-8 divide-y divide-[var(--border-main)] border-y border-[var(--border-main)]">
             {t.faq.items.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
                   key={item.id}
                   data-testid={`faq-item-${item.id}`}
-                  className="py-1"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => handleToggle(item.id)}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left font-monument text-base sm:text-lg font-bold text-[var(--text-primary)] transition hover:text-[var(--action-hover)] cursor-pointer"
+                    className="w-full flex items-center justify-between gap-4 py-5 px-2 text-left font-monument text-base sm:text-lg font-bold text-[var(--text-primary)] transition hover:text-[var(--action-hover)] cursor-pointer"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
@@ -137,7 +136,7 @@ export function CorporateFaq({
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-2 text-sm leading-relaxed text-[var(--text-secondary)] border-t border-[var(--border-main)]">
+                    <div className="px-2 pb-5 pt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {item.answer}
                     </div>
                   )}

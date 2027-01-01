@@ -13,6 +13,8 @@
   --brand-hover: #E6BE6A;
   --brand-accent: #18A974;
   --accent-emerald: #2BC48A;
+  --status-error: #E57373;
+  --status-error-bg: rgba(229, 115, 115, 0.12);
   --border-main: #1A1F1D;
   --border-strong: #262E2B;
   --badge-bg: #111A16;
