@@ -21,23 +21,23 @@ export const VAT_RATE = 0.19 as const;
 export const DCC_WHATSAPP_PHONE = '493081456789';
 
 export const MEAT_PRICES: Record<MeatId, number> = {
-  scheiben: 21.5,
-  kalb: 15.5,
-  chicken: 16,
-  duo: 18.5,
-  vegan: 14.5,
+  scheiben: 22.5,
+  kalb: 16.5,
+  chicken: 17.5,
+  duo: 20.5,
+  vegan: 15.5,
 };
 
 export const SETUP_PRICES: Record<SetupId, number> = {
-  station: 250,
-  truck: 380,
-  buffet: 120,
+  station: 390,
+  truck: 650,
+  buffet: 150,
 };
 
 export const EXTRA_PRICES: Record<ExtraId, number> = {
-  bread_salad: 3.5,
   drinks: 4.5,
-  dessert: 3.5,
+  mezze: 5.0,
+  dessert: 4.0,
 };
 
 const INTL_LOCALE_TAG: Record<Locale, string> = {
@@ -140,8 +140,8 @@ export function calculateCateringQuote(
   const setupTotalNet = SETUP_PRICES[input.setupId];
 
   let extrasPerGuest = 0;
-  if (input.extras.bread_salad) extrasPerGuest += EXTRA_PRICES.bread_salad;
   if (input.extras.drinks) extrasPerGuest += EXTRA_PRICES.drinks;
+  if (input.extras.mezze) extrasPerGuest += EXTRA_PRICES.mezze;
   if (input.extras.dessert) extrasPerGuest += EXTRA_PRICES.dessert;
 
   const extrasTotalNet = roundHalfUp2(extrasPerGuest * effectiveGuests);

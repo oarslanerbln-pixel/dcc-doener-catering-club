@@ -300,6 +300,313 @@ main h2 + p {
   color: #A9B9B0;
 }
 
+/* Step 2 Included Guarantee Banner, Quick Combos & 3-Format Service Cards */
+.wiz-included-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #E2EFE6;
+  border: 1px solid #9EC4AC;
+  color: #183E2B;
+  font: 400 13.5px/1.45 var(--font-sans);
+}
+
+.wiz-included-banner svg {
+  flex: none;
+  color: #216E4A;
+  margin-top: 2px;
+}
+
+.wiz-included-banner p {
+  margin: 0;
+}
+
+.wiz-quick-combos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 20px;
+}
+
+.wiz-quick-combos-label {
+  font: 600 var(--type-caption)/1.4 var(--font-sans);
+  color: #495E52;
+}
+
+.wiz-preset-pill-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(201, 157, 68, 0.22);
+  color: #7A5714;
+  font: 700 10.5px/1.2 var(--font-sans);
+}
+
+.wiz-preset-chip[aria-pressed="true"] .wiz-preset-pill-badge {
+  background: #C99D44;
+  color: #141A17;
+}
+
+.wiz-section-block {
+  padding-top: 18px;
+  border-top: 1px solid #CFDCD1;
+}
+
+.wiz-setup-section {
+  margin-top: 22px;
+}
+
+.wiz-section-head {
+  margin-bottom: 12px;
+}
+
+.wiz-section-head-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.wiz-section-title {
+  margin: 0;
+  font: 800 17px/1.25 var(--font-monument);
+  letter-spacing: -0.02em;
+  color: #1C2420;
+}
+
+.wiz-card-badge {
+  display: inline-block;
+  font: 700 11px/1.3 var(--font-sans);
+  color: #36644B;
+}
+
+.wiz-card[aria-pressed="true"] .wiz-card-badge {
+  color: #E6BE6A;
+}
+
+.wiz-veggie-mix-note {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed #B5C7BA;
+  color: #3F5247;
+  font: 500 12.5px/1.45 var(--font-sans);
+}
+
+.wiz-veggie-mix-note svg {
+  flex: none;
+  color: #4A7C64;
+  margin-top: 2px;
+}
+
+/* 3 Service & Setup Comparison Cards */
+.wiz-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wiz-setup-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #D3E0D6;
+  color: #1C2420;
+  transition: border-color 160ms var(--ease-expo-out), transform 160ms var(--ease-expo-out), box-shadow 160ms var(--ease-expo-out);
+}
+
+.wiz-setup-card:hover {
+  border-color: #4A7C64;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px rgba(28, 36, 32, 0.3);
+}
+
+.wiz-setup-card.is-popular {
+  border-color: rgba(201, 157, 68, 0.72);
+}
+
+.wiz-setup-card[aria-pressed="true"] {
+  background: #161D19;
+  border-color: #C99D44;
+  color: #FFFFFF;
+  box-shadow: 0 16px 32px -14px rgba(20, 26, 23, 0.65);
+}
+
+.wiz-setup-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1A221E;
+  overflow: hidden;
+}
+
+.wiz-setup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-signature-check {
+  background: #C99D44;
+  border-color: #C99D44;
+  color: #141A17;
+}
+
+.wiz-setup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  flex: 1;
+}
+
+.wiz-setup-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #E4ECE6;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-setup-top {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.wiz-setup-title {
+  display: block;
+  font: 800 15.5px/1.25 var(--font-monument);
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.wiz-setup-tagline {
+  display: block;
+  margin-top: 3px;
+  font: 600 12px/1.35 var(--font-sans);
+  color: #4A7C64;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-setup-tagline {
+  color: #84E4BA;
+}
+
+.wiz-setup-price {
+  text-align: right;
+  flex: none;
+}
+
+.wiz-setup-price strong {
+  display: block;
+  font: 800 17px/1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: #214B35;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-setup-price strong {
+  color: #E6BE6A;
+}
+
+.wiz-setup-price small {
+  display: block;
+  margin-top: 2px;
+  font: 500 11px/1.2 var(--font-sans);
+  color: #66786E;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-setup-price small {
+  color: #A9B9B0;
+}
+
+.wiz-setup-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wiz-setup-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 400 12.5px/1.42 var(--font-sans);
+  color: #4A5C52;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-setup-facts li {
+  color: #CBD7D0;
+}
+
+.wiz-setup-facts svg {
+  flex: none;
+  margin-top: 2px;
+  color: #4A7C64;
+}
+
+.wiz-setup-card[aria-pressed="true"] .wiz-setup-facts svg {
+  color: #E6BE6A;
+}
+
+/* Step 3 Included Base Box & Optional Extras Header */
+.wiz-included-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #E2EFE6;
+  border: 1px solid #9FC5AD;
+  color: #1A3A2A;
+}
+
+.wiz-included-box-title {
+  display: block;
+  margin-bottom: 8px;
+  font: 700 13.5px/1.3 var(--font-sans);
+  color: #153525;
+}
+
+.wiz-included-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.wiz-included-box li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 400 12.8px/1.42 var(--font-sans);
+}
+
+.wiz-included-box svg {
+  flex: none;
+  color: #1F6E4A;
+  margin-top: 2px;
+}
+
+.wiz-optional-kicker {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: -6px;
+  font: 700 12.5px/1.4 var(--font-sans);
+  color: #465A4F;
+}
+
 .wiz-discount-line span.is-active-discount {
   background: rgba(43, 196, 138, 0.14);
   border-color: rgba(43, 196, 138, 0.45);
@@ -756,8 +1063,8 @@ main h2 + p {
 }
 
 .wiz-card-img {
-  width: 54px;
-  height: 54px;
+  width: 64px;
+  height: 64px;
   border-radius: 10px;
   object-fit: cover;
   display: block;
@@ -1226,6 +1533,7 @@ main h2 + p {
 @media (max-width: 959px) {
   .wiz-three-grid,
   .wiz-signature-grid,
+  .wiz-setup-grid,
   .wiz-step3-grid {
     grid-template-columns: 1fr;
   }

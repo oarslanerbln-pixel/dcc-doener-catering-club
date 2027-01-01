@@ -1,6 +1,6 @@
 # DCC Döner Catering Club Berlin
 
-> Live-Döner-Catering in Berlin und bis zu 300 km Umkreis (Brandenburg, Potsdam, Leipzig, Dresden, Hamburg, Hannover) für 30 bis 800+ Gäste — täglich frisch handgesteckter 100 % Halal-Döner & frischer Veggie-Käse-Döner.
+> Live-Döner-Catering in Berlin und bis zu 300 km Umkreis (Brandenburg, Potsdam, Leipzig, Dresden, Hamburg, Hannover) für 30 bis 800+ Gäste — immer komplett inklusive Steinofen-Fladenbrot, Dürüm, Salatbar und 3 hausgemachten Saucen.
 
 - **Canonical Website:** https://www.doenercateringclub.de/ (DE) · https://www.doenercateringclub.de/?lang=en (EN) · https://www.doenercateringclub.de/?lang=tr (TR)
 - **Full Structured Fact Sheet:** https://www.doenercateringclub.de/llms-full.txt
@@ -9,15 +9,22 @@
 
 ## Kernfakten (Verifiziert)
 - **Gästevolumen:** 30 bis 800+ Gäste (Mengenrabatt auf Dönerpreis: ab 100 Gästen 5 %, ab 250 Gästen 10 %, ab 500 Gästen 15 %)
+- **Immer im Döner-Grundpreis enthalten:** Frisches Steinofen-Fladenbrot & Dürüm-Wraps, knackige Salatbar, 3 hausgemachte Saucen, Servietten/Geschirr sowie Berliner Anfahrt, Auf- & Abbau.
 - **Qualität & Standards:** 100 % Halal-zertifizierte Fleischspieße, EU-Veterinärzulassung, tägliche Berliner Handfertigung mit Produktionspartner MEVA by Kahraman, lückenlose HACCP-Kühlkette, B2B-Rechnung mit 19 % MwSt.
-- **Menü-Richtpreise pro Gast (netto / inkl. 19 % MwSt.):**
-  - Vegetarischer Käse- & Saucen-Döner (Halloumi, Weichkäse, Grillgemüse, 3 Saucen — getrennte Zubereitung): 14,50 € netto (17,26 € brutto)
-  - Klassischer Döner (Hackfleisch): 15,50 € netto (18,45 € brutto)
-  - Hähnchendöner: 16,00 € netto (19,04 € brutto)
-  - Signature Duo (Steak Yaprak + Hähnchen, ab 100 Gästen): 18,50 € netto (22,02 € brutto)
-  - Steak Yaprak Döner (100 % Scheibenfleisch): 21,50 € netto (25,59 € brutto)
-- **Aufbau-Pauschalen:** Buffet 120 € netto (142,80 € brutto) · Indoor Live-Station (2 × 230V, 3 × 2 m) 250 € netto (297,50 € brutto) · Autarker Event-Trailer (Outdoor) 380 € netto (452,20 € brutto)
-- **Optionale Extras pro Gast:** Steinofen-Pide, Salat & Saucen +3,50 € netto · Craft Getränke-Bar +4,50 € netto · Gaziantep Pistazien-Baklava & Tee +3,50 € netto
+- **Döner-Preise pro Gast (netto / inkl. 19 % MwSt. — komplett inkl. Brot, Salat & 3 Saucen):**
+  - Vegetarischer Grillkäse- & Gemüse-Döner (Halloumi, Weichkäse, Ofengemüse — getrennte Zubereitung): 15,50 € netto (18,45 € brutto)
+  - Klassischer Berliner Döner (Hackfleisch): 16,50 € netto (19,64 € brutto)
+  - Hähnchendöner (Saftige Oberkeule): 17,50 € netto (20,83 € brutto)
+  - Signature Duo (Steak Yaprak + Hähnchen, 2 Spieße ab 100 Gästen): 20,50 € netto (24,40 € brutto)
+  - Steak Yaprak Döner (100 % Rind-Scheibenfleisch): 22,50 € netto (26,78 € brutto)
+- **3 Service- & Aufbauformate (einmalige Event-Pauschale):**
+  - Warmes Buffet (Lieferung & Aufbau in Profi-Wärmebehältern, ohne Koch vor Ort, 30–100 Gäste): 150 € netto (178,50 € brutto)
+  - Live-Station + Döner-Meister (2–3 Std. Live-Anschnitt, Indoor & Outdoor, 2 × 230V, 3 × 2 m, 40–300 Gäste): 390 € netto (464,10 € brutto)
+  - Event-Trailer / Foodtruck + Crew (2–3 Personen Crew, komplett autark ohne Strom/Wasser, 5 × 2,5 m, 80–800+ Gäste): 650 € netto (773,50 € brutto)
+- **Optionale Zusatzpakete pro Gast:**
+  - Kaltgetränke-Paket (Hausgemachter Minz-Ayran, Uludağ, Fritz-Kola, Club-Mate & Wasser): +4,50 € netto (+5,36 € brutto)
+  - Mezze-Bar & Warme Vorspeisen (Hummus, Acılı Ezme, Cacık, Antipasti, Schafskäse & Sigara-Börek): +5,00 € netto (+5,95 € brutto)
+  - Gaziantep Pistazien-Baklava & Samowar-Tee: +4,00 € netto (+4,76 € brutto)
 
 ## Themen- & Einsatzseiten (DE / EN / TR)
 - [Döner Catering Berlin & Brandenburg](https://www.doenercateringclub.de/doener-catering-berlin)

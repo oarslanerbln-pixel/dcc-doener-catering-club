@@ -1,6 +1,6 @@
 export type MeatId = 'scheiben' | 'kalb' | 'chicken' | 'duo' | 'vegan';
 export type SetupId = 'station' | 'truck' | 'buffet';
-export type ExtraId = 'bread_salad' | 'drinks' | 'dessert';
+export type ExtraId = 'drinks' | 'mezze' | 'dessert';
 export type EventType = 'corporate' | 'private' | 'festival';
 
 export type CalculatorWarning =

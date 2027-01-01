@@ -44,21 +44,21 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'kalb',
       setupId: 'station',
       eventType: 'corporate',
-      extras: { bread_salad: true, drinks: false, dessert: false },
+      extras: { drinks: false, mezze: false, dessert: false },
     },
     copy: {
       de: {
         navLabel: 'Döner Catering Berlin',
         metaTitle: 'Döner Catering Berlin & Brandenburg (30–800+ Gäste) | DCC',
         metaDescription:
-          'Live-Döner-Catering in Berlin & bis 300 km Umkreis: Klassischer Hackfleisch-Döner, 100 % Steak Yaprak, Hähnchen & frischer Veggie-Käse-Döner ab 14,50 € netto pro Gast.',
+          'Live-Döner-Catering in Berlin & bis 300 km Umkreis: Klassischer Döner, 100 % Steak Yaprak, Hähnchen & Veggie-Grillkäse inkl. Brot, Salat & Saucen ab 15,50 € netto/Gast.',
         eyebrow: 'Berlin und Brandenburg · bis 300 km',
         headline: 'Live-Döner-Catering in Berlin & Umland',
-        lead: 'Ob Innenstadt-Büro, Hotelballsaal, privater Garten oder offener Festivalhof: Wir liefern täglich frisch gesteckte Halal-Dönerspieße und bereiten sie direkt vor Ihren Gästen zu.',
+        lead: 'Ob Innenstadt-Büro, Hotelballsaal, privater Garten oder offener Festivalhof: Wir liefern täglich frisch gesteckte Halal-Dönerspieße inklusive Steinofenbrot, Salatbar und Saucen.',
         highlights: [
           '30 bis 800+ Gäste · Automatischer Mengenrabatt (5 % / 10 % / 15 %)',
-          'Buffet (120 €), Indoor Live-Station (250 €) oder autarker Event-Trailer (380 €)',
-          '100 % Halal, EU-Veterinärstandard (Partner MEVA) & frische Veggie-Käse-Option',
+          'Warmes Buffet (150 €), Live-Station + Meister (390 €) oder Event-Trailer (650 €)',
+          'Immer inkl. Steinofenbrot, Dürüm, Salatbar & 3 hausgemachten Saucen',
         ],
         qa: [
           {
@@ -67,7 +67,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
           },
           {
             q: 'Was kostet Döner Catering in Berlin pro Person?',
-            a: 'Die Netto-Richtpreise beginnen bei 14,50 € pro Gast für unseren frisch zubereiteten Vegetarischen Käse- & Saucen-Döner, 15,50 € für Klassischen Hackfleisch-Döner, 16,00 € für Hähnchendöner und 21,50 € für 100 % Steak Yaprak (zzgl. Aufbau-Pauschale und 19 % MwSt.).',
+            a: 'Alle Döner-Preise verstehen sich bereits inklusive Steinofenbrot, Salatbar und 3 Saucen: 15,50 € netto pro Gast für Veggie-Grillkäse, 16,50 € für Klassischen Berliner Döner, 17,50 € für Hähnchendöner und 22,50 € für 100 % Steak Yaprak (zzgl. Service-Pauschale und 19 % MwSt.).',
           },
         ],
         ctaLabel: 'Preis berechnen',
@@ -76,14 +76,14 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         navLabel: 'Döner Catering Berlin',
         metaTitle: 'Döner Catering Berlin & Brandenburg (30–800+ Guests) | DCC',
         metaDescription:
-          'Live döner catering in Berlin & up to 300 km radius: Classic minced beef, 100% Steak Yaprak, Chicken & fresh Vegetarian Cheese Döner from €14.50 net per guest.',
+          'Live döner catering in Berlin & up to 300 km radius: Classic, 100% Steak Yaprak, Chicken & Veggie Grilled Cheese incl. bread, salad & sauces from €15.50 net/guest.',
         eyebrow: 'Berlin and Brandenburg · up to 300 km',
         headline: 'Live Döner Catering in Berlin & Surroundings',
-        lead: 'From central Berlin offices and hotel ballrooms to private gardens and open courtyards: we craft fresh daily Halal spits and carve live in front of your guests.',
+        lead: 'From central Berlin offices and hotel ballrooms to private gardens and open courtyards: we craft fresh daily Halal spits complete with stone-oven flatbread, salad bar, and house sauces.',
         highlights: [
           '30 to 800+ guests · Automatic volume discounts (5% / 10% / 15%)',
-          'Buffet (€120), Indoor Live-Station (€250), or autonomous Event-Trailer (€380)',
-          '100% Halal, EU veterinary standard (partner MEVA) & fresh Veggie Cheese option',
+          'Warm Buffet (€150), Live-Station + Carver (€390), or Event-Trailer (€650)',
+          'Flatbread, wraps, crisp salad bar & 3 house sauces always included',
         ],
         qa: [
           {
@@ -92,7 +92,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
           },
           {
             q: 'How much does döner catering in Berlin cost per person?',
-            a: 'Net base rates start at €14.50 per guest for our freshly crafted Vegetarian Cheese & Sauce Döner, €15.50 for Classic Hackfleisch, €16.00 for Chicken, and €21.50 for 100% Steak Yaprak (plus flat setup fee and 19% VAT).',
+            a: 'Every döner price already includes flatbread, salad bar, and 3 house sauces: €15.50 net per guest for Vegetarian Grilled Cheese, €16.50 for Classic Berlin Döner, €17.50 for Chicken, and €22.50 for 100% Steak Yaprak (plus flat service fee and 19% VAT).',
           },
         ],
         ctaLabel: 'Calculate price',
@@ -101,14 +101,14 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         navLabel: 'Berlin Döner Catering',
         metaTitle: 'Berlin & Brandenburg Döner Catering (30–800+ Kişi) | DCC',
         metaDescription:
-          'Berlin ve 300 km çevresinde canlı döner catering: Klasik Hackfleisch, %100 Steak Yaprak, Tavuk ve taze Vejetaryen Peynirli Döner kişi başı 14,50 € netten başlayan fiyatlarla.',
+          'Berlin ve 300 km çevresinde ekmek, salata ve soslar dahil canlı döner catering: Klasik, %100 Steak Yaprak, Tavuk ve Vejetaryen Hellim kişi başı 15,50 € netten itibaren.',
         eyebrow: 'Berlin ve Brandenburg · 300 km’ye kadar',
         headline: 'Berlin ve Çevresinde Canlı Döner Catering',
-        lead: 'Şehir merkezi ofislerinden 5 yıldızlı otel balo salonlarına, özel bahçelerden açık hava avlularına kadar günlük taze hazırlanan Helal dönerleri misafirlerinizin önünde kesiyoruz.',
+        lead: 'Şehir merkezi ofislerinden 5 yıldızlı otel balo salonlarına, özel bahçelerden açık hava avlularına kadar günlük taze hazırlanan Helal dönerleri ekmek, salata barı ve soslarıyla sunuyoruz.',
         highlights: [
           '30’dan 800+ misafire · Otomatik hacim indirimi (%5 / %10 / %15)',
-          'Açık Büfe (120 €), Canlı Kesim İstasyonu (250 €) veya Event-Trailer (380 €)',
-          '%100 Helal, AB Veteriner Onayı (MEVA ortaklığı) ve taze Vejetaryen Peynirli seçenek',
+          'Sıcak Büfe (150 €), Live-Station + Usta (390 €) veya Event-Trailer (650 €)',
+          'Taş fırın ekmeği, dürüm, salata barı ve 3 ev yapımı sos fiyata dahil',
         ],
         qa: [
           {
@@ -117,7 +117,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
           },
           {
             q: 'Berlin’de kişi başı döner catering fiyatları nedir?',
-            a: 'Net başlangıç fiyatları kişi başı: Vejetaryen Peynirli & Soslu Döner 14,50 €, Klasik Hackfleisch Döner 15,50 €, Tavuk Döner 16,00 € ve %100 Steak Yaprak Döner 21,50 €’dur (sabit kurulum bedeli ve %19 KDV hariç).',
+            a: 'Ekmek, salata barı ve 3 sos dahil kişi başı net başlangıç fiyatları: Vejetaryen Izgara Hellim 15,50 €, Klasik Berlin Döneri 16,50 €, Tavuk Döner 17,50 € ve %100 Steak Yaprak Döner 22,50 €’dur (sabit kurulum bedeli ve %19 KDV hariç).',
           },
         ],
         ctaLabel: 'Fiyat hesapla',
@@ -132,7 +132,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'duo',
       setupId: 'station',
       eventType: 'corporate',
-      extras: { bread_salad: true, drinks: true, dessert: false },
+      extras: { drinks: true, mezze: false, dessert: false },
     },
     copy: {
       de: {
@@ -220,7 +220,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'scheiben',
       setupId: 'station',
       eventType: 'private',
-      extras: { bread_salad: true, drinks: true, dessert: true },
+      extras: { drinks: true, mezze: true, dessert: true },
     },
     copy: {
       de: {
@@ -308,7 +308,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'scheiben',
       setupId: 'station',
       eventType: 'corporate',
-      extras: { bread_salad: true, drinks: true, dessert: true },
+      extras: { drinks: true, mezze: true, dessert: true },
     },
     copy: {
       de: {
@@ -396,21 +396,21 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'kalb',
       setupId: 'buffet',
       eventType: 'private',
-      extras: { bread_salad: true, drinks: false, dessert: false },
+      extras: { drinks: true, mezze: false, dessert: false },
     },
     copy: {
       de: {
         navLabel: 'Geburtstag & Garten',
         metaTitle: 'Privater Geburtstag & Gartenparty Döner Catering Berlin (ab 30 Gästen) | DCC',
         metaDescription:
-          'Döner Catering für runde Geburtstage, Villa-Gartenpartys und private Feiern in Berlin ab 30 Gästen. Transparent pro Person kalkulieren inkl. Auf- & Abbau.',
+          'Döner Catering für runde Geburtstage, Villa-Gartenpartys und private Feiern in Berlin ab 30 Gästen. Transparent pro Person kalkulieren inkl. Brot, Salat & Aufbau.',
         eyebrow: 'Geburtstage und Gartenpartys',
         headline: 'Döner Catering für Geburtstage & private Gartenpartys',
-        lead: 'Kein Einkaufsstress und kein Abwasch: Ab 30 Gästen bringen wir frischen Berliner Klassik-Döner, Steak Yaprak, Hähnchen oder Veggie-Käse-Döner direkt auf Ihre Terrasse oder in den Garten.',
+        lead: 'Kein Einkaufsstress und kein Abwasch: Ab 30 Gästen bringen wir frischen Berliner Klassik-Döner, Steak Yaprak, Hähnchen oder Veggie-Grillkäse inklusive Brot, Salatbar & Saucen direkt in Ihren Garten.',
         highlights: [
-          'Schon ab 30 Gästen buchbar — fair und transparent pro Person kalkuliert',
-          'Kompakter Buffet-Aufbau (120 €) oder Live-Station (250 €) für Garten & Hof',
-          'Kompletter Service inkl. warmer Pide, Salate, Saucen & sauberem Abbau',
+          'Schon ab 30 Gästen buchbar — inkl. Steinofenbrot, Salatbar & 3 Saucen',
+          'Warmes Buffet (150 €) oder Live-Station mit Meister (390 €) für Garten & Hof',
+          'Kompletter Service inkl. Lieferung, Aufbau & sauberer Abholung',
         ],
         qa: [
           {
@@ -433,9 +433,9 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         headline: 'Döner Catering for Private Birthdays & Garden Parties',
         lead: 'Zero shopping stress and zero cleanup: starting from 30 guests, we bring fresh Berlin Classic, Steak Yaprak, Chicken, or Vegetarian Cheese Döner straight to your terrace or garden.',
         highlights: [
-          'Bookable from just 30 guests — transparent per-person pricing',
-          'Compact Buffet (€120) or Live-Station (€250) tailored to private gardens',
-          'Full turnkey service with warm pide, salads, sauces & spotless cleanup',
+          'Bookable from just 30 guests — flatbread, salad bar & 3 sauces included',
+          'Warm Buffet (€150) or Live-Station with Carver (€390) for private gardens',
+          'Full turnkey service with delivery, setup & spotless cleanup',
         ],
         qa: [
           {
@@ -458,9 +458,9 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         headline: 'Özel Doğum Günleri ve Bahçe Partileri İçin Döner Catering',
         lead: 'Alışveriş, ızgara ve bulaşık derdi olmadan: 30 kişiden itibaren Klasik Berlin Döneri, Steak Yaprak, Tavuk veya Vejetaryen Peynirli Döneri doğrudan bahçenize veya terasınıza getiriyoruz.',
         highlights: [
-          '30 kişiden itibaren rezervasyon — kişi başı şeffaf ve net bütçe',
-          'Bahçe ve teraslar için kompakt Açık Büfe (120 €) veya Canlı İstasyon (250 €)',
-          'Sıcak pide, salata, soslar ve temiz teslim dahil eksiksiz hizmet',
+          '30 kişiden itibaren rezervasyon — taş fırın ekmeği, salata & 3 sos dahil',
+          'Bahçe ve teraslar için Sıcak Büfe (150 €) veya Canlı İstasyon + Usta (390 €)',
+          'Teslimat, kurulum ve temiz toplama dahil eksiksiz hizmet',
         ],
         qa: [
           {
@@ -484,7 +484,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'duo',
       setupId: 'truck',
       eventType: 'festival',
-      extras: { bread_salad: true, drinks: true, dessert: false },
+      extras: { drinks: true, mezze: false, dessert: false },
     },
     copy: {
       de: {
@@ -497,13 +497,13 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Unser mattschwarzer Event-Trailer mit Messing-Akzenten verwandelt Firmenhöfe, Festivals, Sommerfeste und Filmsets in eine professionelle Live-Döner-Station — komplett autark und hochleistungsfähig.',
         highlights: [
           'Autarker Outdoor-Betrieb inkl. aktiver HACCP-Kühlung im Trailer',
-          '150+ Portionen pro Stunde · ideal für 100 bis 800+ Gäste ohne lange Schlangen',
-          'Pauschale 380 € netto (452,20 € brutto) inkl. Auf- & Abbau in Berlin',
+          '150+ Portionen pro Stunde · ideal für 80 bis 800+ Gäste ohne lange Schlangen',
+          'Trailer-Pauschale 650 € netto (773,50 € brutto) inkl. 2–3-köpfiger Crew & Auf-/Abbau',
         ],
         qa: [
           {
             q: 'Was kostet es, den Döner Foodtruck / Event-Trailer in Berlin zu mieten?',
-            a: 'Die Trailer-Pauschale beträgt 380 € netto (452,20 € inkl. 19 % MwSt.) inklusive Auf- und Abbau, zuzüglich des gewählten Döner-Menüs pro Gast (ab 14,50 € netto) mit automatischem Mengenrabatt ab 100 Gästen.',
+            a: 'Die Trailer-Pauschale inklusive 2–3-köpfiger Crew, Auf- und Abbau beträgt 650 € netto (773,50 € inkl. 19 % MwSt.), zuzüglich des gewählten Döner-Menüs pro Gast (ab 15,50 € netto inkl. Brot, Salat & Saucen) mit Mengenrabatt ab 100 Gästen.',
           },
           {
             q: 'Welche Stellfläche benötigt der Event-Trailer vor Ort?',
@@ -526,13 +526,13 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Our matte-black Event-Trailer with brushed brass trim turns corporate courtyards, festivals, summer parties, and film sets into a high-speed live döner station — fully self-contained.',
         highlights: [
           'Self-contained outdoor setup with active HACCP onboard refrigeration',
-          '150+ portions per hour — built for 100 to 800+ guests without queues',
-          'Flat setup fee €380 net (€452.20 incl. VAT) including setup & teardown',
+          '150+ portions per hour — built for 80 to 800+ guests without queues',
+          'Flat trailer & crew fee €650 net (€773.50 incl. VAT) including setup & teardown',
         ],
         qa: [
           {
             q: 'How much does it cost to rent the Döner Event-Trailer in Berlin?',
-            a: 'The flat trailer fee is €380 net (€452.20 gross) including setup and teardown, plus your chosen döner menu per guest (starting at €14.50 net) with automatic volume discounts from 100 guests.',
+            a: 'The flat trailer fee including a 2–3 person crew, setup, and teardown is €650 net (€773.50 gross), plus your chosen döner menu per guest (from €15.50 net incl. flatbread, salad & sauces) with automatic volume discounts from 100 guests.',
           },
           {
             q: 'How much outdoor space does the Event-Trailer require?',
@@ -555,13 +555,13 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
         lead: 'Fırçalanmış pirinç detaylı mat siyah Event-Trailer aracımız şirket avlularını, açık hava düğünlerini, festivalleri ve film setlerini saatte 150+ porsiyonluk canlı döner sahnesine dönüştürür.',
         highlights: [
           'Araç içi aktif HACCP soğutma ile tamamen otonom açık hava operasyonu',
-          'Saatte 150+ porsiyon hız — 100’den 800+ misafire kuyruksuz servis',
-          'Kurulum ve toplama dahil sabit 380 € net (452,20 € KDV dahil) araç ücreti',
+          'Saatte 150+ porsiyon hız — 80’den 800+ misafire kuyruksuz servis',
+          '2–3 kişilik ekip, kurulum ve toplama dahil sabit 650 € net (773,50 € KDV dahil)',
         ],
         qa: [
           {
             q: 'Berlin’de Döner Event-Trailer kiralama ücreti ne kadar?',
-            a: 'Kurulum ve toplama dahil sabit araç ücreti 380 € net (KDV dahil 452,20 €), buna ek olarak kişi başı seçtiğiniz döner menüsü (14,50 € netten başlayan fiyatlarla) ve 100+ kişide otomatik hacim indirimi uygulanır.',
+            a: '2–3 kişilik servis ekibi, kurulum ve toplama dahil sabit araç ücreti 650 € net (KDV dahil 773,50 €), buna ek olarak ekmek, salata ve soslar dahil kişi başı döner menüsü (15,50 € netten itibaren) ve 100+ kişide hacim indirimi uygulanır.',
           },
           {
             q: 'Event-Trailer kurulumu için ne kadar alan gerekiyor?',
@@ -584,7 +584,7 @@ export const GEO_PAGES: readonly GeoPageConfig[] = [
       meatId: 'scheiben',
       setupId: 'station',
       eventType: 'private',
-      extras: { bread_salad: true, drinks: true, dessert: true },
+      extras: { drinks: true, mezze: true, dessert: true },
     },
     copy: {
       de: {

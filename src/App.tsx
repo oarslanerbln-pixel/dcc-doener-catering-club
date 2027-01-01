@@ -33,7 +33,7 @@ import type {
 
 const LOCKED_THEME: ThemeId = 'obsidian';
 
-const EXTRA_KEYS: readonly ExtraId[] = ['bread_salad', 'drinks', 'dessert'];
+const EXTRA_KEYS: readonly ExtraId[] = ['drinks', 'mezze', 'dessert'];
 
 function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
   const { locale, t } = useLocale();
@@ -52,8 +52,8 @@ function AppContent({ pathname }: { pathname?: string }): React.ReactElement {
     meatId: 'kalb',
     setupId: 'buffet',
     extras: {
-      bread_salad: false,
       drinks: false,
+      mezze: false,
       dessert: false,
     },
     eventType: 'private',

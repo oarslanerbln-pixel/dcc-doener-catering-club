@@ -1,5 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChefHat,
+  Info,
+  PlugZap,
+  Users,
+} from 'lucide-react';
 import {
   EXTRAS_CATALOG,
   MEAT_CATALOG,
@@ -50,27 +59,32 @@ const PRESET_MENUS = [
     id: 'buffet',
     meatId: 'kalb',
     setupId: 'buffet',
-    image: '/media/spit-hackfleisch.png',
     featured: false,
-    extras: { bread_salad: false, drinks: false, dessert: false },
+    extras: { drinks: false, mezze: false, dessert: false },
   },
   {
     id: 'live',
     meatId: 'scheiben',
     setupId: 'station',
-    image: '/media/spit-steak-yaprak.png',
     featured: true,
-    extras: { bread_salad: true, drinks: true, dessert: false },
+    extras: { drinks: false, mezze: false, dessert: false },
   },
   {
     id: 'seitan',
     meatId: 'vegan',
     setupId: 'buffet',
-    image: '/media/spit-veggie-cheese.png',
     featured: false,
-    extras: { bread_salad: true, drinks: false, dessert: false },
+    extras: { drinks: false, mezze: false, dessert: false },
   },
 ] as const;
+
+interface SetupComparisonSpec {
+  popularBadge?: string;
+  tagline: string;
+  serviceLine: string;
+  guestsLine: string;
+  techLine: string;
+}
 
 const WIZARD_COPY: Record<
   Locale,
@@ -87,65 +101,184 @@ const WIZARD_COPY: Record<
     netTaxNote: string;
     netUnit: string;
     netTotal: string;
-    presetHints: Record<'buffet' | 'live' | 'seitan', string>;
+    quickPresetsLabel: string;
+    includedBannerStrong: string;
+    includedBannerText: string;
+    spitSectionTitle: string;
+    veggieMixNote: string;
+    setupSectionTitle: string;
+    setupSectionHint: string;
+    setupOnceSuffix: string;
+    setupSpecs: Record<SetupId, SetupComparisonSpec>;
+    step3IncludedTitle: string;
+    step3IncludedItems: [string, string, string];
+    step3OptionalLabel: string;
   }
 > = {
   de: {
     steps: ['Gäste & Anlass', 'Döner & Service', 'Extras & Angebot'],
     stepPrefix: 'Schritt',
     step1Ask: 'Wie viele Gäste erwarten Sie?',
-    step2Ask: 'Döner-Auswahl & Aufbau',
-    step3Ask: 'Optionale Extras & Ihr Angebot',
+    step2Ask: 'Döner-Auswahl & Service-Format',
+    step3Ask: 'Inklusivleistungen & Optionale Extras',
     back: 'Zurück',
-    featuredBadge: 'Beliebt für Events',
+    featuredBadge: 'Beliebt',
     grossToggle: 'Brutto',
     netToggle: 'Netto',
     netTaxNote: 'Alle Preise netto zzgl. 19 % MwSt.',
     netUnit: 'Pro Gast netto',
     netTotal: 'Gesamt netto',
-    presetHints: {
-      buffet: 'Klassik Döner · Warmes Buffet',
-      live: '100 % Steak-Yaprak · Live-Koch · Pide & Drinks',
-      seitan: 'Gegrillter Käse & 3 Saucen · Buffet · Pide',
+    quickPresetsLabel: 'Schnellwahl-Kombinationen:',
+    includedBannerStrong: 'In jedem Döner-Preis inklusive:',
+    includedBannerText:
+      'Frisches Steinofen-Fladenbrot & Dürüm · Knackige Salatbar · 3 hausgemachte Saucen · Servietten & Geschirr · Auf- & Abbau.',
+    spitSectionTitle: '1. Döner-Sorte wählen',
+    veggieMixNote:
+      'Gemischte Gruppe? Bei jedem Fleisch-Döner können Sie im Angebot kostenfrei einen vegetarischen Anteil (z. B. 15 % Veggie) angeben — wir bereiten diese Portionen separat zu.',
+    setupSectionTitle: '2. Service- & Aufbauformat wählen',
+    setupSectionHint: 'Einmalige Event-Pauschale inkl. Anfahrt in Berlin, Auf- & Abbau',
+    setupOnceSuffix: 'einmalig',
+    setupSpecs: {
+      buffet: {
+        tagline: 'Lieferung & Aufbau · Selbstbedienung',
+        serviceLine:
+          'Ohne Koch vor Ort: Frisch geschnitten in Profi-Wärmebehältern aufgebaut, Abholung nach dem Event.',
+        guestsLine: 'Ideal für 30–100 Gäste (Büro-Lunch, Meeting, Geburtstag zu Hause)',
+        techLine: 'Ca. 2 × 1,5 m Tisch-/Stellfläche · Kein Starkstrom nötig',
+      },
+      station: {
+        popularBadge: 'Meistgebucht',
+        tagline: 'Live-Anschnitt am Spieß · Indoor & Outdoor',
+        serviceLine:
+          'Inkl. Döner-Meister (2–3 Std. Ausgabe): Frisch vom Spieß vor Ihren Gästen geschnitten & nach Wunsch belegt.',
+        guestsLine: 'Ideal für 40–300 Gäste (Firmenfeier, Hochzeit, Hotel & Garten)',
+        techLine: 'Ca. 3 × 2 m Fläche (aufzugtauglich) · 2 × normale 230V-Steckdose',
+      },
+      truck: {
+        tagline: 'Mattschwarzer Foodtruck · Komplett autark',
+        serviceLine:
+          'Inkl. 2–3-köpfiger Crew (2–3 Std. Ausgabe): Bis zu 150+ Portionen/Std. direkt aus dem Event-Trailer.',
+        guestsLine: 'Ideal für 80–800+ Gäste (Sommerfest, Firmenhof, Festival & Filmset)',
+        techLine: 'Ca. 5 × 2,5 m Zufahrt im Freien · Kein Strom- oder Wasseranschluss nötig',
+      },
     },
+    step3IncludedTitle: 'Bereits in Ihrem Grundpreis enthalten',
+    step3IncludedItems: [
+      'Frisches Steinofen-Fladenbrot & Dürüm-Wraps für alle Gäste',
+      'Knackige Salatbar (Rotkohl, Eisberg, Tomate, Gurke, Zwiebel) & 3 hausgemachte Saucen',
+      'Servietten, Einweggeschirr sowie Berliner Anfahrt, Auf- & Abbau',
+    ],
+    step3OptionalLabel: 'Optionale Zusatzpakete pro Gast (frei wählbar)',
   },
   en: {
     steps: ['Guests & Event', 'Döner & Service', 'Extras & Quote'],
     stepPrefix: 'Step',
     step1Ask: 'How many guests are you hosting?',
-    step2Ask: 'Döner Selection & Setup',
-    step3Ask: 'Optional Extras & Your Quote',
+    step2Ask: 'Döner Selection & Service Format',
+    step3Ask: 'Included Standards & Optional Extras',
     back: 'Back',
-    featuredBadge: 'Most Popular',
+    featuredBadge: 'Popular',
     grossToggle: 'Gross',
     netToggle: 'Net',
     netTaxNote: 'All prices net excl. 19% VAT.',
     netUnit: 'Per guest net',
     netTotal: 'Total net',
-    presetHints: {
-      buffet: 'Classic Döner · Warm Buffet',
-      live: '100% Steak Yaprak · Live Chef · Pide & Drinks',
-      seitan: 'Grilled Cheese & 3 Sauces · Buffet · Pide',
+    quickPresetsLabel: 'Quick-start combinations:',
+    includedBannerStrong: 'Included with every döner:',
+    includedBannerText:
+      'Fresh stone-oven flatbread & wraps · Crisp salad bar · 3 house sauces · Napkins & tableware · Setup & cleanup.',
+    spitSectionTitle: '1. Choose Your Döner Variety',
+    veggieMixNote:
+      'Mixed group? With any meat selection you can specify a vegetarian share in your quote notes (e.g. 15% veggie) at no extra surcharge — prepared on separate surfaces.',
+    setupSectionTitle: '2. Choose Your Service & Setup Format',
+    setupSectionHint: 'One-time flat event fee incl. Berlin delivery, setup & teardown',
+    setupOnceSuffix: 'one-time',
+    setupSpecs: {
+      buffet: {
+        tagline: 'Drop-Off & Setup · Self-Service Buffet',
+        serviceLine:
+          'No chef on site: freshly carved portions set up in professional chafing warmers, collected after your event.',
+        guestsLine: 'Best for 30–100 guests (office lunch, team meeting, home birthday)',
+        techLine: 'Approx. 2 × 1.5 m table/floor space · No heavy power needed',
+      },
+      station: {
+        popularBadge: 'Most Booked',
+        tagline: 'Live Carving Station · Indoor & Outdoor',
+        serviceLine:
+          'Includes Master Carver (2–3 hrs live service): sliced fresh off the spit and assembled to order before your guests.',
+        guestsLine: 'Best for 40–300 guests (corporate event, wedding, hotel & garden)',
+        techLine: 'Approx. 3 × 2 m space (elevator-friendly) · 2 × standard 230V outlets',
+      },
+      truck: {
+        tagline: 'Matte-Black Foodtruck · Fully Self-Contained',
+        serviceLine:
+          'Includes 2–3 crew members (2–3 hrs service): 150+ portions/hr served straight from our Event-Trailer.',
+        guestsLine: 'Best for 80–800+ guests (summer party, courtyard, festival & film set)',
+        techLine: 'Approx. 5 × 2.5 m outdoor access · Zero external power or water needed',
+      },
     },
+    step3IncludedTitle: 'Already Included in Your Base Price',
+    step3IncludedItems: [
+      'Fresh stone-oven flatbread & dürüm wraps for all guests',
+      'Crisp salad bar (red cabbage, lettuce, tomato, cucumber, onion) & 3 house-made sauces',
+      'Napkins, disposable tableware plus Berlin delivery, setup & spotless cleanup',
+    ],
+    step3OptionalLabel: 'Optional Add-On Packages per Guest',
   },
   tr: {
     steps: ['Misafir & Davet', 'Döner & Servis', 'Ekstralar & Teklif'],
     stepPrefix: 'Adım',
     step1Ask: 'Kaç misafir ağırlıyorsunuz?',
-    step2Ask: 'Döner çeşidi ve servis şekli',
-    step3Ask: 'İsteğe bağlı ekstralar ve teklifiniz',
+    step2Ask: 'Döner Seçimi ve Kurulum Hizmeti',
+    step3Ask: 'Dahil Olanlar ve İsteğe Bağlı Ekstralar',
     back: 'Geri',
-    featuredBadge: 'En Çok Tercih Edilen',
+    featuredBadge: 'Popüler',
     grossToggle: 'KDV Dahil',
     netToggle: 'Net',
     netTaxNote: 'Tüm fiyatlar %19 KDV hariç nettir.',
     netUnit: 'Kişi başı net',
     netTotal: 'Toplam net',
-    presetHints: {
-      buffet: 'Klasik Döner · Sıcak Büfe',
-      live: '%100 Yaprak Döner · Canlı Kesim · Pide & İçecek',
-      seitan: 'Izgara Peynir & 3 Sos · Büfe · Pide',
+    quickPresetsLabel: 'Hızlı paket seçimi:',
+    includedBannerStrong: 'Her döner fiyatına dahildir:',
+    includedBannerText:
+      'Taze taş fırın ekmeği & dürüm · Zengin salata barı · 3 çeşit ev yapımı sos · Peçete & servis malzemesi · Kurulum & toplama.',
+    spitSectionTitle: '1. Döner Çeşidini Seçin',
+    veggieMixNote:
+      'Misafirleriniz arasında vejetaryenler mi var? Et döner seçtiğinizde teklif notunda vejetaryen oranını (örn. %15 vejetaryen) belirtmeniz yeterli — ek ücret olmadan ayrı hazırlıyoruz.',
+    setupSectionTitle: '2. Servis ve Kurulum Şeklini Seçin',
+    setupSectionHint: 'Berlin içi ulaşım, kurulum ve toplama dahil etkinlik başına tek sabit ücret',
+    setupOnceSuffix: 'sabit ücret',
+    setupSpecs: {
+      buffet: {
+        tagline: 'Teslimat & Sıcak Kurulum · Self-Servis',
+        serviceLine:
+          'Usta beklemez: Taze kesilmiş döner profesyonel ısıtıcılı büfe kaplarında sıcak kurulur, etkinlik sonunda toplanır.',
+        guestsLine: '30–100 kişi için ideal (Ofis öğle yemeği, toplantı, ev/bahçe daveti)',
+        techLine: 'Yaklaşık 2 × 1,5 m masa/alan · Özel elektrik bağlantısı gerekmez',
+      },
+      station: {
+        popularBadge: 'En Çok Tercih Edilen',
+        tagline: 'Canlı Kesim İstasyonu · İç & Dış Mekân',
+        serviceLine:
+          'Döner ustası dahil (2–3 saat canlı servis): Misafirlerinizin gözü önünde döner ocağından taze kesilir ve hazırlanır.',
+        guestsLine: '40–300 kişi için ideal (Şirket etkinliği, düğün, otel balo salonu & bahçe)',
+        techLine: 'Yaklaşık 3 × 2 m alan (asansöre uygun) · 2 adet standart 230V priz',
+      },
+      truck: {
+        tagline: 'Mat Siyah Foodtruck · Tam Otonom Araç',
+        serviceLine:
+          '2–3 kişilik ekip dahil (2–3 saat hızlı servis): Event-Trailer aracımızdan saatte 150+ porsiyon kuyruksuz ikram.',
+        guestsLine: '80–800+ kişi için ideal (Şirket avlusu, yaz partisi, festival & film seti)',
+        techLine: 'Açık alanda 5 × 2,5 m araç girişi · Dışarıdan elektrik veya su gerekmez',
+      },
     },
+    step3IncludedTitle: 'Taban Fiyatınıza Zaten Dahil Olanlar',
+    step3IncludedItems: [
+      'Tüm misafirler için taze taş fırın döner ekmeği ve dürüm lavaşı',
+      'Taze salata barı (mor lahana, marul, domates, salatalık, soğan) ve 3 ev yapımı sos',
+      'Peçete, servis ekipmanı, Berlin içi ulaşım, kurulum ve temiz toplama',
+    ],
+    step3OptionalLabel: 'İsteğe Bağlı Ek Paketler (Kişi Başı)',
   },
 };
 
@@ -433,7 +566,7 @@ export function Calculator({
           </div>
         )}
 
-        {/* STEP 2: Editorial Signature Menus + Optional Customizer */}
+        {/* STEP 2: Crystal-Clear Döner Selection + 3 Visual Service Formats */}
         {step === 2 && (
           <div className="wiz-body wiz-step2" data-testid="wizard-panel-2">
             <div className="wiz-step-intro wiz-step-intro-split">
@@ -467,10 +600,19 @@ export function Calculator({
               </div>
             </div>
 
-            <fieldset className="wiz-presets" aria-label={copy.menus}>
-              <legend className="wiz-presets-label">{copy.menus}</legend>
-              <div className="wiz-signature-grid">
-                {PRESET_MENUS.map(({ id, meatId, setupId, image, featured, extras: presetExtras }) => {
+            {/* Included-in-every-Döner Green Guarantee Banner */}
+            <div className="wiz-included-banner">
+              <CheckCircle2 size={18} aria-hidden="true" />
+              <p>
+                <strong>{wiz.includedBannerStrong}</strong> {wiz.includedBannerText}
+              </p>
+            </div>
+
+            {/* 1-Click Quick-Start Preset Combos */}
+            <fieldset className="wiz-presets wiz-quick-combos" aria-label={copy.menus}>
+              <span className="wiz-quick-combos-label">{wiz.quickPresetsLabel}</span>
+              <div className="wiz-presets-row">
+                {PRESET_MENUS.map(({ id, meatId, setupId, featured, extras: presetExtras }) => {
                   const menu = { meatId, setupId, extras: presetExtras };
                   const price = calculateCateringQuote({ ...input, ...menu });
                   const selected =
@@ -485,46 +627,32 @@ export function Calculator({
                       type="button"
                       data-testid={'menu-' + id}
                       aria-pressed={selected}
-                      className={`wiz-signature-card${featured ? ' is-featured' : ''}`}
+                      className="wiz-preset-chip"
                       onClick={() => onChangeInput((prev) => ({ ...prev, ...menu }))}
                     >
-                      <div className="wiz-signature-media">
-                        <SmartPicture
-                          src={image}
-                          alt=""
-                          loading="eager"
-                          className="wiz-signature-img"
-                        />
-                        {featured && (
-                          <span className="wiz-signature-badge">
-                            {wiz.featuredBadge}
-                          </span>
+                      {featured && (
+                        <span className="wiz-preset-pill-badge">{wiz.featuredBadge}</span>
+                      )}
+                      <span className="wiz-preset-title">{copy[id]}</span>
+                      <span className="wiz-preset-price">
+                        {formatCurrency(
+                          isNet ? price.perGuestNet : price.perGuestGross,
+                          locale
                         )}
-                        <i className="wiz-card-check wiz-signature-check" aria-hidden="true">
-                          {selected ? '✓' : ''}
-                        </i>
-                      </div>
-                      <div className="wiz-signature-body">
-                        <strong className="wiz-signature-title">{copy[id]}</strong>
-                        <small className="wiz-signature-hint">{wiz.presetHints[id]}</small>
-                        <div className="wiz-signature-price">
-                          <strong>
-                            {formatCurrency(
-                              isNet ? price.perGuestNet : price.perGuestGross,
-                              locale
-                            )}
-                          </strong>
-                          <small>{spits.perGuestSuffix}</small>
-                        </div>
-                      </div>
+                        <small>{spits.perGuestSuffix}</small>
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </fieldset>
 
-            <details className="wiz-custom">
-              <summary>{copy.customize}</summary>
+            {/* SECTION 2A: All 5 Döner Varieties Directly Visible & Clearly Explained */}
+            <div className="wiz-section-block">
+              <div className="wiz-section-head">
+                <h4 className="wiz-section-title">{wiz.spitSectionTitle}</h4>
+              </div>
+
               {result.duoRequiresMinGuests && (
                 <p className="wiz-alert" data-testid="duo-min-warning">
                   {spits.duoFloorWarning}
@@ -537,17 +665,19 @@ export function Calculator({
                     meat.pricePerGuest *
                       (1 - getDiscountRate(Math.max(input.guests, meat.minGuests)))
                   );
+                  const itemCopy = spits.items[meat.id];
                   return (
                     <ChoiceCard
                       key={meat.id}
                       testId={'meat-' + meat.id}
                       image={meat.image}
-                      title={spits.items[meat.id].title}
-                      detail={
+                      badge={
                         meat.id === 'duo'
-                          ? spits.duoMinBadge
-                          : spits.items[meat.id].dietaryTag
+                          ? `${itemCopy.dietaryTag} · ${spits.duoMinBadge}`
+                          : itemCopy.dietaryTag
                       }
+                      title={itemCopy.title}
+                      detail={itemCopy.spec}
                       price={displayPrice(price, priceMode, locale)}
                       suffix={spits.perGuestSuffix}
                       selected={input.meatId === meat.id}
@@ -559,30 +689,89 @@ export function Calculator({
                 })}
               </div>
 
-              <div className="wiz-sub-divider">
-                <span className="wiz-sub-kicker">{setups.title}</span>
-                <span className="wiz-tax-note">{setups.flatFeeLabel}</span>
+              <div className="wiz-veggie-mix-note">
+                <Info size={15} aria-hidden="true" />
+                <span>{wiz.veggieMixNote}</span>
+              </div>
+            </div>
+
+            {/* SECTION 2B: 3 Crystal-Clear Service & Setup Comparison Cards */}
+            <div className="wiz-section-block wiz-setup-section">
+              <div className="wiz-section-head wiz-section-head-split">
+                <h4 className="wiz-section-title">{wiz.setupSectionTitle}</h4>
+                <span className="wiz-tax-note">{wiz.setupSectionHint}</span>
               </div>
 
-              <div className="wiz-three-grid">
-                {SETUP_CATALOG.map((setup) => (
-                  <ChoiceCard
-                    key={setup.id}
-                    testId={'setup-' + setup.id}
-                    image={setup.image}
-                    title={setups.items[setup.id].title}
-                    detail={setups.items[setup.id].badge}
-                    price={displayPrice(setup.flatFeeNet, priceMode, locale)}
-                    selected={input.setupId === setup.id}
-                    onSelect={() => handleSelectSetup(setup.id)}
-                  />
-                ))}
+              <div className="wiz-setup-grid">
+                {SETUP_CATALOG.map((setup) => {
+                  const selected = input.setupId === setup.id;
+                  const spec = wiz.setupSpecs[setup.id];
+                  return (
+                    <button
+                      key={setup.id}
+                      type="button"
+                      data-testid={'setup-' + setup.id}
+                      aria-pressed={selected}
+                      className={`wiz-setup-card${spec.popularBadge ? ' is-popular' : ''}`}
+                      onClick={() => handleSelectSetup(setup.id)}
+                    >
+                      <div className="wiz-setup-media">
+                        <SmartPicture
+                          src={setup.image}
+                          alt=""
+                          loading="eager"
+                          className="wiz-setup-img"
+                        />
+                        {spec.popularBadge && (
+                          <span className="wiz-signature-badge">
+                            {spec.popularBadge}
+                          </span>
+                        )}
+                        <i className="wiz-card-check wiz-signature-check" aria-hidden="true">
+                          {selected ? '✓' : ''}
+                        </i>
+                      </div>
+
+                      <div className="wiz-setup-body">
+                        <div className="wiz-setup-top">
+                          <div>
+                            <strong className="wiz-setup-title">
+                              {setups.items[setup.id].title}
+                            </strong>
+                            <small className="wiz-setup-tagline">{spec.tagline}</small>
+                          </div>
+                          <div className="wiz-setup-price">
+                            <strong>
+                              {displayPrice(setup.flatFeeNet, priceMode, locale)}
+                            </strong>
+                            <small>{wiz.setupOnceSuffix}</small>
+                          </div>
+                        </div>
+
+                        <ul className="wiz-setup-facts">
+                          <li>
+                            <ChefHat size={14} aria-hidden="true" />
+                            <span>{spec.serviceLine}</span>
+                          </li>
+                          <li>
+                            <Users size={14} aria-hidden="true" />
+                            <span>{spec.guestsLine}</span>
+                          </li>
+                          <li>
+                            <PlugZap size={14} aria-hidden="true" />
+                            <span>{spec.techLine}</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            </details>
+            </div>
           </div>
         )}
 
-        {/* STEP 3: Optional Extras + Dark Luxury Receipt Summary */}
+        {/* STEP 3: Included Base Package + Rational Optional Extras + Dark Luxury Receipt */}
         {step === 3 && (
           <div className="wiz-body wiz-step3" data-testid="wizard-panel-3">
             <div className="wiz-step3-grid">
@@ -596,6 +785,23 @@ export function Calculator({
                     {extras.subtitle} {isNet ? wiz.netTaxNote : copy.taxNote}
                   </p>
                 </div>
+
+                {/* Always-Included Checklist Box */}
+                <div className="wiz-included-box">
+                  <strong className="wiz-included-box-title">
+                    {wiz.step3IncludedTitle}
+                  </strong>
+                  <ul>
+                    {wiz.step3IncludedItems.map((line, i) => (
+                      <li key={i}>
+                        <CheckCircle2 size={15} aria-hidden="true" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <span className="wiz-optional-kicker">{wiz.step3OptionalLabel}</span>
 
                 <div className="wiz-extras-list">
                   {EXTRAS_CATALOG.map((extra) => (
@@ -695,6 +901,7 @@ export function Calculator({
 interface ChoiceCardProps {
   testId: string;
   image?: string;
+  badge?: string;
   title: string;
   detail: string;
   price: string;
@@ -707,6 +914,7 @@ interface ChoiceCardProps {
 function ChoiceCard({
   testId,
   image,
+  badge,
   title,
   detail,
   price,
@@ -732,6 +940,7 @@ function ChoiceCard({
         />
       )}
       <span className="wiz-card-copy">
+        {badge && <small className="wiz-card-badge">{badge}</small>}
         <strong className="wiz-card-title">{title}</strong>
         <small className="wiz-card-detail">{detail}</small>
       </span>

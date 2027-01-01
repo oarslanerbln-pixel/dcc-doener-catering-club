@@ -297,7 +297,7 @@ export const SETUP_CATALOG: readonly SetupCatalogItem[] = [
   {
     id: 'buffet',
     flatFeeNet: SETUP_PRICES.buffet,
-    image: '/media/setup-buffet-new.png',
+    image: '/media/setup-warm-buffet.png',
   },
   {
     id: 'station',
@@ -319,14 +319,14 @@ export interface ExtraCatalogItem {
 
 export const EXTRAS_CATALOG: readonly ExtraCatalogItem[] = [
   {
-    id: 'bread_salad',
-    pricePerGuest: EXTRA_PRICES.bread_salad,
-    defaultEnabled: true,
-  },
-  {
     id: 'drinks',
     pricePerGuest: EXTRA_PRICES.drinks,
-    defaultEnabled: true,
+    defaultEnabled: false,
+  },
+  {
+    id: 'mezze',
+    pricePerGuest: EXTRA_PRICES.mezze,
+    defaultEnabled: false,
   },
   {
     id: 'dessert',

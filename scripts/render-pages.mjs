@@ -65,7 +65,7 @@ function buildStructuredData({
     ...meatCatalog.map((item) => ({
       '@type': 'Offer',
       name: dict.calculator.steps.spits.items[item.id].title,
-      description: dict.calculator.steps.spits.items[item.id].description,
+      description: dict.calculator.steps.spits.items[item.id].spec,
       price: item.pricePerGuest.toFixed(2),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
@@ -79,7 +79,7 @@ function buildStructuredData({
     ...setupCatalog.map((item) => ({
       '@type': 'Offer',
       name: dict.calculator.steps.setups.items[item.id].title,
-      description: dict.calculator.steps.setups.items[item.id].description,
+      description: dict.calculator.steps.setups.items[item.id].spec,
       price: item.flatFeeNet.toFixed(2),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
@@ -177,8 +177,8 @@ function buildStructuredData({
         image: imageUrl,
         offers: {
           '@type': 'AggregateOffer',
-          lowPrice: '14.50',
-          highPrice: '21.50',
+          lowPrice: '15.50',
+          highPrice: '22.50',
           priceCurrency: 'EUR',
           offerCount: String(meatCatalog.length),
         },

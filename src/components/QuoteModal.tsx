@@ -35,7 +35,7 @@ export interface QuoteModalProps {
   onClose: () => void;
 }
 
-const EXTRA_KEYS: readonly ExtraId[] = ['bread_salad', 'drinks', 'dessert'];
+const EXTRA_KEYS: readonly ExtraId[] = ['drinks', 'mezze', 'dessert'];
 
 const EMAIL_ACTION_LABEL = {
   de: 'Per E-Mail senden',

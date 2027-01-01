@@ -21,7 +21,7 @@ export interface ReceiptSummaryProps {
   onDirectWhatsApp: () => void;
 }
 
-const EXTRA_ORDER: readonly ExtraId[] = ['bread_salad', 'drinks', 'dessert'];
+const EXTRA_ORDER: readonly ExtraId[] = ['drinks', 'mezze', 'dessert'];
 
 const RECEIPT_UI: Record<
   Locale,
